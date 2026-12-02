@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#071343">
-<title>F&F Access | Central de Ajuda V10</title>
+<title>F&F Access | Central de Ajuda & Gerador de PDF</title>
 <style>
 :root{
   --navy:#071343;--navy-2:#10266f;--blue:#2563eb;--blue-soft:#eef4ff;
@@ -34,187 +34,226 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .ask{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:22px}.ask input{min-height:58px;border:2px solid #d9e0ea;border-radius:16px;padding:0 17px;font-size:18px;background:#fff}.primary{min-height:52px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;padding:0 20px}.primary:hover{background:#0c205d}.hint{font-size:13px;line-height:1.45;color:var(--muted);margin-top:9px}
 .quick{padding:22px}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h3{margin:0;font-size:20px}.pill{display:inline-flex;align-items:center;gap:6px;background:#edf3ff;color:#274e9e;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}
 .topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.topic{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px;text-align:left;min-height:106px;transition:.16s ease}.topic:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(7,19,67,.08);border-color:#c7d6f7}.topic-icon{width:38px;height:38px;border-radius:12px;background:#f1f5fb;display:grid;place-items:center;font-size:21px}.topic b{display:block;margin-top:9px;font-size:15px}.topic span{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:4px}
-.viewer{grid-column:1/-1;overflow:hidden}.viewer-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.viewer-head h3{margin:0;font-size:19px}.walk{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);min-height:620px}.screen-col{background:#edf2f8;padding:24px;display:flex;justify-content:center;align-items:flex-start}.screen-stage{position:relative;width:100%;max-width:370px;overflow:hidden;background:#fff;border:1px solid #dbe3ee;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.18);line-height:0}.screen-stage img{display:block;width:100%;height:auto}.empty-screen{min-height:610px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:32px;color:#59667a;background:linear-gradient(180deg,#fbfdff,#eef3f9);font-weight:750}.spot{position:absolute;border:5px solid var(--yellow);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.48),0 0 0 4px rgba(255,255,255,.72);pointer-events:none}.badge{position:absolute;left:-18px;top:-18px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:3px solid #fff;color:#111;font-weight:900;font-size:17px;line-height:1}
+.viewer{grid-column:1/-1;overflow:hidden}.viewer-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.viewer-head h3{margin:0;font-size:19px}.viewer-actions{display:flex;align-items:center;gap:10px}.walk{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);min-height:620px}.screen-col{background:#edf2f8;padding:24px;display:flex;justify-content:center;align-items:flex-start}.screen-stage{position:relative;width:100%;max-width:370px;overflow:hidden;background:#fff;border:1px solid #dbe3ee;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.18);line-height:0}.screen-stage img{display:block;width:100%;height:auto}.empty-screen{min-height:610px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:32px;color:#59667a;background:linear-gradient(180deg,#fbfdff,#eef3f9);font-weight:750}.spot{position:absolute;border:5px solid var(--yellow);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.48),0 0 0 4px rgba(255,255,255,.72);pointer-events:none}.badge{position:absolute;left:-18px;top:-18px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:3px solid #fff;color:#111;font-weight:900;font-size:17px;line-height:1}
 .step-info{padding:34px;display:flex;flex-direction:column;min-width:0}.counter{font-size:13px;font-weight:900;letter-spacing:.03em;color:var(--navy);margin-bottom:12px}.step-info h4{font-size:clamp(24px,3vw,32px);line-height:1.12;margin:0 0 12px}.step-info p{font-size:18px;line-height:1.62;color:#475366;max-width:760px}.step-progress{height:7px;background:#edf0f5;border-radius:999px;overflow:hidden;margin-top:8px}.step-progress span{display:block;height:100%;background:var(--navy);transition:width .2s}.nav{display:flex;gap:12px;margin-top:auto;padding-top:28px}.nav button{flex:1;min-height:56px;border-radius:14px;font-weight:850}.prev{background:#fff;color:var(--navy);border:2px solid #d7e0eb}.next{background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.pdf-btn{min-height:40px;border:1px solid #cbd6f6;background:#eef4ff;color:var(--navy);border-radius:11px;padding:0 14px;font-weight:800;display:inline-flex;align-items:center;gap:6px}.pdf-btn:hover{background:#dce8ff}
 
-/* Admin */
-.overlay{position:fixed;inset:0;background:rgba(4,11,36,.70);z-index:100;display:none;align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}.login{width:min(430px,100%);background:#fff;border-radius:24px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.35)}.login h3{font-size:24px;margin:0 0 5px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:13px;font-weight:850}.field input,.field select,.field textarea{width:100%;border:1px solid #ccd6e3;border-radius:12px;padding:11px 12px;background:#fff;color:var(--text)}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:3px solid rgba(37,99,235,.11)}
-.admin-shell{width:min(1340px,100%);height:min(94vh,920px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.38);display:grid;grid-template-rows:auto 1fr}.admin-head{height:70px;background:var(--navy);color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.admin-head b{font-size:18px}.admin-head small{display:block;opacity:.75;margin-top:2px}.close{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:26px}.admin-layout{min-height:0;display:grid;grid-template-columns:230px minmax(0,1fr)}.admin-nav{background:#f7f9fc;border-right:1px solid var(--line);padding:16px;overflow:auto}.nav-title{font-size:11px;font-weight:900;color:#8a94a6;letter-spacing:.08em;text-transform:uppercase;margin:4px 8px 10px}.admin-tab{width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:11px 12px;margin-bottom:6px;font-weight:800;color:#42506a}.admin-tab.active{background:#eaf1ff;border-color:#cbdafa;color:#183a86}.admin-body{min-width:0;overflow:auto;padding:22px}.admin-pane{display:none}.admin-pane.active{display:block}.pane-title{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}.pane-title h3{margin:0;font-size:23px}.pane-title p{margin:5px 0 0;color:var(--muted);font-size:13px}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.secondary{min-height:42px;border:1px solid #ccd6e3;background:#fff;color:var(--navy);border-radius:11px;padding:0 13px;font-weight:800}.save{min-height:42px;border:0;background:var(--green);color:#fff;border-radius:11px;padding:0 14px;font-weight:850}.danger{min-height:42px;border:1px solid #efb5b0;background:#fff;color:var(--red);border-radius:11px;padding:0 14px;font-weight:800}.config-grid{display:grid;grid-template-columns:320px minmax(0,1fr);gap:20px}.panel-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.feature{display:grid;grid-template-columns:auto 1fr;gap:11px;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px;align-items:start}.feature input{width:21px;height:21px;margin-top:2px}.feature small{display:block;color:var(--muted);line-height:1.35;margin-top:3px}
-.editor-grid{display:grid;grid-template-columns:270px minmax(0,1fr);gap:18px}.tutorial-list{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:12px;max-height:690px;overflow:auto}.tutorial-item{width:100%;text-align:left;background:#fff;border:1px solid #dce3ec;border-radius:12px;padding:11px;margin-bottom:8px}.tutorial-item.active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.12)}.tutorial-item small{display:block;color:var(--muted);margin-top:4px}.editor-main{min-width:0}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.flow-help{background:#eef5ff;border:1px solid #cfe0ff;border-radius:13px;padding:12px 14px;color:#31507f;font-size:13px;line-height:1.5;margin:6px 0 16px}.step-editor{display:grid;grid-template-columns:230px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:16px}.steps-panel{background:#fafbfd;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:300px}.step-pick{width:100%;text-align:left;border:1px solid #dce3ed;background:#fff;border-radius:11px;padding:10px;margin-bottom:7px}.step-pick.active{border-color:var(--blue);background:#edf4ff}.step-pick small{display:block;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.visual-editor{display:grid;grid-template-columns:minmax(300px,430px) minmax(260px,1fr);gap:16px}.mark-stage{position:relative;width:100%;overflow:hidden;background:#eef2f7;border:2px dashed #c7d0dd;border-radius:16px;line-height:0;user-select:none;touch-action:none}.mark-stage img{display:block;width:100%;height:auto}.mark-placeholder{min-height:500px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;color:var(--muted);padding:30px}.edit-spot{position:absolute;border:4px solid var(--yellow);border-radius:12px;background:rgba(255,180,0,.12);pointer-events:none}.mark-stage.drawing{cursor:crosshair}.upload-label{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border:1px solid #ccd6e3;background:#fff;color:var(--navy);border-radius:11px;font-weight:800;cursor:pointer}.coords{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.coords input{text-align:center}.storage-note{padding:12px 14px;border-radius:13px;background:#fff8e6;border:1px solid #f2d48b;color:#76560c;font-size:13px;line-height:1.5}.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.dropzone{border:2px dashed #bdc8d8;border-radius:16px;padding:28px;text-align:center;background:#fafbfd}.toast{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,140px);background:#101828;color:#fff;padding:12px 17px;border-radius:12px;transition:.2s;box-shadow:0 12px 30px rgba(0,0,0,.25)}.toast.show{transform:translate(-50%,0)}
-
-
-.locked-condo{min-height:44px;display:inline-flex;align-items:center;padding:0 13px;border:1px solid rgba(255,255,255,.22);border-radius:12px;background:rgba(255,255,255,.10);font-weight:800}
-body.public-condo #adminBtn,body.public-condo #condoSelect{display:none!important}body.public-condo #refreshPublic{display:inline-flex!important;align-items:center;justify-content:center}body.public-condo .locked-condo{display:inline-flex!important}body.public-condo .brand p{display:none}body.public-condo .hero .hint{display:none}
-.public-links{display:grid;gap:10px}.public-link-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center;padding:10px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}.public-link-row input{min-width:0;border:1px solid #d4dce8;border-radius:10px;padding:10px;background:#fff;color:#42506a}
-.github-picker{margin-top:14px;border:1px solid #d7e1ef;border-radius:16px;padding:14px;background:#f8fbff}.github-config{display:grid;grid-template-columns:1fr 1fr 130px 1fr auto;gap:9px;align-items:end}.github-config .field{margin:0}.github-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;max-height:420px;overflow:auto}.gh-img{border:1px solid #dbe3ee;border-radius:12px;background:#fff;padding:8px;text-align:left;min-width:0}.gh-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eef2f7;display:block}.gh-img b{display:block;margin-top:7px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gh-img small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.github-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
-
-/* Welcome + cloud publishing */
+/* Welcome */
 .welcome-screen{min-height:560px;padding:24px 18px;display:flex;flex-direction:column;justify-content:center;line-height:1.35;background:linear-gradient(180deg,#fbfdff,#eef4fb)}
 .welcome-screen h4{margin:0 0 8px;font-size:22px;color:var(--navy)}
 .welcome-screen p{margin:0 0 16px;color:var(--muted);font-size:14px}
-.welcome-list{display:grid;grid-template-columns:1fr;gap:9px;width:100%}
-.welcome-item{display:flex;align-items:center;gap:10px;text-align:left;padding:11px 12px;background:#fff;border:1px solid var(--line);border-radius:13px;box-shadow:0 4px 14px rgba(7,19,67,.04)}
-.welcome-item .wi{width:34px;height:34px;border-radius:10px;background:#eef3fb;display:grid;place-items:center;flex:0 0 auto;font-size:18px}
-.welcome-item b{display:block;font-size:13px;line-height:1.2}.welcome-item small{display:block;color:var(--muted);font-size:11px;line-height:1.25;margin-top:2px}
-.sync-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff}.sync-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.sync-status{display:flex;align-items:flex-start;gap:10px;padding:12px 14px;border-radius:12px;background:#f7f9fc;border:1px solid var(--line);margin-bottom:14px}.sync-dot{width:10px;height:10px;border-radius:50%;background:#9aa6b8;margin-top:4px;flex:0 0 auto}.sync-dot.ok{background:#148a50}.sync-dot.warn{background:#d18b00}.sync-dot.err{background:#c9362b}.cloud-note{font-size:12px;color:var(--muted);line-height:1.45}.save.publishing{opacity:.7;pointer-events:none}.public-updated{margin-top:8px;font-size:12px;color:var(--muted);font-weight:700}
-@media(max-width:620px){.sync-grid{grid-template-columns:1fr}.welcome-screen{min-height:420px;padding:18px 14px}.welcome-screen h4{font-size:19px}.welcome-item{padding:10px}.welcome-item small{font-size:10.5px}}
 
+/* Admin */
+.overlay{position:fixed;inset:0;background:rgba(4,11,36,.70);z-index:100;display:none;align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}.login{width:min(430px,100%);background:#fff;border-radius:24px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.35)}.login h3{font-size:24px;margin:0 0 5px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:13px;font-weight:850}.field input,.field select,.field textarea{width:100%;border:1px solid #ccd6e3;border-radius:12px;padding:11px 12px;background:#fff;color:var(--text)}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:3px solid rgba(37,99,235,.11)}
+.admin-shell{width:min(1340px,100%);height:min(94vh,920px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.38);display:grid;grid-template-rows:auto 1fr}.admin-head{height:70px;background:var(--navy);color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.admin-head b{font-size:18px}.admin-head small{display:block;opacity:.75;margin-top:2px}.close{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:26px}.admin-layout{min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr)}.admin-nav{background:#f7f9fc;border-right:1px solid var(--line);padding:16px;overflow:auto}.nav-title{font-size:11px;font-weight:900;color:#8a94a6;letter-spacing:.08em;text-transform:uppercase;margin:4px 8px 10px}.admin-tab{width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:11px 12px;margin-bottom:6px;font-weight:800;color:#42506a}.admin-tab.active{background:#eaf1ff;border-color:#cbdafa;color:#183a86}.admin-body{min-width:0;overflow:auto;padding:22px;background:#f6f8fc}.admin-pane{display:none}.admin-pane.active{display:block;width:100%;min-width:0}.admin-pane>.pane-title,.admin-pane>.config-grid,.admin-pane>.panel-box,.admin-pane>.editor-grid,.admin-pane>.storage-note,.admin-pane>.io-grid{width:100%;max-width:1120px;margin-left:auto;margin-right:auto}.pane-title{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}.pane-title h3{margin:0;font-size:24px}.pane-title p{margin:5px 0 0;color:var(--muted);font-size:13px}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.secondary{min-height:42px;border:1px solid #ccd6e3;background:#fff;color:var(--navy);border-radius:11px;padding:0 13px;font-weight:800}.save{min-height:42px;border:0;background:var(--green);color:#fff;border-radius:11px;padding:0 14px;font-weight:850;box-shadow:0 6px 16px rgba(20,138,80,.16)}.danger{min-height:42px;border:1px solid #efb5b0;background:#fff;color:var(--red);border-radius:11px;padding:0 14px;font-weight:800}.config-grid{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:20px}.panel-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;box-shadow:0 7px 24px rgba(7,19,67,.04)}.feature{display:grid;grid-template-columns:auto 1fr;gap:11px;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px;align-items:start;background:#fff}.feature input{width:21px;height:21px;margin-top:2px}.feature small{display:block;color:var(--muted);line-height:1.35;margin-top:3px}
+.editor-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.tutorial-list{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:12px;max-height:690px;overflow:auto}.tutorial-item{width:100%;text-align:left;background:#fff;border:1px solid #dce3ec;border-radius:12px;padding:11px;margin-bottom:8px}.tutorial-item.active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.12)}.tutorial-item small{display:block;color:var(--muted);margin-top:4px}.editor-main{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.flow-help{background:#eef5ff;border:1px solid #cfe0ff;border-radius:13px;padding:12px 14px;color:#31507f;font-size:13px;line-height:1.5;margin:6px 0 16px}.step-editor{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:16px}.steps-panel{background:#fafbfd;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:300px}.step-pick{width:100%;text-align:left;border:1px solid #dce3ed;background:#fff;border-radius:11px;padding:10px;margin-bottom:7px}.step-pick.active{border-color:var(--blue);background:#edf4ff}.step-pick small{display:block;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.visual-editor{display:grid;grid-template-columns:minmax(280px,390px) minmax(250px,1fr);gap:16px}.mark-stage{position:relative;width:100%;overflow:hidden;background:#eef2f7;border:2px dashed #c7d0dd;border-radius:16px;line-height:0;user-select:none;touch-action:none}.mark-stage img{display:block;width:100%;height:auto}.mark-placeholder{min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;color:var(--muted);padding:30px}.edit-spot{position:absolute;border:4px solid var(--yellow);border-radius:12px;background:rgba(255,180,0,.12);pointer-events:none}.mark-stage.drawing{cursor:crosshair}.upload-label{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border:1px solid #ccd6e3;background:#fff;color:var(--navy);border-radius:11px;font-weight:800;cursor:pointer}.coords{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.coords input{text-align:center}.storage-note{padding:12px 14px;border-radius:13px;background:#fff8e6;border:1px solid #f2d48b;color:#76560c;font-size:13px;line-height:1.5}.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.toast{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,140px);background:#101828;color:#fff;padding:12px 17px;border-radius:12px;transition:.2s;box-shadow:0 12px 30px rgba(0,0,0,.25)}.toast.show{transform:translate(-50%,0)}
 
-/* Admin V8: workspace mais limpo e conexão embutida */
-.admin-head-actions{display:flex;align-items:center;gap:10px}.cloud-chip{min-height:42px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.1);color:#fff;border-radius:12px;padding:0 13px;display:inline-flex;align-items:center;gap:8px;font-weight:800}.cloud-chip-dot{width:9px;height:9px;border-radius:50%;background:#f0ad32;box-shadow:0 0 0 3px rgba(240,173,50,.14)}.cloud-chip.ok .cloud-chip-dot{background:#4ad27a}.cloud-chip.err .cloud-chip-dot{background:#ff6b61}.admin-body{background:#f6f8fc}.admin-pane.active{display:block;width:100%;min-width:0}.admin-pane>.pane-title,.admin-pane>.config-grid,.admin-pane>.panel-box,.admin-pane>.editor-grid,.admin-pane>.storage-note,.admin-pane>.io-grid{width:100%;max-width:1120px;margin-left:auto;margin-right:auto}.pane-title{padding:2px 0 4px}.pane-title h3{font-size:25px;letter-spacing:-.02em}.panel-box{box-shadow:0 7px 24px rgba(7,19,67,.04)}.config-grid{grid-template-columns:minmax(280px,340px) minmax(0,1fr)}.editor-grid{grid-template-columns:250px minmax(0,1fr)}.admin-nav{width:220px}.admin-layout{grid-template-columns:220px minmax(0,1fr)}.feature{background:#fff}.save{box-shadow:0 6px 16px rgba(20,138,80,.16)}
-.connection-layer{position:fixed;inset:0;z-index:180;background:rgba(7,19,67,.38);display:flex;align-items:center;justify-content:center;padding:20px;backdrop-filter:blur(5px)}.connection-card{width:min(720px,100%);background:#fff;border-radius:24px;border:1px solid var(--line);box-shadow:0 30px 90px rgba(7,19,67,.3);padding:22px}.repo-fixed-card{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:13px 14px;border:1px solid var(--line);border-radius:13px;background:#f7f9fc;margin-bottom:13px}.repo-fixed-card small{display:block;color:var(--muted);font-size:11px;font-weight:800;margin-bottom:3px}.repo-fixed-card b{font-size:14px;color:var(--navy)}.repo-fixed-card span{background:#eaf1ff;color:#234796;border-radius:999px;padding:6px 9px;font-size:11px;font-weight:900;white-space:nowrap}
-.connection-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:14px}.connection-head h3{font-size:27px;margin:0 0 7px}.connection-head p{margin:0;color:var(--muted);line-height:1.5}.icon-close{width:42px;height:42px;border:1px solid var(--line);background:#fff;border-radius:12px;font-size:24px;color:var(--navy)}.connection-status{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--line);border-radius:14px;background:#f8fafc;padding:12px 14px;margin:14px 0}.connection-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.connection-help{font-size:12px;line-height:1.5;color:var(--muted);background:#f4f7fb;border-radius:12px;padding:11px 12px;margin-top:4px}.connection-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:16px}.connection-actions button{min-width:160px}.save.busy{opacity:.7;pointer-events:none}.save-ok{background:#eefaf2;border:1px solid #bfe7cb;color:#176b39;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700}.save-error{background:#fff1f0;border:1px solid #efc0bc;color:#9d2f26;border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700}
+.pdf-condo-list{display:grid;gap:10px}
+.pdf-condo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
+.pdf-condo-row b{font-size:15px;color:var(--navy)}
+.pdf-condo-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 
-@media(max-width:980px){.github-config{grid-template-columns:1fr 1fr}.github-gallery{grid-template-columns:repeat(3,minmax(0,1fr))}.page{grid-template-columns:1fr}.walk{grid-template-columns:1fr}.quick{order:2}.viewer{order:3}.admin-layout{grid-template-columns:1fr}.admin-nav{display:flex;gap:7px;border-right:0;border-bottom:1px solid var(--line);overflow:auto}.nav-title{display:none}.admin-tab{min-width:max-content;width:auto}.config-grid,.editor-grid,.step-editor,.visual-editor,.io-grid{grid-template-columns:1fr}.admin-shell{height:95vh}.screen-stage{max-width:340px}.form-grid{grid-template-columns:1fr}}
-@media(max-width:620px){.github-config{grid-template-columns:1fr}.github-gallery{grid-template-columns:repeat(2,minmax(0,1fr))}.public-link-row{grid-template-columns:1fr 1fr}.public-link-row input{grid-column:1/-1}.topbar{align-items:flex-start}.brand p{display:none}.brand h1{font-size:16px}.header-actions{flex-direction:column;align-items:stretch}.header-actions select,.header-actions button{width:150px}.page{padding:0 12px;margin-top:14px}.hero{padding:20px}.ask{grid-template-columns:1fr}.topic-grid{grid-template-columns:1fr}.viewer-head{align-items:flex-start;flex-direction:column}.screen-col{padding:14px}.step-info{padding:22px}.step-info p{font-size:16px}.nav{flex-direction:column-reverse}.overlay{padding:0}.admin-shell{height:100vh;border-radius:0}.admin-body{padding:14px}.coords{grid-template-columns:1fr 1fr}}
+.github-picker{margin-top:14px;border:1px solid #d7e1ef;border-radius:16px;padding:14px;background:#f8fbff}.github-config{display:grid;grid-template-columns:1fr 1fr 130px 1fr auto;gap:9px;align-items:end}.github-config .field{margin:0}.github-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;max-height:420px;overflow:auto}.gh-img{border:1px solid #dbe3ee;border-radius:12px;background:#fff;padding:8px;text-align:left;min-width:0}.gh-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eef2f7;display:block}.gh-img b{display:block;margin-top:7px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gh-img small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.github-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
 
+/* =========================================================
+   MOTOR DE IMPRESSÃO / PDF COMPACTO E DIAGRAMADO (A4)
+   ========================================================= */
+#pdfPrintRoot{display:none}
 
-/* ===== Mobile UX redesign ===== */
-@media (max-width:720px){
-  html{-webkit-text-size-adjust:100%}
-  body{background:#f7f9fc;padding-bottom:env(safe-area-inset-bottom)}
-  button,input,select,textarea{font-size:16px}
+@media print{
+  @page{
+    size:A4 portrait;
+    margin:10mm 11mm 11mm 11mm;
+  }
+  html,body{
+    background:#fff!important;
+    margin:0!important;
+    padding:0!important;
+    -webkit-print-color-adjust:exact!important;
+    print-color-adjust:exact!important;
+  }
+  .appbar,.page,.overlay,.toast{display:none!important}
+  #pdfPrintRoot{
+    display:block!important;
+    width:100%;
+    color:#172033;
+    font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
 
-  .appbar{position:relative;box-shadow:none}
-  .topbar{padding:12px 14px calc(12px + env(safe-area-inset-top));display:grid;grid-template-columns:1fr;gap:12px}
-  .brand{gap:10px}
-  .logo{width:42px;height:42px;border-radius:12px;font-size:14px}
-  .brand h1{font-size:17px;white-space:normal;line-height:1.15}
-  .brand p{display:block!important;font-size:11px;line-height:1.25;margin-top:3px}
-  .header-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;width:100%}
-  .header-actions select,.header-actions button{width:100%!important;min-width:0;height:46px;padding:0 12px;background:rgba(255,255,255,.13)}
-  .header-actions button{width:auto!important;white-space:nowrap}body.public-condo .header-actions{grid-template-columns:minmax(0,1fr) auto}body.public-condo .locked-condo{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  /* Cabeçalho compacto do documento */
+  .pdf-doc-header{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    background:linear-gradient(135deg,#071343,#10266f);
+    color:#fff;
+    padding:10px 14px;
+    border-radius:10px;
+    margin-bottom:10px;
+  }
+  .pdf-brand{display:flex;align-items:center;gap:10px}
+  .pdf-logo{
+    width:32px;height:32px;border-radius:8px;background:#fff;color:#071343;
+    display:grid;place-items:center;font-weight:900;font-size:13px;
+  }
+  .pdf-brand h1{margin:0;font-size:14px;font-weight:800;letter-spacing:-.01em}
+  .pdf-brand p{margin:1px 0 0;font-size:10px;opacity:.85}
+  .pdf-meta{text-align:right;font-size:9.5px;line-height:1.35}
+  .pdf-meta b{display:block;font-size:11px}
 
-  .page{display:flex;flex-direction:column;gap:12px;margin:12px auto 28px;padding:0 10px}
-  .card{border-radius:18px;box-shadow:0 6px 22px rgba(7,19,67,.07)}
-  .hero{padding:18px 16px}
-  .eyebrow{font-size:11px;padding:6px 9px;margin-bottom:9px}
-  .hero h2{font-size:27px;line-height:1.08;margin-bottom:8px}
-  .hero>p{font-size:15px;line-height:1.45}
-  .ask{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-  .ask input{min-height:52px;border-radius:13px;padding:0 14px;font-size:16px}
-  .ask .primary{min-height:50px;width:100%}
-  .hero .hint{font-size:12px}
+  /* Bloco de cada Tutorial (evita quebra no meio do título) */
+  .pdf-tutorial{
+    margin-bottom:12px;
+    break-inside:auto;
+  }
+  .pdf-tut-banner{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    gap:8px;
+    background:#eef4ff;
+    border-left:4px solid #071343;
+    padding:6px 10px;
+    border-radius:0 8px 8px 0;
+    margin-bottom:7px;
+    break-after:avoid;
+    page-break-after:avoid;
+  }
+  .pdf-tut-banner h2{
+    margin:0;
+    font-size:12.5px;
+    color:#071343;
+    font-weight:800;
+  }
+  .pdf-tut-banner span{
+    font-size:9.5px;
+    color:#3157a5;
+    font-weight:700;
+    white-space:nowrap;
+  }
 
-  .quick{padding:15px}
-  .section-head{align-items:center;margin-bottom:10px}
-  .section-head h3{font-size:18px}
-  .pill{font-size:11px;padding:6px 9px}
-  .topic-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .topic{min-height:96px;padding:12px;border-radius:14px}
-  .topic-icon{width:34px;height:34px;border-radius:10px;font-size:19px}
-  .topic b{font-size:13.5px;line-height:1.25;margin-top:7px}
-  .topic span{font-size:11.5px;line-height:1.3;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-
-  .viewer{overflow:visible}
-  .viewer-head{padding:15px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:start;gap:8px}
-  .viewer-head h3{font-size:17px;line-height:1.25}
-  .viewer-head .hint{font-size:11.5px;margin-top:4px}
-  .walk{display:flex;flex-direction:column;min-height:0}
-  .screen-col{padding:12px;background:#eef2f7}
-  .screen-stage{max-width:330px;border-radius:18px;box-shadow:0 10px 28px rgba(0,0,0,.13)}
-  .empty-screen{min-height:420px;padding:24px;font-size:14px}
-  .spot{border-width:4px;border-radius:12px;box-shadow:0 0 0 9999px rgba(0,0,0,.43),0 0 0 3px rgba(255,255,255,.8)}
-  .badge{left:-14px;top:-14px;width:32px;height:32px;border-width:2px;font-size:14px}
-  .step-info{padding:18px 16px 16px}
-  .counter{font-size:11px;margin-bottom:7px}
-  .step-info h4{font-size:22px;line-height:1.15;margin-bottom:8px}
-  .step-info p{font-size:16px;line-height:1.5;margin:0}
-  .step-progress{height:6px;margin-top:14px}
-  .nav{position:sticky;bottom:0;z-index:5;margin:18px -16px -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));gap:8px;background:rgba(255,255,255,.96);border-top:1px solid var(--line);backdrop-filter:blur(10px)}
-  .nav button{min-height:50px;border-radius:12px;font-size:15px}
-
-  /* Admin becomes a true mobile workspace */
-  .overlay{padding:0;align-items:stretch;background:#fff}
-  .login{align-self:center;margin:16px;width:calc(100% - 32px);padding:22px 18px;border-radius:20px}
-  .login h3{font-size:22px}
-  .admin-shell{width:100%;height:100dvh;max-height:none;border-radius:0;box-shadow:none}
-  .admin-head{height:auto;min-height:62px;padding:calc(10px + env(safe-area-inset-top)) 14px 10px}
-  .admin-head b{font-size:16px}.admin-head small{font-size:11px}
-  .close{width:42px;height:42px}
-  .admin-layout{display:grid;grid-template-rows:auto 1fr;grid-template-columns:1fr;min-height:0}
-  .admin-nav{display:flex!important;gap:6px;padding:8px 10px;border-right:0;border-bottom:1px solid var(--line);overflow-x:auto;overflow-y:hidden;scrollbar-width:none;background:#fff;position:sticky;top:0;z-index:3}
-  .admin-nav::-webkit-scrollbar{display:none}
-  .nav-title{display:none}
-  .admin-tab{flex:0 0 auto;width:auto!important;min-width:max-content;min-height:42px;margin:0;padding:9px 12px;border:1px solid #dce3ec;background:#f8fafc}
-  .admin-body{padding:12px 10px 24px;overflow:auto;-webkit-overflow-scrolling:touch}
-  .pane-title{display:flex;flex-direction:column;gap:10px;margin-bottom:12px}
-  .pane-title h3{font-size:20px}.pane-title p{font-size:12px;line-height:1.4}
-  .pane-title>.btn-row{width:100%}
-  .pane-title>.btn-row>*{flex:1}
-  .config-grid,.editor-grid,.step-editor,.visual-editor,.io-grid,.form-grid{grid-template-columns:1fr!important;gap:12px}
-  .panel-box{padding:14px;border-radius:14px}
-  .field{margin-bottom:11px}.field label{font-size:12px}.field input,.field select,.field textarea{min-height:46px;border-radius:11px;padding:11px 12px}
-  .field textarea{min-height:104px}
-  .feature{padding:11px;border-radius:12px}
-  .feature input{width:23px;height:23px}
-  .btn-row{gap:7px}
-  .btn-row>.secondary,.btn-row>.save,.btn-row>.danger,.btn-row>.upload-label{min-height:46px;flex:1 1 145px;justify-content:center;text-align:center}
-
-  .editor-grid{display:flex;flex-direction:column}
-  .tutorial-list{display:flex;gap:8px;overflow-x:auto;overflow-y:hidden;max-height:none;padding:9px;scroll-snap-type:x proximity;scrollbar-width:none}
-  .tutorial-list::-webkit-scrollbar{display:none}
-  .tutorial-list>.btn-row{flex:0 0 auto;align-self:stretch;margin:0!important}
-  .tutorial-list>.btn-row .save{height:100%;min-width:116px}
-  .tutorial-item{flex:0 0 170px;min-height:72px;margin:0;scroll-snap-align:start}
-  .tutorial-item small{white-space:normal;line-height:1.2}
-  .flow-help{font-size:12px;padding:11px 12px;margin:4px 0 12px}
-  .step-editor{border-top:0;padding-top:0}
-  .steps-panel{display:flex;gap:8px;overflow-x:auto;min-height:0;padding:9px;scrollbar-width:none}
-  .steps-panel::-webkit-scrollbar{display:none}
-  .steps-panel>#addStep{flex:0 0 116px!important;width:auto!important;margin:0!important}
-  #stepList{display:flex;gap:8px}
-  .step-pick{flex:0 0 158px;min-height:66px;margin:0}
-  .visual-editor{display:flex;flex-direction:column}
-  .mark-stage{max-width:390px;margin:0 auto;border-radius:14px}
-  .mark-placeholder{min-height:360px;padding:22px;font-size:13px}
-  .coords{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .coords input{min-width:0}
-  .storage-note{font-size:12px;padding:11px 12px}
-  .dropzone{padding:20px 14px}
-  .toast{left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));transform:translateY(140px);text-align:center}
-  .toast.show{transform:translateY(0)}
+  /* Grade ultra-compacta: 2 colunas x 3 linhas = até 6 etapas por página A4 */
+  .pdf-steps-grid{
+    display:grid;
+    grid-template-columns:repeat(2,1fr);
+    gap:7px;
+  }
+  .pdf-step-card{
+    border:1px solid #d5deeb;
+    border-radius:9px;
+    background:#fff;
+    padding:7px;
+    display:grid;
+    grid-template-columns:96px 1fr;
+    gap:8px;
+    align-items:center;
+    break-inside:avoid;
+    page-break-inside:avoid;
+  }
+  .pdf-shot-wrap{
+    position:relative;
+    width:96px;
+    border-radius:7px;
+    overflow:hidden;
+    border:1px solid #cbd5e1;
+    background:#f1f5f9;
+    line-height:0;
+  }
+  .pdf-shot-wrap img{
+    width:100%;
+    height:auto;
+    max-height:168px;
+    object-fit:contain;
+    display:block;
+  }
+  .pdf-no-img{
+    height:110px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:9px;
+    color:#64748b;
+    text-align:center;
+    padding:6px;
+    line-height:1.2;
+  }
+  .pdf-spot{
+    position:absolute;
+    border:2.5px solid #ffb400;
+    border-radius:5px;
+    box-shadow:0 0 0 999px rgba(7,19,67,.36);
+  }
+  .pdf-step-body{min-width:0}
+  .pdf-step-badge{
+    display:inline-flex;
+    align-items:center;
+    gap:4px;
+    background:#071343;
+    color:#fff;
+    font-size:8.5px;
+    font-weight:800;
+    padding:2px 6px;
+    border-radius:999px;
+    margin-bottom:4px;
+  }
+  .pdf-step-badge i{
+    font-style:normal;
+    background:#ffb400;
+    color:#111;
+    width:13px;height:13px;
+    border-radius:50%;
+    display:inline-grid;
+    place-items:center;
+    font-weight:900;
+    font-size:8.5px;
+  }
+  .pdf-step-body h3{
+    margin:0 0 3px;
+    font-size:11px;
+    line-height:1.2;
+    color:#0f172a;
+    font-weight:800;
+  }
+  .pdf-step-body p{
+    margin:0;
+    font-size:9.5px;
+    line-height:1.35;
+    color:#475569;
+  }
+  .pdf-footer{
+    margin-top:8px;
+    padding-top:5px;
+    border-top:1px solid #e2e8f0;
+    display:flex;
+    justify-content:space-between;
+    font-size:8.5px;
+    color:#64748b;
+  }
 }
 
-@media (max-width:380px){
-  .topbar{padding-left:10px;padding-right:10px}
-  .brand h1{font-size:15.5px}
-  .header-actions{grid-template-columns:1fr 48px}
-  .header-actions button{font-size:0;width:48px!important;padding:0}
-  .header-actions button::before{content:'⚙';font-size:20px}
-  .page{padding:0 8px}
-  .hero{padding:16px 14px}.hero h2{font-size:24px}
-  .quick{padding:13px}
-  .topic-grid{gap:7px}
-  .topic{padding:10px;min-height:90px}
-  .topic b{font-size:12.5px}.topic span{font-size:10.8px}
-  .viewer-head{grid-template-columns:1fr}.viewer-head .pill{justify-self:start}
-  .screen-stage{max-width:305px}
-  .step-info{padding:16px 14px}
-  .nav{margin-left:-14px;margin-right:-14px;margin-bottom:-16px;padding-left:14px;padding-right:14px}
-  .nav button{font-size:14px;padding-left:8px;padding-right:8px}
-}
-
-
-@media(max-width:720px){.admin-layout{grid-template-columns:1fr}.admin-nav{width:auto}.admin-body{background:#f7f9fc}.admin-pane>.pane-title,.admin-pane>.config-grid,.admin-pane>.panel-box,.admin-pane>.editor-grid,.admin-pane>.storage-note,.admin-pane>.io-grid{max-width:none}.admin-head-actions{gap:6px}.cloud-chip{min-width:44px;padding:0 10px}.cloud-chip span:last-child{display:none}.connection-layer{padding:0;align-items:flex-end}.connection-card{border-radius:22px 22px 0 0;padding:18px 15px calc(18px + env(safe-area-inset-bottom));max-height:92dvh;overflow:auto}.connection-head h3{font-size:22px}.connection-grid{grid-template-columns:1fr}.connection-actions{flex-direction:column-reverse}.connection-actions button{width:100%}.pane-title h3{font-size:21px}.config-grid,.editor-grid{grid-template-columns:1fr!important}.admin-body{padding:14px 12px 24px}}
-
+@media(max-width:980px){.page{grid-template-columns:1fr}.walk{grid-template-columns:1fr}.admin-layout{grid-template-columns:1fr}.admin-nav{display:flex;gap:7px;border-right:0;border-bottom:1px solid var(--line);overflow:auto}.nav-title{display:none}.admin-tab{min-width:max-content;width:auto}.config-grid,.editor-grid,.step-editor,.visual-editor,.io-grid{grid-template-columns:1fr}.admin-shell{height:95vh}.screen-stage{max-width:340px}.form-grid{grid-template-columns:1fr}}
+@media(max-width:620px){.topbar{align-items:flex-start}.brand p{display:none}.brand h1{font-size:16px}.header-actions{flex-direction:column;align-items:stretch}.header-actions select,.header-actions button{width:150px}.page{padding:0 12px;margin-top:14px}.hero{padding:20px}.ask{grid-template-columns:1fr}.topic-grid{grid-template-columns:1fr}.viewer-head{align-items:flex-start;flex-direction:column}.screen-col{padding:14px}.step-info{padding:22px}.step-info p{font-size:16px}.nav{flex-direction:column-reverse}.overlay{padding:0}.admin-shell{height:100vh;border-radius:0}.admin-body{padding:14px}.coords{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
 <header class="appbar">
   <div class="topbar">
-    <div class="brand"><div class="logo">F&F</div><div><h1>Central de Ajuda F&F Access</h1><p>Passo a passo ilustrado do Condfy</p></div></div>
-    <div class="header-actions"><select id="condoSelect" aria-label="Selecionar condomínio"></select><span class="locked-condo" id="lockedCondoName" hidden></span><button id="refreshPublic" type="button" hidden>↻ Atualizar</button><button id="adminBtn" type="button">⚙ Administrador</button></div>
+    <div class="brand"><div class="logo">F&F</div><div><h1>Central de Ajuda F&F Access</h1><p>Passo a passo ilustrado e gerador de PDF</p></div></div>
+    <div class="header-actions">
+      <select id="condoSelect" aria-label="Selecionar condomínio"></select>
+      <button id="exportCurrentCondoPdf" type="button">📄 PDF Completo</button>
+      <button id="adminBtn" type="button">⚙ Administrador</button>
+    </div>
   </div>
 </header>
 
 <main class="page">
   <section class="card hero">
-    <span class="eyebrow">✨ Ajuda simples e visual</span>
+    <span class="eyebrow">✨ Ajuda simples, visual e imprimível</span>
     <h2>O que você quer aprender?</h2>
-    <p>Digite sua dúvida do jeito que você falaria normalmente. O sistema encontra o passo a passo disponível para você.</p>
+    <p>Digite sua dúvida ou escolha um tutorial abaixo para visualizar na tela ou gerar um PDF organizado.</p>
     <div class="ask"><input id="question" autocomplete="off" placeholder="Ex.: Como cadastrar um morador?"><button class="primary" id="askBtn" type="button">Encontrar tutorial</button></div>
-    <div class="hint">Você verá somente as opções disponíveis neste acesso.</div>
+    <div class="hint">Você pode exportar qualquer passo a passo ou o manual completo em PDF compacto.</div>
   </section>
 
   <section class="card quick">
@@ -223,7 +262,13 @@ body.public-condo #adminBtn,body.public-condo #condoSelect{display:none!importan
   </section>
 
   <section class="card viewer" id="viewer">
-    <div class="viewer-head"><div><h3 id="tutorialTitle">Selecione um tutorial</h3><div class="hint" id="tutorialSub">O guia será mostrado aqui.</div></div><span class="pill" id="condoPill"></span></div>
+    <div class="viewer-head">
+      <div><h3 id="tutorialTitle">Selecione um tutorial</h3><div class="hint" id="tutorialSub">O guia será mostrado aqui.</div></div>
+      <div class="viewer-actions">
+        <button class="pdf-btn" id="exportSinglePdfBtn" type="button" hidden>📄 Baixar PDF deste tutorial</button>
+        <span class="pill" id="condoPill"></span>
+      </div>
+    </div>
     <div class="walk">
       <div class="screen-col"><div class="screen-stage" id="publicStage"><div class="empty-screen" id="publicEmpty">Escolha um tutorial para visualizar cada clique na tela.</div><img id="stepImage" hidden alt="Print da etapa"><div class="spot" id="spot" hidden><div class="badge" id="badge">1</div></div></div></div>
       <div class="step-info"><div class="counter" id="counter">PASSO</div><h4 id="stepTitle">Escolha um tutorial</h4><p id="stepText">A imagem, a área destacada e a instrução serão atualizadas em cada etapa.</p><div class="step-progress" aria-hidden="true"><span id="progressBar" style="width:0%"></span></div><div class="nav"><button class="prev" id="prevBtn" type="button">← Anterior</button><button class="next" id="nextBtn" type="button">Próximo →</button></div></div>
@@ -231,58 +276,53 @@ body.public-condo #adminBtn,body.public-condo #condoSelect{display:none!importan
   </section>
 </main>
 
+<!-- Área exclusiva de renderização do PDF Compacto -->
+<div id="pdfPrintRoot" aria-hidden="true"></div>
+
 <div class="overlay" id="adminOverlay" aria-modal="true" role="dialog">
-  <div class="login" id="loginBox"><h3>Acesso administrativo</h3><p class="hint">Entre para gerenciar condomínios, menus, imagens e fluxos.</p><div class="field"><label for="adminUser">Usuário</label><input id="adminUser" autocomplete="username"></div><div class="field"><label for="adminPass">Senha</label><input id="adminPass" type="password" autocomplete="current-password"></div><button class="primary" id="loginBtn" type="button" style="width:100%">Entrar</button></div>
+  <div class="login" id="loginBox"><h3>Acesso administrativo</h3><p class="hint">Entre para gerenciar condomínios, menus, imagens e gerar PDFs.</p><div class="field"><label for="adminUser">Usuário</label><input id="adminUser" autocomplete="username"></div><div class="field"><label for="adminPass">Senha</label><input id="adminPass" type="password" autocomplete="current-password"></div><button class="primary" id="loginBtn" type="button" style="width:100%">Entrar</button></div>
 
   <div class="admin-shell" id="adminPanel" hidden>
-    <div class="admin-head"><div><b>Painel Administrativo</b><small>Edite, salve e publique em um único fluxo</small></div><div class="admin-head-actions"><button class="cloud-chip" id="connectionBtn" type="button"><span class="cloud-chip-dot" id="cloudChipDot"></span><span id="cloudChipText">Conectar GitHub</span></button><button class="close" id="closeAdmin" type="button" aria-label="Fechar">×</button></div></div>
+    <div class="admin-head"><div><b>Painel Administrativo</b><small>Crie novos passo a passo e gere PDFs organizados</small></div><button class="close" id="closeAdmin" type="button" aria-label="Fechar">×</button></div>
     <div class="admin-layout">
-      <aside class="admin-nav"><div class="nav-title">Administração</div><button class="admin-tab active" data-tab="condos" type="button">🏢 Condomínios</button><button class="admin-tab" data-tab="editor" type="button">🧭 Editor de fluxo</button><button class="admin-tab" data-tab="backup" type="button">💾 Backup</button></aside>
+      <aside class="admin-nav"><div class="nav-title">Administração</div><button class="admin-tab active" data-tab="condos" type="button">🏢 Condomínios & PDF</button><button class="admin-tab" data-tab="editor" type="button">🧭 Editor de fluxo</button><button class="admin-tab" data-tab="backup" type="button">💾 Backup</button></aside>
       <div class="admin-body">
         <section class="admin-pane active" id="pane-condos">
-          <div class="pane-title"><div><h3>Condomínios e opções</h3><p>Ative ou desative funções individualmente para cada condomínio.</p></div><button class="save" id="saveFeatures" type="button">Salvar</button></div>
-          <div class="config-grid"><div class="panel-box"><div class="field"><label>Condomínio</label><select id="adminCondo"></select></div><div class="field"><label>Novo condomínio</label><input id="newCondo" placeholder="Ex.: Paraíso dos Lagos"><button class="secondary" id="addCondo" type="button">+ Adicionar condomínio</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="field"><label>Novo usuário admin</label><input id="newAdminUser" placeholder="Usuário"><input id="newAdminPass" type="password" placeholder="Nova senha"><button class="secondary" id="changeAdmin" type="button">Alterar credencial</button></div></div><div class="panel-box"><div class="section-head"><div><h3 style="margin:0">Funções disponíveis</h3><div class="hint">A primeira marcação habilita no condomínio; a opção “Mostrar nos acessos rápidos” define se aparece na tela inicial.</div></div></div><div id="featureList"></div></div></div><div class="panel-box" style="margin-top:16px"><div class="section-head"><div><h3 style="margin:0">Links por condomínio</h3><div class="hint">Cada link abre somente o conteúdo daquele condomínio. O visitante não vê seletor, painel administrativo nem links de outros condomínios.</div></div></div><div class="public-links" id="publicLinks"></div></div>
+          <div class="pane-title"><div><h3>Condomínios e opções</h3><p>Ative ou desative funções para cada condomínio e exporte o PDF completo.</p></div><button class="save" id="saveFeatures" type="button">Salvar alterações</button></div>
+          <div class="config-grid"><div class="panel-box"><div class="field"><label>Condomínio</label><select id="adminCondo"></select></div><div class="field"><label>Novo condomínio</label><input id="newCondo" placeholder="Ex.: Paraíso dos Lagos"><button class="secondary" id="addCondo" type="button">+ Adicionar condomínio</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="field"><label>Novo usuário admin</label><input id="newAdminUser" placeholder="Usuário"><input id="newAdminPass" type="password" placeholder="Nova senha"><button class="secondary" id="changeAdmin" type="button">Alterar credencial</button></div></div><div class="panel-box"><div class="section-head"><div><h3 style="margin:0">Funções disponíveis</h3><div class="hint">Defina o que entra no manual deste condomínio e o que aparece nos acessos rápidos.</div></div></div><div id="featureList"></div></div></div>
+          <div class="panel-box" style="margin-top:16px">
+            <div class="section-head"><div><h3 style="margin:0">Gerar Manual PDF por Condomínio</h3><div class="hint">Organiza automaticamente todos os tutoriais ativos do condomínio em grade compacta (até 6 etapas por página) para economizar folhas.</div></div></div>
+            <div class="pdf-condo-list" id="pdfCondoList"></div>
+          </div>
         </section>
 
         <section class="admin-pane" id="pane-editor">
-          <div class="pane-title"><div><h3>Editor de passo a passo</h3><p>Crie menus, adicione novas imagens e monte cada clique do fluxo.</p></div><div class="btn-row"><button class="danger" id="deleteTutorial" type="button">Excluir menu</button><button class="save" id="saveTutorial" type="button">Salvar</button></div></div>
+          <div class="pane-title">
+            <div><h3>Editor de passo a passo</h3><p>Crie um novo tutorial, adicione prints, marque os cliques e gere o PDF.</p></div>
+            <div class="btn-row">
+              <button class="pdf-btn" id="editorGeneratePdf" type="button">📄 Gerar PDF deste tutorial</button>
+              <button class="danger" id="deleteTutorial" type="button">Excluir menu</button>
+              <button class="save" id="saveTutorial" type="button">Salvar</button>
+            </div>
+          </div>
           <div class="editor-grid">
-            <aside class="tutorial-list"><button class="save" id="newTutorial" type="button" style="width:100%;margin-bottom:10px">+ Novo menu</button><div id="tutorialList"></div></aside>
+            <aside class="tutorial-list"><button class="save" id="newTutorial" type="button" style="width:100%;margin-bottom:10px">+ Novo passo a passo</button><div id="tutorialList"></div></aside>
             <div class="editor-main">
-              <div class="form-grid"><div class="field"><label>Nome do menu</label><input id="edLabel" placeholder="Cadastrar morador"></div><div class="field"><label>Ícone/emoji</label><input id="edIcon" placeholder="➕"></div><div class="field"><label>Pergunta principal</label><input id="edTitle" placeholder="Como cadastrar um morador?"></div><div class="field"><label>Palavras da busca</label><input id="edKeywords" placeholder="cadastrar, novo morador, adicionar morador"></div></div>
+              <div class="form-grid"><div class="field"><label>Nome do menu</label><input id="edLabel" placeholder="Cadastrar morador"></div><div class="field"><label>Ícone/emoji</label><input id="edIcon" placeholder="➕"></div><div class="field"><label>Pergunta / Título do PDF</label><input id="edTitle" placeholder="Como cadastrar um morador?"></div><div class="field"><label>Palavras da busca</label><input id="edKeywords" placeholder="cadastrar, novo morador, adicionar morador"></div></div>
               <div class="field"><label>Descrição curta</label><input id="edDesc" placeholder="Adicionar um novo morador na unidade."></div>
-              <div class="flow-help"><b>Fluxo recomendado:</b> crie uma etapa por clique. Em cada etapa, clique em <b>Adicionar/Trocar print</b>, envie qualquer imagem JPG/PNG/WEBP, escreva a instrução e use <b>Marcar área</b> para desenhar o destaque diretamente sobre o print.</div>
-              <div class="step-editor"><div class="steps-panel"><button class="save" id="addStep" type="button" style="width:100%;margin-bottom:10px">+ Nova etapa</button><div id="stepList"></div></div><div id="stepForm"><div class="visual-editor"><div><div class="mark-stage" id="markStage"><div class="mark-placeholder" id="markPlaceholder">Adicione um print para esta etapa.</div><img id="markImage" hidden alt="Print em edição"><div class="edit-spot" id="editSpot" hidden></div></div><div class="btn-row" style="margin-top:10px"><label class="upload-label">📷 Adicionar print local<input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp" hidden></label><button class="secondary" id="chooseGithub" type="button">🖼 Escolher do GitHub</button><button class="secondary" id="drawArea" type="button">✏ Marcar área</button><button class="secondary" id="clearArea" type="button">Sem destaque</button></div></div><div><div class="field"><label>Título da instrução</label><input id="stTitle" placeholder="Toque no botão +"></div><div class="field"><label>Descrição da etapa</label><textarea id="stText" placeholder="Explique de forma simples o que o usuário deve fazer."></textarea></div><div class="field"><label>Posição do destaque (%)</label><div class="coords"><input id="cx" type="number" step="0.1" placeholder="X"><input id="cy" type="number" step="0.1" placeholder="Y"><input id="cw" type="number" step="0.1" placeholder="Larg."><input id="ch" type="number" step="0.1" placeholder="Alt."></div></div><div class="btn-row"><button class="secondary" id="stepUp" type="button">↑ Subir</button><button class="secondary" id="stepDown" type="button">↓ Descer</button><button class="danger" id="deleteStep" type="button">Excluir etapa</button></div></div></div><div class="github-picker" id="githubPicker" hidden><div class="section-head"><div><h3 style="margin:0;font-size:17px">Imagens do GitHub</h3><div class="hint">Carrega as imagens já existentes na pasta do repositório.</div></div><button class="secondary" id="closeGithubPicker" type="button">Fechar</button></div><div class="github-config"><div class="field"><label>Usuário/organização</label><input id="ghOwner" placeholder="usuario"></div><div class="field"><label>Repositório</label><input id="ghRepo" placeholder="ffaccesspassoapasso"></div><div class="field"><label>Branch</label><input id="ghBranch" value="main"></div><div class="field"><label>Pasta das imagens</label><input id="ghFolder" value="assets"></div><button class="primary" id="loadGithubImages" type="button">Carregar</button></div><div class="github-note">Se o site estiver no GitHub Pages, o usuário e o repositório são detectados automaticamente. Adicione novas imagens na pasta do GitHub e clique em “Carregar” para elas aparecerem aqui.</div><div class="github-gallery" id="githubGallery"></div></div></div></div></div>
+              <div class="flow-help"><b>Como funciona:</b> clique em <b>+ Novo passo a passo</b>, adicione as etapas, envie cada print e clique em <b>Marcar área</b> para destacar o botão. Depois clique em <b>Gerar PDF deste tutorial</b> para salvar o PDF organizado.</div>
+              <div class="step-editor"><div class="steps-panel"><button class="save" id="addStep" type="button" style="width:100%;margin-bottom:10px">+ Nova etapa</button><div id="stepList"></div></div><div id="stepForm"><div class="visual-editor"><div><div class="mark-stage" id="markStage"><div class="mark-placeholder" id="markPlaceholder">Adicione um print para esta etapa.</div><img id="markImage" hidden alt="Print em edição"><div class="edit-spot" id="editSpot" hidden></div></div><div class="btn-row" style="margin-top:10px"><label class="upload-label">📷 Adicionar print<input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp" hidden></label><button class="secondary" id="chooseGithub" type="button">🖼 Galeria GitHub</button><button class="secondary" id="drawArea" type="button">✏ Marcar área</button><button class="secondary" id="clearArea" type="button">Sem destaque</button></div></div><div><div class="field"><label>Título da etapa</label><input id="stTitle" placeholder="Toque no botão +"></div><div class="field"><label>Instrução detalhada</label><textarea id="stText" placeholder="Explique de forma simples o que o usuário deve fazer."></textarea></div><div class="field"><label>Posição do destaque (%)</label><div class="coords"><input id="cx" type="number" step="0.1" placeholder="X"><input id="cy" type="number" step="0.1" placeholder="Y"><input id="cw" type="number" step="0.1" placeholder="Larg."><input id="ch" type="number" step="0.1" placeholder="Alt."></div></div><div class="btn-row"><button class="secondary" id="stepUp" type="button">↑ Subir</button><button class="secondary" id="stepDown" type="button">↓ Descer</button><button class="danger" id="deleteStep" type="button">Excluir etapa</button></div></div></div><div class="github-picker" id="githubPicker" hidden><div class="section-head"><div><h3 style="margin:0;font-size:17px">Imagens do GitHub</h3><div class="hint">Carrega as imagens já existentes na pasta do repositório.</div></div><button class="secondary" id="closeGithubPicker" type="button">Fechar</button></div><div class="github-config"><div class="field"><label>Usuário/organização</label><input id="ghOwner" placeholder="usuario"></div><div class="field"><label>Repositório</label><input id="ghRepo" placeholder="ffaccesspassoapasso"></div><div class="field"><label>Branch</label><input id="ghBranch" value="main"></div><div class="field"><label>Pasta das imagens</label><input id="ghFolder" value="assets"></div><button class="primary" id="loadGithubImages" type="button">Carregar</button></div><div class="github-gallery" id="githubGallery"></div></div></div></div></div>
             </div>
           </div>
         </section>
 
-
-        
-
         <section class="admin-pane" id="pane-backup">
-          <div class="pane-title"><div><h3>Backup e transferência</h3><p>Exporte tudo, inclusive imagens adicionadas pelo editor, e importe em outro navegador.</p></div></div>
-          <div class="storage-note"><b>Backup local:</b> use esta área para guardar uma cópia completa. Quando a Publicação no GitHub estiver configurada, os botões Salvar também atualizam os arquivos usados pelos links públicos.</div>
-          <div class="io-grid" style="margin-top:16px"><div class="panel-box"><h3 style="margin-top:0">Exportar</h3><p class="hint">Gera um arquivo JSON com condomínios, menus, etapas e os prints enviados.</p><button class="primary" id="exportBackup" type="button">Baixar backup completo</button></div><div class="panel-box"><h3 style="margin-top:0">Importar</h3><p class="hint">Restaura um backup completo criado por este sistema.</p><label class="upload-label">📥 Selecionar backup<input id="importBackup" type="file" accept="application/json,.json" hidden></label></div></div>
+          <div class="pane-title"><div><h3>Backup e transferência</h3><p>Exporte tudo (incluindo os prints enviados) para guardar ou abrir em outro computador.</p></div></div>
+          <div class="io-grid"><div class="panel-box"><h3 style="margin-top:0">Exportar backup</h3><p class="hint">Gera um arquivo JSON com condomínios, menus, etapas e imagens.</p><button class="primary" id="exportBackup" type="button">Baixar backup completo</button></div><div class="panel-box"><h3 style="margin-top:0">Importar backup</h3><p class="hint">Restaura um backup criado por este sistema.</p><label class="upload-label">📥 Selecionar backup<input id="importBackup" type="file" accept="application/json,.json" hidden></label></div></div>
           <div class="panel-box" style="margin-top:16px"><h3 style="margin-top:0">Restaurar demonstração</h3><p class="hint">Apaga as edições locais e volta para os tutoriais originais.</p><button class="danger" id="resetData" type="button">Restaurar dados iniciais</button></div>
         </section>
       </div>
     </div>
-  </div>
-</div>
-<div class="connection-layer" id="connectionLayer" hidden>
-  <div class="connection-card" role="dialog" aria-modal="true" aria-labelledby="connectionTitle">
-    <div class="connection-head"><div><span class="eyebrow">☁️ Sincronização</span><h3 id="connectionTitle">Conectar ao GitHub</h3><p>O repositório já está configurado. Informe o token somente na primeira vez; depois, qualquer botão <b>Salvar</b> publica automaticamente.</p></div><button class="icon-close" id="closeConnection" type="button" aria-label="Fechar">×</button></div>
-    <div class="connection-status" id="connectionStatus"><span class="sync-dot" id="syncDot"></span><div><b id="syncTitle">Conexão não configurada</b><div class="cloud-note" id="syncText">Informe os dados abaixo para ativar a publicação automática.</div></div></div>
-    <div class="connection-grid">
-      <div class="repo-fixed-card"><div><small>Repositório configurado</small><b>ffcomunicacoes/ffaccesspassoapasso</b></div><span>main</span></div>
-      <input id="syncOwner" type="hidden" value="ffcomunicacoes">
-      <input id="syncRepo" type="hidden" value="ffaccesspassoapasso">
-      <input id="syncBranch" type="hidden" value="main">
-      <div class="field"><label>Token do GitHub</label><input id="syncToken" type="password" placeholder="Cole somente uma vez" autocomplete="off"><div class="hint">O token fica salvo apenas neste navegador. Depois da primeira conexão, você não precisa preencher novamente.</div></div>
-    </div>
-    <div class="connection-help">O token não é colocado no HTML nem enviado aos moradores. Ele fica somente nesta sessão do navegador. O teste abaixo verifica também se o token consegue <b>gravar</b> no repositório.</div>
-    <div class="connection-actions"><button class="secondary" id="testSync" type="button">Testar gravação</button><button class="danger" id="clearSavedToken" type="button">Trocar token</button><button class="save" id="connectAndContinue" type="button">Conectar e continuar</button></div>
   </div>
 </div>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
@@ -337,61 +377,28 @@ const SEED_TUTORIALS={
     {img:'assets/documentos-menu.jpeg',x:63,y:57,w:30,h:6,highlight:true,title:'Ou escolha “Criar Pasta”',text:'Para organizar os arquivos, toque em “Criar Pasta”.'}
   ]}
 };
+
 const clone=v=>JSON.parse(JSON.stringify(v));
 const DEFAULT={meta:{updatedAt:0},admin:{user:'admin',passHash:'240be518fabd2724ddb6f04eeb1da5967448d7e831c08c8fa822809f74c720a9'},github:{owner:'ffcomunicacoes',repo:'ffaccesspassoapasso',branch:'main',folder:'assets'},features:clone(SEED_FEATURES),tutorials:clone(SEED_TUTORIALS),condos:{'Showroom F&F Comunicações':{},'Paraíso dos Lagos':{}}};
 Object.keys(SEED_FEATURES).forEach(k=>{DEFAULT.condos['Showroom F&F Comunicações'][k]=true;DEFAULT.condos['Paraíso dos Lagos'][k]=!['cadastrar','chave','prestadores'].includes(k)});
 
 const $=id=>document.getElementById(id);
 const esc=(s='')=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const STORAGE_KEY='ffaccess_help_v10';
+const STORAGE_KEY='ffaccess_help_pdf_v1';
 let state=loadState();
 let currentTutorial=null,stepIndex=0,editKey=null,editStep=0,drawing=false,drawStart=null;
-let pendingPublishReason=null;
 let currentPublicUrl=null,currentEditorUrl=null;
-let lockedCondo=null;
 
-function migrate(s){if(!s)return clone(DEFAULT);s.meta=s.meta||{updatedAt:0};s.admin=s.admin||clone(DEFAULT.admin);if(s.admin.pass&&!s.admin.passHash){s.admin.passHash=null}s.github={...clone(DEFAULT.github),...(s.github||{})};s.features=s.features||clone(SEED_FEATURES);s.tutorials=s.tutorials||clone(SEED_TUTORIALS);s.condos=s.condos||clone(DEFAULT.condos);const featureKeys=Object.keys(s.features);featureKeys.forEach((k,i)=>{const f=s.features[k]||{};if(typeof f.featured!=='boolean')f.featured=PRIMARY_FEATURE_KEYS.includes(k)||(i<8&&!SEED_FEATURES[k]);s.features[k]=f});for(const c of Object.keys(s.condos))for(const k of featureKeys)if(typeof s.condos[c][k]!=='boolean')s.condos[c][k]=true;return s}
-function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem('ffaccess_help_v8')||localStorage.getItem('ffaccess_help_v7')||localStorage.getItem('ffaccess_help_v6')||localStorage.getItem('ffaccess_help_v5');return raw?migrate(JSON.parse(raw)):clone(DEFAULT)}catch{return clone(DEFAULT)}}
+function migrate(s){if(!s)return clone(DEFAULT);s.meta=s.meta||{updatedAt:0};s.admin=s.admin||clone(DEFAULT.admin);s.github={...clone(DEFAULT.github),...(s.github||{})};s.features=s.features||clone(SEED_FEATURES);s.tutorials=s.tutorials||clone(SEED_TUTORIALS);s.condos=s.condos||clone(DEFAULT.condos);const featureKeys=Object.keys(s.features);featureKeys.forEach((k,i)=>{const f=s.features[k]||{};if(typeof f.featured!=='boolean')f.featured=PRIMARY_FEATURE_KEYS.includes(k)||(i<8&&!SEED_FEATURES[k]);s.features[k]=f});for(const c of Object.keys(s.condos))for(const k of featureKeys)if(typeof s.condos[c][k]!=='boolean')s.condos[c][k]=true;return s}
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem('ffaccess_help_v10')||localStorage.getItem('ffaccess_help_v8');return raw?migrate(JSON.parse(raw)):clone(DEFAULT)}catch{return clone(DEFAULT)}}
 function persist(touch=true){if(touch){state.meta=state.meta||{};state.meta.updatedAt=Date.now()}localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2300)}
-function condo(){return lockedCondo||$('condoSelect').value||Object.keys(state.condos)[0]}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2500)}
+function condo(){return $('condoSelect').value||Object.keys(state.condos)[0]}
 function enabled(k,c=condo()){return !!state.condos[c]?.[k]}
 function clamp(v,min=0,max=100){const n=Number(v);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):min}
 function num(v){return Number.isFinite(Number(v))?Math.round(Number(v)*10)/10:''}
 function normalize(s){return String(s||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9 ]/g,' ')}
-function slugify(s){return normalize(s).trim().replace(/\s+/g,'-').replace(/-+/g,'-')}
-function condoBySlug(slug){return Object.keys(state.condos).find(n=>slugify(n)===slug)||null}
-function publicBaseUrl(){
-  const detected=detectGithub();
-  if(detected){const parts=location.pathname.split('/').filter(Boolean);const basePath=detected.repo===detected.owner+'.github.io'?'/':`/${detected.repo}/`;return `${location.protocol}//${location.host}${basePath}`}
-  const owner=(state.github?.owner||'').trim(),repo=(state.github?.repo||'').trim();
-  if(owner&&repo){const basePath=repo===owner+'.github.io'?'/':`/${encodeURIComponent(repo)}/`;return `https://${owner}.github.io${basePath}`}
-  const u=new URL(location.href);u.search='';u.hash='';return u.toString();
-}
-function publicUrlForCondo(name){const u=new URL(publicBaseUrl());u.searchParams.set('condominio',slugify(name));return u.toString()}
 async function sha256(text){const buf=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(text));return [...new Uint8Array(buf)].map(b=>b.toString(16).padStart(2,'0')).join('')}
-function detectGithub(){if(!location.hostname.endsWith('.github.io'))return null;const owner=location.hostname.split('.')[0];const parts=location.pathname.split('/').filter(Boolean);const repo=parts[0]||owner+'.github.io';return {owner,repo}}
-
-function cloudBase(){const detected=detectGithub();return {owner:state.github?.owner||detected?.owner||'',repo:state.github?.repo||detected?.repo||'',branch:state.github?.branch||'main'}}
-function githubToken(){return localStorage.getItem('ffaccess_github_token_saved')||sessionStorage.getItem('ffaccess_github_token')||''}
-function utf8ToBase64(text){const bytes=new TextEncoder().encode(text);let bin='';for(let i=0;i<bytes.length;i++)bin+=String.fromCharCode(bytes[i]);return btoa(bin)}
-async function blobToBase64(blob){const buf=new Uint8Array(await blob.arrayBuffer());let bin='';const chunk=0x8000;for(let i=0;i<buf.length;i+=chunk)bin+=String.fromCharCode(...buf.subarray(i,i+chunk));return btoa(bin)}
-async function ghRequest(path,options={}){const {owner,repo}=cloudBase(),token=githubToken();if(!owner||!repo)throw new Error('Repositório não configurado');if(!token)throw new Error('Token do GitHub não informado');const r=await fetch(`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}${path}`,{...options,headers:{Accept:'application/vnd.github+json',Authorization:`Bearer ${token}`,'X-GitHub-Api-Version':'2022-11-28',...(options.headers||{})}});if(!r.ok){let detail='';try{detail=(await r.json()).message||''}catch{}const accepted=r.headers.get('x-accepted-github-permissions');const suffix=accepted?` • Permissão esperada: ${accepted}`:'';throw new Error(`GitHub ${r.status}${detail?': '+detail:''}${suffix}`)}return r.status===204?null:r.json()}
-async function ghPutFile(path,contentBase64,message){const {branch}=cloudBase();let sha;try{const f=await ghRequest(`/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(branch)}`);sha=f.sha}catch(e){if(!String(e.message).includes('404'))throw e}const body={message,content:contentBase64,branch};if(sha)body.sha=sha;return ghRequest(`/contents/${path.split('/').map(encodeURIComponent).join('/')}`,{method:'PUT',headers:{'Content-Type':'application/json'},body:JSON.stringify(body)})}
-function publicPackageForCondo(name){const keys=Object.keys(state.features).filter(k=>enabled(k,name));const features={},tutorials={};for(const k of keys){features[k]=clone(state.features[k]);if(state.tutorials[k])tutorials[k]=clone(state.tutorials[k])}return {version:1,updatedAt:state.meta?.updatedAt||Date.now(),condominio:name,features,tutorials}}
-async function publishLocalImages(){for(const [key,t] of Object.entries(state.tutorials)){for(const step of t.steps||[]){const id=imageId(step.img);if(!id)continue;const blob=await imageGet(id);if(!blob)continue;const ext=blob.type==='image/png'?'png':blob.type==='image/jpeg'?'jpg':'webp';const path=`assets/uploads/${id}.${ext}`;await ghPutFile(path,await blobToBase64(blob),`Atualiza imagem do tutorial ${state.features[key]?.label||key}`);step.img=path}}}
-let publishing=false;
-function setSyncStatus(kind,title,text){const dot=$('syncDot');if(!dot)return;dot.className='sync-dot'+(kind?' '+kind:'');$('syncTitle').textContent=title;$('syncText').textContent=text}
-async function publishAll(reason='Atualiza central de ajuda'){if(publishing)return false;const cfg=cloudBase();if(!cfg.owner||!cfg.repo||!githubToken()){pendingPublishReason=reason;openConnection('Configure a conexão para publicar esta alteração.');return false}publishing=true;document.querySelectorAll('.save').forEach(b=>b.classList.add('publishing'));setSyncStatus('warn','Publicando...','Enviando alterações e imagens para o GitHub.');try{persist(true);await publishLocalImages();persist(false);const adminState=clone(state);if(adminState.admin){delete adminState.admin.pass;if(!adminState.admin.passHash)adminState.admin.passHash=''}await ghPutFile('data/admin-config.json',utf8ToBase64(JSON.stringify(adminState,null,2)),reason);for(const name of Object.keys(state.condos)){const pkg=publicPackageForCondo(name);await ghPutFile(`data/condominios/${slugify(name)}.json`,utf8ToBase64(JSON.stringify(pkg,null,2)),`${reason} - ${name}`)}setSyncStatus('ok','Publicado com sucesso','As configurações foram gravadas no GitHub. Os links públicos leem o arquivo publicado diretamente do repositório.');toast('Salvo e publicado para todos os aparelhos.');return true}catch(err){console.error(err);setSyncStatus('err','Falha na publicação',err.message||'Não foi possível publicar.');toast('ATENÇÃO: ficou salvo só neste computador. Corrija a conexão do GitHub e publique novamente.');return false}finally{publishing=false;document.querySelectorAll('.save').forEach(b=>b.classList.remove('publishing'))}}
-async function fetchJsonNoCache(path){const sep=path.includes('?')?'&':'?';const r=await fetch(path+sep+'v='+Date.now(),{cache:'no-store',headers:{'Cache-Control':'no-cache','Pragma':'no-cache'}});if(!r.ok)throw new Error(String(r.status));return r.json()}
-function rawGithubUrl(path){const d=detectGithub();if(!d)return null;const branch=(state.github?.branch||'main').trim()||'main';const clean=String(path||'').replace(/^\/+/, '');return `https://raw.githubusercontent.com/${encodeURIComponent(d.owner)}/${encodeURIComponent(d.repo)}/${encodeURIComponent(branch)}/${clean}` }
-async function fetchPublishedJson(path){const raw=rawGithubUrl(path);let lastErr=null;for(const url of [raw,path].filter(Boolean)){for(let attempt=0;attempt<2;attempt++){try{return await fetchJsonNoCache(url)}catch(e){lastErr=e;if(attempt===0)await new Promise(r=>setTimeout(r,350))}}}throw lastErr||new Error('Não foi possível carregar o conteúdo publicado.')}
-async function loadPublicPackage(slug){return fetchPublishedJson(`data/condominios/${encodeURIComponent(slug)}.json`)}
-function publicCacheKey(slug){return 'ffaccess_public_cache_'+slug}
-function cachePublicPackage(slug,pkg){try{localStorage.setItem(publicCacheKey(slug),JSON.stringify(pkg))}catch{}}
-function getCachedPublicPackage(slug){try{return JSON.parse(localStorage.getItem(publicCacheKey(slug))||'null')}catch{return null}}
-async function loadRemoteAdmin(){try{return migrate(await fetchPublishedJson('data/admin-config.json'))}catch{return null}}
-
 
 /* IndexedDB image storage */
 const DB_NAME='ffaccess_help_db',DB_VERSION=1,STORE='images';
@@ -404,7 +411,124 @@ function imageId(ref){return typeof ref==='string'&&ref.startsWith('idb:')?ref.s
 async function resolveImage(ref){if(!ref)return'';const id=imageId(ref);if(!id)return ref;const blob=await imageGet(id);return blob?URL.createObjectURL(blob):''}
 function revokeUrl(which){if(which==='public'&&currentPublicUrl){URL.revokeObjectURL(currentPublicUrl);currentPublicUrl=null}if(which==='editor'&&currentEditorUrl){URL.revokeObjectURL(currentEditorUrl);currentEditorUrl=null}}
 
-function renderCondoSelects(){const publicSelect=$('condoSelect'),adminSelect=$('adminCondo');if(lockedCondo){publicSelect.innerHTML=`<option value="${esc(lockedCondo)}">${esc(lockedCondo)}</option>`;publicSelect.value=lockedCondo;publicSelect.hidden=true;$('lockedCondoName').hidden=false;$('lockedCondoName').textContent=lockedCondo;if(adminSelect){adminSelect.innerHTML=''}}else{const names=Object.keys(state.condos);for(const el of [publicSelect,adminSelect]){if(!el)continue;const old=el.value;el.innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');if(state.condos[old])el.value=old}publicSelect.hidden=false;$('lockedCondoName').hidden=true;$('lockedCondoName').textContent=''}$('condoPill').textContent=condo()}
+/* =========================================================
+   GERADOR DE PDF COMPACTO (MÍNIMO DE PÁGINAS A4)
+   ========================================================= */
+async function resolveImageDataUrl(ref){
+  if(!ref) return '';
+  const id=imageId(ref);
+  if(id){
+    const blob=await imageGet(id);
+    if(!blob) return '';
+    return new Promise(res=>{
+      const r=new FileReader();
+      r.onload=()=>res(r.result);
+      r.onerror=()=>res('');
+      r.readAsDataURL(blob);
+    });
+  }
+  return ref;
+}
+
+async function generateOrganizedPDF({titleSubtitle, tutorialKeys}){
+  if(!tutorialKeys.length) return toast('Nenhum tutorial selecionado para gerar o PDF.');
+  toast('Organizando layout compacto do PDF...');
+
+  const root=$('pdfPrintRoot');
+  const today=new Date().toLocaleDateString('pt-BR');
+  let sectionsHtml='';
+  let totalSteps=0;
+
+  for(const k of tutorialKeys){
+    const feat=state.features[k];
+    const tut=state.tutorials[k];
+    if(!feat || !tut || !tut.steps?.length) continue;
+
+    let stepsHtml='';
+    for(let i=0;i<tut.steps.length;i++){
+      const s=tut.steps[i];
+      totalSteps++;
+      const imgSrc=await resolveImageDataUrl(s.img);
+      let spotHtml='';
+      if(imgSrc && s.highlight!==false){
+        const x=clamp(s.x),y=clamp(s.y);
+        const w=Math.max(2,Math.min(100-x,clamp(s.w,1,100)));
+        const h=Math.max(2,Math.min(100-y,clamp(s.h,1,100)));
+        spotHtml=`<div class="pdf-spot" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`;
+      }
+      stepsHtml+=`
+        <div class="pdf-step-card">
+          <div class="pdf-shot-wrap">
+            ${imgSrc ? `<img src="${esc(imgSrc)}" alt="Passo ${i+1}">${spotHtml}` : `<div class="pdf-no-img">Sem imagem</div>`}
+          </div>
+          <div class="pdf-step-body">
+            <span class="pdf-step-badge"><i>${i+1}</i> PASSO ${i+1}</span>
+            <h3>${esc(s.title || `Etapa ${i+1}`)}</h3>
+            <p>${esc(s.text || '')}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    sectionsHtml+=`
+      <section class="pdf-tutorial">
+        <div class="pdf-tut-banner">
+          <h2>${esc(feat.icon||'📌')} ${esc(tut.title || feat.label)}</h2>
+          <span>${tut.steps.length} ${tut.steps.length===1?'etapa':'etapas'}</span>
+        </div>
+        <div class="pdf-steps-grid">${stepsHtml}</div>
+      </section>
+    `;
+  }
+
+  if(!sectionsHtml) return toast('Os tutoriais selecionados ainda não possuem etapas.');
+
+  root.innerHTML=`
+    <div class="pdf-doc-header">
+      <div class="pdf-brand">
+        <div class="pdf-logo">F&F</div>
+        <div>
+          <h1>Manual Ilustrado — F&F Access</h1>
+          <p>Guia rápido passo a passo</p>
+        </div>
+      </div>
+      <div class="pdf-meta">
+        <b>${esc(titleSubtitle)}</b>
+        Emitido em ${today} • ${totalSteps} etapas
+      </div>
+    </div>
+    ${sectionsHtml}
+    <div class="pdf-footer">
+      <span>F&F Comunicações — Central de Ajuda F&F Access</span>
+      <span>Documento diagramado em formato compacto</span>
+    </div>
+  `;
+
+  // Aguarda carregamento de todas as imagens antes de chamar a impressão/PDF
+  const imgs=[...root.querySelectorAll('img')];
+  await Promise.all(imgs.map(img=>img.complete ? Promise.resolve() : new Promise(r=>{img.onload=r;img.onerror=r})));
+
+  const prevTitle=document.title;
+  document.title=`Manual-FF-Access-${titleSubtitle.replace(/[^a-zA-Z0-9_-]+/g,'-')}`;
+  setTimeout(()=>{
+    window.print();
+    document.title=prevTitle;
+  },180);
+}
+
+/* UI & Navegação Pública */
+function renderCondoSelects(){
+  const publicSelect=$('condoSelect'),adminSelect=$('adminCondo');
+  const names=Object.keys(state.condos);
+  for(const el of [publicSelect,adminSelect]){
+    if(!el)continue;
+    const old=el.value;
+    el.innerHTML=names.map(n=>`<option value="${esc(n)}">${esc(n)}</option>`).join('');
+    if(state.condos[old])el.value=old;
+  }
+  $('condoPill').textContent=condo();
+}
+
 function renderTopics(){
   const enabledItems=Object.entries(state.features).filter(([k])=>enabled(k));
   let principal=enabledItems.filter(([,f])=>f.featured!==false).slice(0,8);
@@ -417,164 +541,239 @@ function renderTopics(){
 
 function showWelcome(){
   revokeUrl('public');currentTutorial=null;stepIndex=0;
+  $('exportSinglePdfBtn').hidden=true;
   const items=Object.entries(state.features).filter(([k])=>enabled(k));
   const principal=items.filter(([,f])=>f.featured!==false).slice(0,8);
   $('stepImage').hidden=true;$('spot').hidden=true;$('publicEmpty').hidden=false;$('publicEmpty').className='welcome-screen';
-  $('publicEmpty').innerHTML=`<h4>Encontre o passo a passo que precisa</h4><p>Use a busca acima para pesquisar entre todos os ${items.length} tutoriais disponíveis ou escolha um dos ${principal.length||Math.min(items.length,8)} acessos principais.</p>`;
+  $('publicEmpty').innerHTML=`<h4>Encontre ou gere o PDF do passo a passo</h4><p>Pesquise entre os ${items.length} tutoriais disponíveis, clique em um dos ${principal.length||Math.min(items.length,8)} acessos ao lado ou clique em <b>PDF Completo</b> no topo para baixar o guia inteiro.</p>`;
   $('tutorialTitle').textContent='Central de tutoriais';
-  $('tutorialSub').textContent=lockedCondo?`Conteúdo disponível para ${lockedCondo}`:'Conteúdo do condomínio selecionado';
+  $('tutorialSub').textContent='Conteúdo do condomínio selecionado';
   $('counter').textContent='PRONTO PARA BUSCAR';
-  $('stepTitle').textContent='A tela inicial mostra somente os principais';
-  $('stepText').textContent=items.length?`Existem ${items.length} tutoriais habilitados. Os demais continuam acessíveis pela busca, sem poluir a página inicial.`:'Nenhum tutorial está habilitado para este condomínio.';
+  $('stepTitle').textContent='Selecione um tutorial';
+  $('stepText').textContent='Ao abrir um tutorial, você pode navegar na tela ou baixar o PDF compacto somente daquele passo a passo.';
   $('progressBar').style.width='0%';$('prevBtn').disabled=true;$('nextBtn').disabled=true;$('nextBtn').textContent='Pesquise acima';
 }
 
-
-function renderPublicLinks(){const box=$('publicLinks');if(!box)return;box.innerHTML=Object.keys(state.condos).map(name=>{const url=publicUrlForCondo(name);return `<div class="public-link-row"><input readonly value="${esc(url)}" aria-label="Link de ${esc(name)}"><button class="secondary copy-condo-link" type="button" data-name="${esc(name)}">Copiar</button><button class="secondary open-condo-link" type="button" data-name="${esc(name)}">Abrir</button></div>`}).join('');box.querySelectorAll('.copy-condo-link').forEach(b=>b.addEventListener('click',async()=>{const url=publicUrlForCondo(b.dataset.name);try{await navigator.clipboard.writeText(url);toast('Link copiado.')}catch{prompt('Copie o link:',url)}}));box.querySelectorAll('.open-condo-link').forEach(b=>b.addEventListener('click',()=>window.open(publicUrlForCondo(b.dataset.name),'_blank','noopener')))}
 function showPublicEmpty(msg){revokeUrl('public');$('stepImage').hidden=true;$('spot').hidden=true;$('publicEmpty').className='empty-screen';$('publicEmpty').textContent=msg;$('publicEmpty').hidden=false;$('progressBar').style.width='0%'}
 function placePublicSpot(step){const sp=$('spot');if(!step||step.highlight===false){sp.hidden=true;return}const x=clamp(step.x),y=clamp(step.y),w=Math.max(1,Math.min(100-x,clamp(step.w,1,100))),h=Math.max(1,Math.min(100-y,clamp(step.h,1,100)));sp.style.left=x+'%';sp.style.top=y+'%';sp.style.width=w+'%';sp.style.height=h+'%';$('badge').textContent=stepIndex+1;sp.hidden=false}
-async function renderStep(){const t=state.tutorials[currentTutorial];if(!t?.steps?.length){showPublicEmpty('Este tutorial ainda não possui etapas.');return}stepIndex=Math.max(0,Math.min(stepIndex,t.steps.length-1));const s=t.steps[stepIndex];$('tutorialTitle').textContent=t.title||state.features[currentTutorial]?.label||'Tutorial';$('tutorialSub').textContent=lockedCondo?'Guia ilustrado passo a passo':`Guia ilustrado para ${condo()}`;$('counter').textContent=`PASSO ${stepIndex+1} DE ${t.steps.length}`;$('stepTitle').textContent=s.title||`Etapa ${stepIndex+1}`;$('stepText').textContent=s.text||'Siga a área destacada na imagem.';$('prevBtn').disabled=stepIndex===0;$('nextBtn').disabled=false;$('nextBtn').textContent=stepIndex===t.steps.length-1?'Concluir ✓':'Próximo →';$('progressBar').style.width=((stepIndex+1)/t.steps.length*100)+'%';if(!s.img){showPublicEmpty('Esta etapa ainda não possui um print.');return}revokeUrl('public');const src=await resolveImage(s.img);if(!src){showPublicEmpty('O print desta etapa não foi encontrado. Abra o Administrador e envie a imagem novamente.');return}if(imageId(s.img))currentPublicUrl=src;const img=$('stepImage');$('publicEmpty').className='empty-screen';$('publicEmpty').hidden=true;$('spot').hidden=true;img.hidden=false;img.onload=()=>requestAnimationFrame(()=>placePublicSpot(s));img.onerror=()=>showPublicEmpty('Não foi possível carregar esta imagem.');img.src=src;if(img.complete&&img.naturalWidth)requestAnimationFrame(()=>placePublicSpot(s))}
-function startTutorial(k){if(!enabled(k)||!state.tutorials[k])return toast('Este tutorial não está disponível para este condomínio.');currentTutorial=k;stepIndex=0;renderStep();$('viewer').scrollIntoView({behavior:'smooth',block:'start'})}
-const SEARCH_INTENTS=[
-  ['enviar',['enviar','envio','mandar','compartilhar']],
-  ['receber',['receber','recebido','chegar','recepcao']],
-  ['criar',['criar','gerar','novo','adicionar']],
-  ['cadastrar',['cadastrar','cadastro','registrar']],
-  ['editar',['editar','alterar','modificar','atualizar']],
-  ['excluir',['excluir','apagar','remover','deletar']],
-  ['consultar',['consultar','ver','visualizar','acessar','abrir']],
-  ['convidar',['convidar','convite']],
-  ['liberar',['liberar','autorizar','permitir']],
-  ['bloquear',['bloquear','bloqueio','negar']]
-];
-function intentSet(text){const n=' '+normalize(text)+' ';const out=new Set();for(const [intent,words] of SEARCH_INTENTS)if(words.some(w=>n.includes(' '+w+' ')))out.add(intent);return out}
-function tutorialSearchText(k,t){const f=state.features[k]||{};return [f.label,f.desc,t.title,...(t.keywords||[])].filter(Boolean).map(normalize)}
-function scoreTutorial(q,k,t){
-  const phrases=tutorialSearchText(k,t),qTokens=[...new Set(q.split(' ').filter(w=>w.length>2))];let score=0;
-  for(const p of phrases){if(!p)continue;if(p===q)score+=120;else{if(q.includes(p)&&p.length>3)score+=35;if(p.includes(q)&&q.length>3)score+=28}const pTokens=new Set(p.split(' ').filter(w=>w.length>2));for(const w of qTokens)if(pTokens.has(w))score+=w.length>=7?5:3}
-  const qi=intentSet(q),ci=intentSet(phrases.join(' '));if(qi.size){for(const intent of qi)score+=ci.has(intent)?30:-16}
-  return score;
+
+async function renderStep(){
+  const t=state.tutorials[currentTutorial];
+  if(!t?.steps?.length){showPublicEmpty('Este tutorial ainda não possui etapas.');return}
+  $('exportSinglePdfBtn').hidden=false;
+  stepIndex=Math.max(0,Math.min(stepIndex,t.steps.length-1));
+  const s=t.steps[stepIndex];
+  $('tutorialTitle').textContent=t.title||state.features[currentTutorial]?.label||'Tutorial';
+  $('tutorialSub').textContent=`Guia ilustrado para ${condo()}`;
+  $('counter').textContent=`PASSO ${stepIndex+1} DE ${t.steps.length}`;
+  $('stepTitle').textContent=s.title||`Etapa ${stepIndex+1}`;
+  $('stepText').textContent=s.text||'Siga a área destacada na imagem.';
+  $('prevBtn').disabled=stepIndex===0;$('nextBtn').disabled=false;$('nextBtn').textContent=stepIndex===t.steps.length-1?'Concluir ✓':'Próximo →';
+  $('progressBar').style.width=((stepIndex+1)/t.steps.length*100)+'%';
+  if(!s.img){showPublicEmpty('Esta etapa ainda não possui um print.');return}
+  revokeUrl('public');
+  const src=await resolveImage(s.img);
+  if(!src){showPublicEmpty('O print desta etapa não foi encontrado.');return}
+  if(imageId(s.img))currentPublicUrl=src;
+  const img=$('stepImage');$('publicEmpty').className='empty-screen';$('publicEmpty').hidden=true;$('spot').hidden=true;img.hidden=false;
+  img.onload=()=>requestAnimationFrame(()=>placePublicSpot(s));
+  img.onerror=()=>showPublicEmpty('Não foi possível carregar esta imagem.');
+  img.src=src;
+  if(img.complete&&img.naturalWidth)requestAnimationFrame(()=>placePublicSpot(s));
 }
+
+function startTutorial(k){if(!enabled(k)||!state.tutorials[k])return toast('Este tutorial não está disponível para este condomínio.');currentTutorial=k;stepIndex=0;renderStep();$('viewer').scrollIntoView({behavior:'smooth',block:'start'})}
+
 function ask(){
   const q=normalize($('question').value.trim());if(!q)return toast('Digite uma pergunta.');
-  const ranked=[];for(const [k,t] of Object.entries(state.tutorials)){if(!enabled(k))continue;ranked.push([scoreTutorial(q,k,t),k])}
-  ranked.sort((a,b)=>b[0]-a[0]);const [bestScore,best]=ranked[0]||[0,null];
-  if(best&&bestScore>=8)startTutorial(best);else toast('Não encontrei esse tutorial. Tente usar palavras como enviar, receber, cadastrar, editar ou excluir.');
+  const qTokens=[...new Set(q.split(' ').filter(w=>w.length>2))];
+  let best=null,bestScore=0;
+  for(const [k,t] of Object.entries(state.tutorials)){
+    if(!enabled(k))continue;
+    const f=state.features[k]||{};
+    const phrases=[f.label,f.desc,t.title,...(t.keywords||[])].filter(Boolean).map(normalize);
+    let score=0;
+    for(const p of phrases){
+      if(p===q)score+=120;
+      else{if(q.includes(p)&&p.length>3)score+=35;if(p.includes(q)&&q.length>3)score+=28}
+      const pTokens=new Set(p.split(' ').filter(w=>w.length>2));
+      for(const w of qTokens)if(pTokens.has(w))score+=5;
+    }
+    if(score>bestScore){bestScore=score;best=k}
+  }
+  if(best&&bestScore>=5)startTutorial(best);else toast('Não encontrei esse tutorial. Tente outras palavras.');
 }
 
-$('askBtn').addEventListener('click',ask);$('question').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});$('prevBtn').addEventListener('click',()=>{if(stepIndex>0){stepIndex--;renderStep()}});$('nextBtn').addEventListener('click',()=>{const t=state.tutorials[currentTutorial];if(!t)return;if(stepIndex<t.steps.length-1){stepIndex++;renderStep()}else toast('Passo a passo concluído!')});$('condoSelect').addEventListener('change',()=>{renderTopics();showWelcome()});
+$('askBtn').addEventListener('click',ask);
+$('question').addEventListener('keydown',e=>{if(e.key==='Enter')ask()});
+$('prevBtn').addEventListener('click',()=>{if(stepIndex>0){stepIndex--;renderStep()}});
+$('nextBtn').addEventListener('click',()=>{const t=state.tutorials[currentTutorial];if(!t)return;if(stepIndex<t.steps.length-1){stepIndex++;renderStep()}else toast('Passo a passo concluído!')});
+$('condoSelect').addEventListener('change',()=>{renderTopics();showWelcome()});
+
+/* Botões de PDF na tela principal */
+$('exportSinglePdfBtn').addEventListener('click',()=>{
+  if(!currentTutorial)return;
+  generateOrganizedPDF({titleSubtitle:condo(),tutorialKeys:[currentTutorial]});
+});
+$('exportCurrentCondoPdf').addEventListener('click',()=>{
+  const c=condo();
+  const keys=Object.keys(state.features).filter(k=>enabled(k,c));
+  generateOrganizedPDF({titleSubtitle:c,tutorialKeys:keys});
+});
 
 /* Admin */
-$('adminBtn').addEventListener('click',()=>{if(lockedCondo)return;$('adminOverlay').classList.add('show');$('loginBox').hidden=false;$('adminPanel').hidden=true});
-$('loginBtn').addEventListener('click',async()=>{const user=$('adminUser').value.trim(),pass=$('adminPass').value;const hash=await sha256(pass);const okUser=user===state.admin.user;const okPass=state.admin.passHash?hash===state.admin.passHash:pass===state.admin.pass;if(okUser&&okPass){if(!state.admin.passHash){state.admin.passHash=hash;delete state.admin.pass;persist()}$('loginBox').hidden=true;$('adminPanel').hidden=false;renderCondoSelects();renderAdminFeatures();renderTutorialList();if(!lockedCondo)renderPublicLinks();loadGithubSettings();loadSyncUI()}else toast('Usuário ou senha inválidos.')});
+$('adminBtn').addEventListener('click',()=>{$('adminOverlay').classList.add('show');$('loginBox').hidden=false;$('adminPanel').hidden=true});
+$('loginBtn').addEventListener('click',async()=>{
+  const user=$('adminUser').value.trim(),pass=$('adminPass').value;
+  const hash=await sha256(pass);
+  const okUser=user===state.admin.user;
+  const okPass=state.admin.passHash?hash===state.admin.passHash:pass===state.admin.pass;
+  if(okUser&&okPass){
+    if(!state.admin.passHash){state.admin.passHash=hash;delete state.admin.pass;persist()}
+    $('loginBox').hidden=true;$('adminPanel').hidden=false;
+    renderCondoSelects();renderAdminFeatures();renderTutorialList();renderPdfCondoList();loadGithubSettings();
+  }else toast('Usuário ou senha inválidos.');
+});
 $('closeAdmin').addEventListener('click',()=>{$('adminOverlay').classList.remove('show');revokeUrl('editor')});
-document.querySelectorAll('.admin-tab').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===btn));document.querySelectorAll('.admin-pane').forEach(p=>p.classList.remove('active'));$('pane-'+btn.dataset.tab).classList.add('active');if(btn.dataset.tab==='editor')renderTutorialList()}));
+document.querySelectorAll('.admin-tab').forEach(btn=>btn.addEventListener('click',()=>{
+  document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===btn));
+  document.querySelectorAll('.admin-pane').forEach(p=>p.classList.remove('active'));
+  $('pane-'+btn.dataset.tab).classList.add('active');
+  if(btn.dataset.tab==='editor')renderTutorialList();
+  if(btn.dataset.tab==='condos')renderPdfCondoList();
+}));
 
-function renderAdminFeatures(){const c=$('adminCondo').value;$('featureList').innerHTML=Object.entries(state.features).map(([k,f])=>`<div class="feature"><input type="checkbox" class="feature-enabled" data-key="${esc(k)}" ${enabled(k,c)?'checked':''}><div><b>${esc(f.icon)} ${esc(f.label)}</b><small>${esc(f.desc)}</small><label style="display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;font-weight:800;color:#42506a"><input type="checkbox" class="feature-featured" data-key="${esc(k)}" ${f.featured!==false?'checked':''} style="width:17px;height:17px;margin:0"> Mostrar nos acessos rápidos</label></div></div>`).join('')}
+function renderPdfCondoList(){
+  const box=$('pdfCondoList');if(!box)return;
+  box.innerHTML=Object.keys(state.condos).map(name=>{
+    const activeKeys=Object.keys(state.features).filter(k=>enabled(k,name));
+    const totalSteps=activeKeys.reduce((acc,k)=>acc+(state.tutorials[k]?.steps?.length||0),0);
+    const estPages=Math.max(1,Math.ceil(totalSteps/6));
+    return `
+      <div class="pdf-condo-row">
+        <div>
+          <b>🏢 ${esc(name)}</b>
+          <small>${activeKeys.length} tutoriais ativos • ${totalSteps} etapas (~${estPages} ${estPages===1?'página':'páginas'} A4)</small>
+        </div>
+        <button class="pdf-btn gen-condo-pdf" type="button" data-name="${esc(name)}">📄 Baixar PDF do Condomínio</button>
+      </div>
+    `;
+  }).join('');
+  box.querySelectorAll('.gen-condo-pdf').forEach(b=>b.addEventListener('click',()=>{
+    const name=b.dataset.name;
+    const keys=Object.keys(state.features).filter(k=>enabled(k,name));
+    generateOrganizedPDF({titleSubtitle:name,tutorialKeys:keys});
+  }));
+}
+
+function renderAdminFeatures(){
+  const c=$('adminCondo').value;
+  $('featureList').innerHTML=Object.entries(state.features).map(([k,f])=>`<div class="feature"><input type="checkbox" class="feature-enabled" data-key="${esc(k)}" ${enabled(k,c)?'checked':''}><div><b>${esc(f.icon)} ${esc(f.label)}</b><small>${esc(f.desc)}</small><label style="display:flex;align-items:center;gap:7px;margin-top:8px;font-size:12px;font-weight:800;color:#42506a"><input type="checkbox" class="feature-featured" data-key="${esc(k)}" ${f.featured!==false?'checked':''} style="width:17px;height:17px;margin:0"> Mostrar nos acessos rápidos</label></div></div>`).join('');
+}
 $('adminCondo').addEventListener('change',renderAdminFeatures);
-$('saveFeatures').addEventListener('click',async()=>{const c=$('adminCondo').value;document.querySelectorAll('#featureList .feature-enabled').forEach(ch=>state.condos[c][ch.dataset.key]=ch.checked);document.querySelectorAll('#featureList .feature-featured').forEach(ch=>{if(state.features[ch.dataset.key])state.features[ch.dataset.key].featured=ch.checked});persist();$('condoSelect').value=c;renderTopics();showWelcome();await publishAll('Atualiza opções do condomínio')});
-$('addCondo').addEventListener('click',async()=>{const n=$('newCondo').value.trim();if(!n)return toast('Digite o nome do condomínio.');if(state.condos[n])return toast('Esse condomínio já existe.');const slug=slugify(n);if(Object.keys(state.condos).some(c=>slugify(c)===slug))return toast('Já existe um condomínio com um nome muito parecido. Use um nome diferente.');state.condos[n]={};Object.keys(state.features).forEach(k=>state.condos[n][k]=true);persist();renderCondoSelects();$('adminCondo').value=n;renderAdminFeatures();$('newCondo').value='';renderPublicLinks();await publishAll('Adiciona condomínio '+n)});
-$('changeAdmin').addEventListener('click',async()=>{const u=$('newAdminUser').value.trim(),p=$('newAdminPass').value;if(!u||p.length<4)return toast('Informe usuário e senha com pelo menos 4 caracteres.');state.admin={user:u,passHash:await sha256(p)};persist();$('adminUser').value=u;$('newAdminUser').value='';$('newAdminPass').value='';await publishAll('Atualiza credencial administrativa')});
+$('saveFeatures').addEventListener('click',()=>{
+  const c=$('adminCondo').value;
+  document.querySelectorAll('#featureList .feature-enabled').forEach(ch=>state.condos[c][ch.dataset.key]=ch.checked);
+  document.querySelectorAll('#featureList .feature-featured').forEach(ch=>{if(state.features[ch.dataset.key])state.features[ch.dataset.key].featured=ch.checked});
+  persist();$('condoSelect').value=c;renderTopics();showWelcome();renderPdfCondoList();
+  toast('Configurações do condomínio salvas.');
+});
+$('addCondo').addEventListener('click',()=>{
+  const n=$('newCondo').value.trim();if(!n)return toast('Digite o nome do condomínio.');
+  if(state.condos[n])return toast('Esse condomínio já existe.');
+  state.condos[n]={};Object.keys(state.features).forEach(k=>state.condos[n][k]=true);
+  persist();renderCondoSelects();$('adminCondo').value=n;renderAdminFeatures();$('newCondo').value='';renderPdfCondoList();
+  toast('Condomínio adicionado.');
+});
+$('changeAdmin').addEventListener('click',async()=>{
+  const u=$('newAdminUser').value.trim(),p=$('newAdminPass').value;
+  if(!u||p.length<4)return toast('Informe usuário e senha com pelo menos 4 caracteres.');
+  state.admin={user:u,passHash:await sha256(p)};persist();$('adminUser').value=u;$('newAdminUser').value='';$('newAdminPass').value='';
+  toast('Credencial alterada.');
+});
 
 /* Tutorial editor */
-function renderTutorialList(){const keys=Object.keys(state.features);if(!editKey||!state.features[editKey])editKey=keys[0]||null;if(!editKey){$('tutorialList').innerHTML='<div class="hint">Nenhum menu criado.</div>';clearEditor();return}$('tutorialList').innerHTML=keys.map(k=>`<button class="tutorial-item ${k===editKey?'active':''}" type="button" data-key="${esc(k)}"><b>${esc(state.features[k].icon)} ${esc(state.features[k].label)}</b><small>${state.tutorials[k]?.steps?.length||0} etapas</small></button>`).join('');document.querySelectorAll('.tutorial-item').forEach(b=>b.addEventListener('click',()=>{saveStepFields();editKey=b.dataset.key;editStep=0;renderTutorialList()}));loadEditor()}
+function renderTutorialList(){
+  const keys=Object.keys(state.features);
+  if(!editKey||!state.features[editKey])editKey=keys[0]||null;
+  if(!editKey){$('tutorialList').innerHTML='<div class="hint">Nenhum menu criado.</div>';clearEditor();return}
+  $('tutorialList').innerHTML=keys.map(k=>`<button class="tutorial-item ${k===editKey?'active':''}" type="button" data-key="${esc(k)}"><b>${esc(state.features[k].icon)} ${esc(state.features[k].label)}</b><small>${state.tutorials[k]?.steps?.length||0} etapas</small></button>`).join('');
+  document.querySelectorAll('.tutorial-item').forEach(b=>b.addEventListener('click',()=>{saveStepFields();editKey=b.dataset.key;editStep=0;renderTutorialList()}));
+  loadEditor();
+}
 function clearEditor(){for(const id of ['edLabel','edIcon','edDesc','edTitle','edKeywords','stTitle','stText','cx','cy','cw','ch'])$(id).value='';$('stepList').innerHTML='';$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('editSpot').hidden=true}
 function loadEditor(){const f=state.features[editKey],t=state.tutorials[editKey]||{title:'',keywords:[],steps:[]};if(!f)return;$('edLabel').value=f.label||'';$('edIcon').value=f.icon||'';$('edDesc').value=f.desc||'';$('edTitle').value=t.title||'';$('edKeywords').value=(t.keywords||[]).join(', ');renderStepList();loadStepForm()}
 function renderStepList(){const steps=state.tutorials[editKey]?.steps||[];$('stepList').innerHTML=steps.map((s,i)=>`<button class="step-pick ${i===editStep?'active':''}" type="button" data-i="${i}"><b>Passo ${i+1}</b><small>${esc(s.title||'Sem título')}</small></button>`).join('');document.querySelectorAll('.step-pick').forEach(b=>b.addEventListener('click',()=>{saveStepFields();editStep=Number(b.dataset.i);renderStepList();loadStepForm()}))}
-async function loadStepForm(){const s=state.tutorials[editKey]?.steps?.[editStep];const ids=['stTitle','stText','cx','cy','cw','ch','drawArea','clearArea','stepUp','stepDown','deleteStep','imageUpload','chooseGithub'];ids.forEach(id=>$(id).disabled=!s);revokeUrl('editor');if(!s){$('stTitle').value='';$('stText').value='';$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Crie uma etapa para começar.';$('editSpot').hidden=true;return}$('stTitle').value=s.title||'';$('stText').value=s.text||'';$('cx').value=num(s.x);$('cy').value=num(s.y);$('cw').value=num(s.w);$('ch').value=num(s.h);if(!s.img){$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Adicione um print para esta etapa.';$('editSpot').hidden=true;return}const src=await resolveImage(s.img);if(!src){$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Imagem não encontrada. Envie o print novamente.';$('editSpot').hidden=true;return}if(imageId(s.img))currentEditorUrl=src;const mi=$('markImage');mi.onload=()=>requestAnimationFrame(renderEditSpot);mi.src=src;mi.hidden=false;$('markPlaceholder').hidden=true;if(mi.complete&&mi.naturalWidth)requestAnimationFrame(renderEditSpot)}
+async function loadStepForm(){const s=state.tutorials[editKey]?.steps?.[editStep];const ids=['stTitle','stText','cx','cy','cw','ch','drawArea','clearArea','stepUp','stepDown','deleteStep','imageUpload','chooseGithub'];ids.forEach(id=>$(id).disabled=!s);revokeUrl('editor');if(!s){$('stTitle').value='';$('stText').value='';$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Crie uma etapa para começar.';$('editSpot').hidden=true;return}$('stTitle').value=s.title||'';$('stText').value=s.text||'';$('cx').value=num(s.x);$('cy').value=num(s.y);$('cw').value=num(s.w);$('ch').value=num(s.h);if(!s.img){$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Adicione um print para esta etapa.';$('editSpot').hidden=true;return}const src=await resolveImage(s.img);if(!src){$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Imagem não encontrada.';$('editSpot').hidden=true;return}if(imageId(s.img))currentEditorUrl=src;const mi=$('markImage');mi.onload=()=>requestAnimationFrame(renderEditSpot);mi.src=src;mi.hidden=false;$('markPlaceholder').hidden=true;if(mi.complete&&mi.naturalWidth)requestAnimationFrame(renderEditSpot)}
 function saveStepFields(){const s=state.tutorials[editKey]?.steps?.[editStep];if(!s)return;s.title=$('stTitle').value.trim();s.text=$('stText').value.trim();for(const [id,k] of [['cx','x'],['cy','y'],['cw','w'],['ch','h']]){const v=parseFloat($(id).value);if(Number.isFinite(v))s[k]=clamp(v)}}
-async function saveTutorialFields(){if(!editKey)return;const label=$('edLabel').value.trim();if(!label)return toast('Informe o nome do menu.');state.features[editKey].label=label;state.features[editKey].icon=$('edIcon').value.trim()||'📌';state.features[editKey].desc=$('edDesc').value.trim();state.tutorials[editKey].title=$('edTitle').value.trim()||('Como usar '+label+'?');state.tutorials[editKey].keywords=$('edKeywords').value.split(',').map(x=>x.trim()).filter(Boolean);saveStepFields();persist();renderTopics();renderAdminFeatures();renderTutorialList();await publishAll('Atualiza tutorial')}
-$('saveTutorial').addEventListener('click',saveTutorialFields);
-$('newTutorial').addEventListener('click',()=>{saveStepFields();const key='menu_'+Date.now();state.features[key]={icon:'📌',label:'Novo menu',desc:'Nova função do sistema.',featured:false};state.tutorials[key]={title:'Como usar este menu?',keywords:['novo menu'],steps:[]};for(const c of Object.keys(state.condos))state.condos[c][key]=(c===$('adminCondo').value);editKey=key;editStep=0;persist();renderTutorialList();renderAdminFeatures();toast('Novo menu criado. Adicione as etapas e os prints.')});
-$('deleteTutorial').addEventListener('click',async()=>{if(!editKey||!confirm('Excluir este menu e todas as etapas?'))return;for(const s of state.tutorials[editKey]?.steps||[]){const id=imageId(s.img);if(id)await imageDelete(id)}delete state.features[editKey];delete state.tutorials[editKey];for(const c of Object.keys(state.condos))delete state.condos[c][editKey];editKey=null;persist();renderTutorialList();renderAdminFeatures();renderTopics();await publishAll('Exclui menu do manual')});
+
+function saveTutorialFields(silent=false){
+  if(!editKey)return false;
+  const label=$('edLabel').value.trim();
+  if(!label){toast('Informe o nome do menu.');return false}
+  state.features[editKey].label=label;
+  state.features[editKey].icon=$('edIcon').value.trim()||'📌';
+  state.features[editKey].desc=$('edDesc').value.trim();
+  state.tutorials[editKey].title=$('edTitle').value.trim()||('Como usar '+label+'?');
+  state.tutorials[editKey].keywords=$('edKeywords').value.split(',').map(x=>x.trim()).filter(Boolean);
+  saveStepFields();persist();renderTopics();renderAdminFeatures();renderTutorialList();renderPdfCondoList();
+  if(!silent)toast('Passo a passo salvo.');
+  return true;
+}
+
+$('saveTutorial').addEventListener('click',()=>saveTutorialFields(false));
+
+/* Botão direto no Editor: salva e gera o PDF do novo passo a passo */
+$('editorGeneratePdf').addEventListener('click',()=>{
+  if(!saveTutorialFields(true))return;
+  generateOrganizedPDF({
+    titleSubtitle:$('adminCondo').value || condo(),
+    tutorialKeys:[editKey]
+  });
+});
+
+$('newTutorial').addEventListener('click',()=>{
+  saveStepFields();
+  const key='menu_'+Date.now();
+  state.features[key]={icon:'📌',label:'Novo passo a passo',desc:'Guia ilustrado.',featured:true};
+  state.tutorials[key]={title:'Novo passo a passo',keywords:['novo'],steps:[{img:'',x:10,y:10,w:30,h:10,highlight:true,title:'Etapa 1',text:'Descreva a primeira ação.'}]};
+  for(const c of Object.keys(state.condos))state.condos[c][key]=true;
+  editKey=key;editStep=0;persist();renderTutorialList();renderAdminFeatures();renderPdfCondoList();
+  toast('Novo passo a passo criado! Adicione os prints e clique em "Gerar PDF deste tutorial".');
+});
+
+$('deleteTutorial').addEventListener('click',async()=>{if(!editKey||!confirm('Excluir este menu e todas as etapas?'))return;for(const s of state.tutorials[editKey]?.steps||[]){const id=imageId(s.img);if(id)await imageDelete(id)}delete state.features[editKey];delete state.tutorials[editKey];for(const c of Object.keys(state.condos))delete state.condos[c][editKey];editKey=null;persist();renderTutorialList();renderAdminFeatures();renderTopics();renderPdfCondoList();toast('Menu excluído.')});
 $('addStep').addEventListener('click',()=>{if(!editKey)return;saveStepFields();state.tutorials[editKey].steps.push({img:'',x:10,y:10,w:30,h:10,highlight:true,title:'Nova etapa',text:'Descreva o que o usuário deve fazer.'});editStep=state.tutorials[editKey].steps.length-1;persist();renderStepList();loadStepForm()});
 $('deleteStep').addEventListener('click',async()=>{const a=state.tutorials[editKey]?.steps;if(!a?.length||!confirm('Excluir esta etapa?'))return;const old=a[editStep];const id=imageId(old?.img);if(id)await imageDelete(id);a.splice(editStep,1);editStep=Math.max(0,Math.min(editStep,a.length-1));persist();renderStepList();loadStepForm();toast('Etapa excluída.')});
 $('stepUp').addEventListener('click',()=>moveStep(-1));$('stepDown').addEventListener('click',()=>moveStep(1));
 function moveStep(d){saveStepFields();const a=state.tutorials[editKey]?.steps,j=editStep+d;if(!a||j<0||j>=a.length)return;[a[editStep],a[j]]=[a[j],a[editStep]];editStep=j;persist();renderStepList();loadStepForm()}
 
-
-/* GitHub image library */
-function loadGithubSettings(){const detected=detectGithub();$('ghOwner').value=state.github.owner||detected?.owner||'';$('ghRepo').value=state.github.repo||detected?.repo||'';$('ghBranch').value=state.github.branch||'main';$('ghFolder').value=state.github.folder||'assets'}
+/* GitHub image library (opcional para buscar imagens prontas) */
+function loadGithubSettings(){$('ghOwner').value=state.github.owner||'ffcomunicacoes';$('ghRepo').value=state.github.repo||'ffaccesspassoapasso';$('ghBranch').value=state.github.branch||'main';$('ghFolder').value=state.github.folder||'assets'}
 async function fetchGithubFolder(owner,repo,branch,path,depth=0){const api=`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${path.split('/').map(encodeURIComponent).join('/')}?ref=${encodeURIComponent(branch)}`;const r=await fetch(api,{headers:{Accept:'application/vnd.github+json'}});if(!r.ok)throw new Error('GitHub '+r.status);const items=await r.json();let out=[];for(const item of Array.isArray(items)?items:[]){if(item.type==='file'&&/\.(png|jpe?g|webp|gif)$/i.test(item.name))out.push({name:item.name,path:item.path,url:item.download_url});else if(item.type==='dir'&&depth<2)out=out.concat(await fetchGithubFolder(owner,repo,branch,item.path,depth+1))}return out}
-async function loadGithubImages(){const owner=$('ghOwner').value.trim(),repo=$('ghRepo').value.trim(),branch=$('ghBranch').value.trim()||'main',folder=$('ghFolder').value.trim().replace(/^\/+|\/+$/g,'')||'assets';if(!owner||!repo)return toast('Informe o usuário e o repositório do GitHub.');state.github={owner,repo,branch,folder};persist();const gallery=$('githubGallery');gallery.innerHTML='<div class="hint">Carregando imagens do GitHub...</div>';try{const imgs=await fetchGithubFolder(owner,repo,branch,folder);if(!imgs.length){gallery.innerHTML='<div class="hint">Nenhuma imagem encontrada nesta pasta.</div>';return}gallery.innerHTML=imgs.map((im,i)=>`<button class="gh-img" type="button" data-i="${i}"><img loading="lazy" src="${esc(im.url)}" alt="${esc(im.name)}"><b>${esc(im.name)}</b><small>${esc(im.path)}</small></button>`).join('');gallery.querySelectorAll('.gh-img').forEach(b=>b.addEventListener('click',async()=>{const step=state.tutorials[editKey]?.steps?.[editStep];if(!step)return;const im=imgs[+b.dataset.i];const detected=detectGithub();const sameRepo=detected&&detected.owner.toLowerCase()===owner.toLowerCase()&&detected.repo.toLowerCase()===repo.toLowerCase();step.img=sameRepo?im.path:im.url;step.highlight=true;persist();await loadStepForm();$('githubPicker').hidden=true;toast('Imagem do GitHub selecionada.')}))}catch(err){console.error(err);gallery.innerHTML='<div class="hint">Não foi possível listar as imagens. Confira repositório, branch e pasta. O repositório precisa ser público.</div>';toast('Erro ao carregar imagens do GitHub.')}}
+async function loadGithubImages(){const owner=$('ghOwner').value.trim(),repo=$('ghRepo').value.trim(),branch=$('ghBranch').value.trim()||'main',folder=$('ghFolder').value.trim().replace(/^\/+|\/+$/g,'')||'assets';if(!owner||!repo)return toast('Informe o usuário e o repositório.');state.github={owner,repo,branch,folder};persist();const gallery=$('githubGallery');gallery.innerHTML='<div class="hint">Carregando imagens...</div>';try{const imgs=await fetchGithubFolder(owner,repo,branch,folder);if(!imgs.length){gallery.innerHTML='<div class="hint">Nenhuma imagem encontrada.</div>';return}gallery.innerHTML=imgs.map((im,i)=>`<button class="gh-img" type="button" data-i="${i}"><img loading="lazy" src="${esc(im.url)}" alt="${esc(im.name)}"><b>${esc(im.name)}</b><small>${esc(im.path)}</small></button>`).join('');gallery.querySelectorAll('.gh-img').forEach(b=>b.addEventListener('click',async()=>{const step=state.tutorials[editKey]?.steps?.[editStep];if(!step)return;step.img=imgs[+b.dataset.i].url;step.highlight=true;persist();await loadStepForm();$('githubPicker').hidden=true;toast('Imagem selecionada.')}))}catch(err){gallery.innerHTML='<div class="hint">Não foi possível listar as imagens.</div>'}}
 $('chooseGithub').addEventListener('click',()=>{$('githubPicker').hidden=false;loadGithubSettings();if(!$('githubGallery').children.length)loadGithubImages()});$('closeGithubPicker').addEventListener('click',()=>{$('githubPicker').hidden=true});$('loadGithubImages').addEventListener('click',loadGithubImages);
-/* New image upload: stores Blob in IndexedDB, supports many screenshots */
-$('imageUpload').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('Use uma imagem JPG, PNG ou WEBP.');if(file.size>18*1024*1024)return toast('A imagem é muito grande. Use um arquivo de até 18 MB.');const step=state.tutorials[editKey]?.steps?.[editStep];if(!step)return;try{const blob=await optimizeImage(file);const oldId=imageId(step.img);if(oldId)await imageDelete(oldId);const id='img_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);await imagePut(id,blob);step.img='idb:'+id;step.highlight=true;persist();await loadStepForm();toast('Print adicionado. Marque a área e depois clique em Salvar.')}catch(err){console.error(err);toast('Não foi possível salvar a imagem neste navegador.')}});
-function optimizeImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Imagem inválida'));img.onload=()=>{const maxW=1600,maxH=2600,scale=Math.min(1,maxW/img.width,maxH/img.height);const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>blob?resolve(blob):reject(new Error('Falha ao converter imagem')),'image/webp',.82)};img.src=reader.result};reader.readAsDataURL(file)})}
+
+/* Upload local de prints */
+$('imageUpload').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('Use uma imagem JPG, PNG ou WEBP.');const step=state.tutorials[editKey]?.steps?.[editStep];if(!step)return;try{const blob=await optimizeImage(file);const oldId=imageId(step.img);if(oldId)await imageDelete(oldId);const id='img_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);await imagePut(id,blob);step.img='idb:'+id;step.highlight=true;persist();await loadStepForm();toast('Print adicionado! Marque a área desejada.')}catch(err){toast('Não foi possível salvar a imagem.')}});
+function optimizeImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Imagem inválida'));img.onload=()=>{const maxW=1400,maxH=2400,scale=Math.min(1,maxW/img.width,maxH/img.height);const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>blob?resolve(blob):reject(new Error('Falha')),'image/webp',.85)};img.src=reader.result};reader.readAsDataURL(file)})}
 function renderEditSpot(){const s=state.tutorials[editKey]?.steps?.[editStep],sp=$('editSpot');if(!s||s.highlight===false||$('markImage').hidden){sp.hidden=true;return}const x=clamp(s.x),y=clamp(s.y),w=Math.max(1,Math.min(100-x,clamp(s.w,1,100))),h=Math.max(1,Math.min(100-y,clamp(s.h,1,100)));sp.style.left=x+'%';sp.style.top=y+'%';sp.style.width=w+'%';sp.style.height=h+'%';sp.hidden=false}
 for(const id of ['cx','cy','cw','ch'])$(id).addEventListener('input',()=>{saveStepFields();const s=state.tutorials[editKey]?.steps?.[editStep];if(s)s.highlight=true;renderEditSpot()});
-$('clearArea').addEventListener('click',()=>{const s=state.tutorials[editKey]?.steps?.[editStep];if(!s)return;s.highlight=false;persist();$('editSpot').hidden=true;toast('Destaque removido. Clique em Salvar para atualizar os aparelhos.')});
-$('drawArea').addEventListener('click',()=>{const s=state.tutorials[editKey]?.steps?.[editStep];if(!s?.img)return toast('Primeiro adicione um print.');drawing=true;$('markStage').classList.add('drawing');toast('Arraste sobre o botão que deseja destacar.')});
+$('clearArea').addEventListener('click',()=>{const s=state.tutorials[editKey]?.steps?.[editStep];if(!s)return;s.highlight=false;persist();$('editSpot').hidden=true;toast('Destaque removido.')});
+$('drawArea').addEventListener('click',()=>{const s=state.tutorials[editKey]?.steps?.[editStep];if(!s?.img)return toast('Primeiro adicione um print.');drawing=true;$('markStage').classList.add('drawing');toast('Arraste sobre a área que deseja destacar.')});
 function stagePoint(ev){const r=$('markImage').getBoundingClientRect();return{x:clamp((ev.clientX-r.left)/r.width*100),y:clamp((ev.clientY-r.top)/r.height*100)}}
 $('markStage').addEventListener('pointerdown',e=>{if(!drawing||$('markImage').hidden)return;drawStart=stagePoint(e);e.currentTarget.setPointerCapture(e.pointerId)});
 $('markStage').addEventListener('pointermove',e=>{if(!drawing||!drawStart)return;const p=stagePoint(e),s=state.tutorials[editKey].steps[editStep];s.highlight=true;s.x=Math.min(drawStart.x,p.x);s.y=Math.min(drawStart.y,p.y);s.w=Math.max(1,Math.abs(p.x-drawStart.x));s.h=Math.max(1,Math.abs(p.y-drawStart.y));$('cx').value=num(s.x);$('cy').value=num(s.y);$('cw').value=num(s.w);$('ch').value=num(s.h);renderEditSpot()});
-$('markStage').addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;drawStart=null;$('markStage').classList.remove('drawing');saveStepFields();persist();toast('Área marcada. Clique em Salvar para atualizar os aparelhos.')});
+$('markStage').addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;drawStart=null;$('markStage').classList.remove('drawing');saveStepFields();persist();toast('Área marcada!')});
 
-
-/* GitHub publishing settings - V8: conexão única, Salvar faz tudo */
-function updateConnectionChip(kind='warn',label='Conectar GitHub'){
-  const chip=$('connectionBtn');if(!chip)return;chip.classList.remove('ok','err');if(kind==='ok')chip.classList.add('ok');if(kind==='err')chip.classList.add('err');$('cloudChipText').textContent=label;
-}
-function loadSyncUI(){
-  const g=cloudBase();$('syncOwner').value='ffcomunicacoes';$('syncRepo').value='ffaccesspassoapasso';$('syncBranch').value='main';$('syncToken').value=githubToken();
-  if(g.owner&&g.repo&&githubToken()){setSyncStatus('ok','Conexão pronta',`${g.owner}/${g.repo} • ${g.branch}`);updateConnectionChip('ok','GitHub conectado')}else{setSyncStatus('warn','Conexão não configurada','Informe o repositório e o token. Depois, todo botão Salvar publica automaticamente.');updateConnectionChip('warn','Conectar GitHub')}
-}
-function openConnection(message=''){$('connectionLayer').hidden=false;loadSyncUI();if(message)setSyncStatus('warn','Publicação necessária',message);setTimeout(()=>$('syncToken').focus(),60)}
-function closeConnection(){$('connectionLayer').hidden=true}
-$('connectionBtn').addEventListener('click',()=>openConnection());$('closeConnection').addEventListener('click',closeConnection);$('connectionLayer').addEventListener('click',e=>{if(e.target===$('connectionLayer'))closeConnection()});
-function captureSyncSettings(){state.github.owner='ffcomunicacoes';state.github.repo='ffaccesspassoapasso';state.github.branch='main';const token=$('syncToken').value.trim();if(token){localStorage.setItem('ffaccess_github_token_saved',token);sessionStorage.setItem('ffaccess_github_token',token)}persist(false)}
-async function testWritePermission(){
-  captureSyncSettings();setSyncStatus('warn','Testando gravação...','Verificando acesso real de escrita no repositório.');
-  const payload={testedAt:new Date().toISOString(),app:'FF Access'};await ghPutFile('data/.ffaccess-connection.json',utf8ToBase64(JSON.stringify(payload,null,2)),'Testa conexão do FF Access');
-  setSyncStatus('ok','Gravação confirmada',`${cloudBase().owner}/${cloudBase().repo} • ${cloudBase().branch}`);updateConnectionChip('ok','GitHub conectado');return true;
-}
-$('testSync').addEventListener('click',async()=>{try{await testWritePermission();toast('Conexão e gravação funcionando.')}catch(e){console.error(e);setSyncStatus('err','Falha na gravação',e.message);updateConnectionChip('err','Erro no GitHub');toast('O GitHub recusou a gravação. Confira token e permissões.')}});
-$('connectAndContinue').addEventListener('click',async()=>{const btn=$('connectAndContinue');btn.classList.add('busy');btn.textContent='Conectando…';try{await testWritePermission();closeConnection();const reason=pendingPublishReason;pendingPublishReason=null;if(reason)await publishAll(reason);else toast('Conexão configurada. Agora, Salvar publica automaticamente.')}catch(e){console.error(e);setSyncStatus('err','Não foi possível conectar',e.message);updateConnectionChip('err','Erro no GitHub')}finally{btn.classList.remove('busy');btn.textContent='Conectar e continuar'}});
-
-/* Backup with uploaded images */
+/* Backup */
 function blobToDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
 function dataURLToBlob(dataURL){const [meta,data]=dataURL.split(',');const mime=(meta.match(/data:([^;]+)/)||[])[1]||'application/octet-stream';const bin=atob(data);const arr=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)arr[i]=bin.charCodeAt(i);return new Blob([arr],{type:mime})}
 $('exportBackup').addEventListener('click',async()=>{const pack={version:1,createdAt:new Date().toISOString(),state:clone(state),images:{}};for(const t of Object.values(state.tutorials))for(const s of t.steps||[]){const id=imageId(s.img);if(id&&!pack.images[id]){const blob=await imageGet(id);if(blob)pack.images[id]=await blobToDataURL(blob)}}const blob=new Blob([JSON.stringify(pack)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='ffaccess-backup-'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1200);toast('Backup gerado.')});
-$('importBackup').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{const pack=JSON.parse(await file.text());if(!pack?.state||typeof pack.state!=='object')throw new Error('Backup inválido');await imageClear();for(const [id,data] of Object.entries(pack.images||{}))await imagePut(id,dataURLToBlob(data));state=migrate(pack.state);persist();currentTutorial=null;editKey=null;renderCondoSelects();renderTopics();renderAdminFeatures();renderTutorialList();showPublicEmpty('Backup importado. Escolha um tutorial.');toast('Backup restaurado com sucesso.')}catch(err){console.error(err);toast('Não foi possível importar este backup.')}});
-$('resetData').addEventListener('click',async()=>{if(!confirm('Restaurar todos os dados iniciais e apagar as imagens adicionadas neste navegador?'))return;await imageClear();state=clone(DEFAULT);persist();currentTutorial=null;editKey=null;renderCondoSelects();renderTopics();renderAdminFeatures();renderTutorialList();showPublicEmpty('Escolha um tutorial para visualizar cada clique na tela.');toast('Dados iniciais restaurados.')});
+$('importBackup').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;try{const pack=JSON.parse(await file.text());if(!pack?.state||typeof pack.state!=='object')throw new Error('Backup inválido');await imageClear();for(const [id,data] of Object.entries(pack.images||{}))await imagePut(id,dataURLToBlob(data));state=migrate(pack.state);persist();currentTutorial=null;editKey=null;renderCondoSelects();renderTopics();renderAdminFeatures();renderTutorialList();renderPdfCondoList();showWelcome();toast('Backup restaurado.')}catch(err){toast('Não foi possível importar este backup.')}});
+$('resetData').addEventListener('click',async()=>{if(!confirm('Restaurar todos os dados iniciais?'))return;await imageClear();state=clone(DEFAULT);persist();currentTutorial=null;editKey=null;renderCondoSelects();renderTopics();renderAdminFeatures();renderTutorialList();renderPdfCondoList();showWelcome();toast('Dados iniciais restaurados.')});
 
-function applyPublicPackage(pkg,{cached=false}={}){
-  if(!pkg?.condominio||!pkg.features||!pkg.tutorials)throw new Error('Pacote público inválido');
-  lockedCondo=pkg.condominio;
-  state=migrate({meta:{updatedAt:pkg.updatedAt||0},admin:clone(DEFAULT.admin),github:clone(DEFAULT.github),features:pkg.features,tutorials:pkg.tutorials,condos:{[pkg.condominio]:Object.fromEntries(Object.keys(pkg.features).map(k=>[k,true]))}});
-  renderCondoSelects();renderTopics();showWelcome();
-  let el=document.getElementById('publicUpdatedInfo');
-  if(!el){el=document.createElement('div');el.id='publicUpdatedInfo';el.className='public-updated';document.querySelector('.hero')?.appendChild(el)}
-  if(pkg.updatedAt){const d=new Date(pkg.updatedAt);el.textContent=(cached?'Última versão salva no aparelho • ':'Conteúdo atualizado em ')+d.toLocaleString('pt-BR')}else el.textContent=cached?'Exibindo última versão salva neste aparelho':'';
-}
-
-async function refreshPublicPackage({silent=false}={}){
-  const slug=new URLSearchParams(location.search).get('condominio');
-  if(!slug)return false;
-  const btn=$('refreshPublic');if(btn){btn.disabled=true;btn.textContent='Atualizando…'}
-  try{
-    const pkg=await loadPublicPackage(slug);cachePublicPackage(slug,pkg);applyPublicPackage(pkg);if(!silent)toast('Conteúdo atualizado.');return true;
-  }catch(e){
-    console.error(e);const cached=getCachedPublicPackage(slug);if(cached){applyPublicPackage(cached,{cached:true});if(!silent)toast('Sem conexão com a versão nova. Exibindo a última versão salva.');return false}
-    document.querySelector('.page').innerHTML='<section class="card hero"><h2>Link ainda não publicado</h2><p>Não foi possível carregar este condomínio. Confirme a publicação no GitHub e tente novamente.</p></section>';$('lockedCondoName').hidden=true;return false;
-  }finally{if(btn){btn.disabled=false;btn.textContent='↻ Atualizar'}}
-}
-
-$('clearSavedToken')?.addEventListener('click',()=>{localStorage.removeItem('ffaccess_github_token_saved');sessionStorage.removeItem('ffaccess_github_token');$('syncToken').value='';setSyncStatus('warn','Token removido','Cole um novo token para continuar publicando.');updateConnectionChip('warn','Conectar GitHub');toast('Token removido deste navegador.')});
-
-async function bootstrap(){
-  const condoParam=new URLSearchParams(location.search).get('condominio');
-  if(condoParam){
-    document.body.classList.add('public-condo');$('adminBtn').hidden=true;$('condoSelect').hidden=true;$('refreshPublic').hidden=false;
-    await refreshPublicPackage({silent:true});return;
-  }
-  const remote=await loadRemoteAdmin();
-  if(remote && (remote.meta?.updatedAt||0) >= (state.meta?.updatedAt||0)){state=remote;persist(false)}
-  renderCondoSelects();renderTopics();renderPublicLinks();showWelcome();loadSyncUI();
-}
-$('refreshPublic').addEventListener('click',()=>refreshPublicPackage());
-let lastPublicRefresh=0;document.addEventListener('visibilitychange',()=>{if(!document.hidden&&document.body.classList.contains('public-condo')&&Date.now()-lastPublicRefresh>30000){lastPublicRefresh=Date.now();refreshPublicPackage({silent:true})}});window.addEventListener('pageshow',()=>{if(document.body.classList.contains('public-condo')){lastPublicRefresh=Date.now();refreshPublicPackage({silent:true})}});
-bootstrap();
+renderCondoSelects();renderTopics();showWelcome();
 </script>
 </body>
 </html>

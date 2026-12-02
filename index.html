@@ -56,14 +56,14 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .github-picker{margin-top:14px;border:1px solid #d7e1ef;border-radius:16px;padding:14px;background:#f8fbff}.github-config{display:grid;grid-template-columns:1fr 1fr 130px 1fr auto;gap:9px;align-items:end}.github-config .field{margin:0}.github-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;max-height:420px;overflow:auto}.gh-img{border:1px solid #dbe3ee;border-radius:12px;background:#fff;padding:8px;text-align:left;min-width:0}.gh-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eef2f7;display:block}.gh-img b{display:block;margin-top:7px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gh-img small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.github-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
 
 /* =========================================================
-   MOTOR DE IMPRESSÃO / PDF PREMIUM (3 COLUNAS x 2 LINHAS = 6/PÁG)
+   MOTOR DE IMPRESSÃO / PDF FULL-PAGE SEM ESPAÇO EM BRANCO
    ========================================================= */
 #pdfPrintRoot{display:none}
 
 @media print{
   @page{
     size:A4 portrait;
-    margin:9mm 10mm 10mm 10mm;
+    margin:8mm 9mm 8mm 9mm;
   }
   html,body{
     background:#fff!important;
@@ -74,10 +74,34 @@ button:disabled{cursor:not-allowed;opacity:.45}
   }
   .appbar,.page,.overlay,.toast{display:none!important}
   #pdfPrintRoot{
-    display:block!important;
+    display:flex!important;
+    flex-direction:column;
     width:100%;
     color:#0f172a;
     font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  }
+
+  /* Modo Página Cheia (1 tutorial com até 6 etapas ocupa 100% da folha A4) */
+  #pdfPrintRoot.pdf-single-fit{
+    min-height:280mm;
+    justify-content:space-between;
+  }
+  #pdfPrintRoot.pdf-single-fit .pdf-tutorial{
+    flex:1;
+    display:flex;
+    flex-direction:column;
+    margin-bottom:0;
+  }
+  #pdfPrintRoot.pdf-single-fit .pdf-steps-grid{
+    flex:1;
+    align-content:stretch;
+  }
+  #pdfPrintRoot.pdf-single-fit .pdf-step-card{
+    height:100%;
+  }
+  #pdfPrintRoot.pdf-single-fit .pdf-phone-area{
+    flex:1;
+    padding:10px;
   }
 
   /* Cabeçalho Executivo */
@@ -87,16 +111,15 @@ button:disabled{cursor:not-allowed;opacity:.45}
     justify-content:space-between;
     background:linear-gradient(135deg,#071343 0%,#15328a 100%);
     color:#fff;
-    padding:12px 16px;
+    padding:11px 16px;
     border-radius:12px;
-    margin-bottom:12px;
-    box-shadow:0 4px 12px rgba(7,19,67,.12);
+    margin-bottom:10px;
+    flex-shrink:0;
   }
   .pdf-brand{display:flex;align-items:center;gap:12px}
   .pdf-logo{
     width:36px;height:36px;border-radius:10px;background:#fff;color:#071343;
     display:grid;place-items:center;font-weight:900;font-size:14px;
-    box-shadow:0 2px 6px rgba(0,0,0,.15);
   }
   .pdf-brand h1{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
   .pdf-brand p{margin:2px 0 0;font-size:10.5px;opacity:.85}
@@ -104,7 +127,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
   .pdf-meta b{display:block;font-size:11.5px;color:#ffb400;font-weight:800}
 
   /* Título do Tutorial */
-  .pdf-tutorial{margin-bottom:14px}
+  .pdf-tutorial{margin-bottom:12px}
   .pdf-tut-banner{
     display:flex;
     align-items:center;
@@ -115,9 +138,10 @@ button:disabled{cursor:not-allowed;opacity:.45}
     border-left:5px solid #071343;
     padding:8px 12px;
     border-radius:8px;
-    margin-bottom:10px;
+    margin-bottom:9px;
     break-after:avoid;
     page-break-after:avoid;
+    flex-shrink:0;
   }
   .pdf-tut-banner h2{
     margin:0;
@@ -136,11 +160,14 @@ button:disabled{cursor:not-allowed;opacity:.45}
     white-space:nowrap;
   }
 
-  /* Grade de 3 Colunas (6 etapas por página A4, sem espaço vazio) */
+  /* Grade Adaptativa */
   .pdf-steps-grid{
     display:grid;
     grid-template-columns:repeat(3,1fr);
     gap:10px;
+  }
+  .pdf-steps-grid.cols-2{
+    grid-template-columns:repeat(2,1fr);
   }
   .pdf-step-card{
     border:1px solid #dce3ee;
@@ -151,7 +178,6 @@ button:disabled{cursor:not-allowed;opacity:.45}
     flex-direction:column;
     break-inside:avoid;
     page-break-inside:avoid;
-    box-shadow:0 2px 8px rgba(15,23,42,.04);
   }
 
   /* Área do Smartphone no topo do Card */
@@ -166,17 +192,17 @@ button:disabled{cursor:not-allowed;opacity:.45}
   }
   .pdf-step-pill{
     position:absolute;
-    top:7px;
-    left:7px;
+    top:8px;
+    left:8px;
     z-index:3;
     display:inline-flex;
     align-items:center;
     gap:4px;
     background:#071343;
     color:#fff;
-    font-size:8.5px;
+    font-size:9px;
     font-weight:800;
-    padding:2px 7px 2px 3px;
+    padding:2px 8px 2px 3px;
     border-radius:999px;
     box-shadow:0 2px 5px rgba(0,0,0,.25);
   }
@@ -184,19 +210,19 @@ button:disabled{cursor:not-allowed;opacity:.45}
     font-style:normal;
     background:#ffb400;
     color:#111;
-    width:14px;height:14px;
+    width:15px;height:15px;
     border-radius:50%;
     display:inline-grid;
     place-items:center;
     font-weight:900;
-    font-size:9px;
+    font-size:9.5px;
   }
 
-  /* Moldura de Celular */
+  /* Moldura de Celular (Maior e nítida para preencher a folha) */
   .pdf-shot-wrap{
     position:relative;
-    width:128px;
-    border-radius:13px;
+    width:156px;
+    border-radius:14px;
     overflow:hidden;
     border:2.5px solid #1e293b;
     background:#0f172a;
@@ -205,13 +231,28 @@ button:disabled{cursor:not-allowed;opacity:.45}
   }
   .pdf-shot-wrap img{
     width:100%;
-    height:218px;
+    height:310px;
     object-fit:cover;
     object-position:top center;
     display:block;
   }
+  /* Quando tiver 1 a 3 passos, o celular fica ainda maior */
+  .pdf-single-row .pdf-shot-wrap{
+    width:190px;
+  }
+  .pdf-single-row .pdf-shot-wrap img{
+    height:420px;
+  }
+  /* Em manuais com vários tutoriais juntos, mantém altura equilibrada */
+  .pdf-multi-mode .pdf-shot-wrap{
+    width:130px;
+  }
+  .pdf-multi-mode .pdf-shot-wrap img{
+    height:225px;
+  }
+
   .pdf-no-img{
-    height:218px;
+    height:260px;
     display:flex;
     align-items:center;
     justify-content:center;
@@ -230,30 +271,30 @@ button:disabled{cursor:not-allowed;opacity:.45}
 
   /* Texto da Instrução abaixo do Celular */
   .pdf-step-body{
-    padding:8px 10px 10px;
-    flex:1;
+    padding:9px 11px 11px;
     display:flex;
     flex-direction:column;
-    justify-content:flex-start;
+    justify-content:center;
     background:#fff;
+    min-height:66px;
   }
   .pdf-step-body h3{
     margin:0 0 4px;
-    font-size:11px;
+    font-size:11.5px;
     line-height:1.25;
     color:#071343;
     font-weight:800;
   }
   .pdf-step-body p{
     margin:0;
-    font-size:9.5px;
+    font-size:10px;
     line-height:1.38;
     color:#475569;
   }
 
-  /* Rodapé */
+  /* Rodapé ancorado no fim da página */
   .pdf-footer{
-    margin-top:10px;
+    margin-top:8px;
     padding-top:6px;
     border-top:1px solid #cbd5e1;
     display:flex;
@@ -261,6 +302,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
     font-size:8.5px;
     color:#64748b;
     font-weight:600;
+    flex-shrink:0;
   }
 }
 
@@ -324,7 +366,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
           <div class="pane-title"><div><h3>Condomínios e opções</h3><p>Ative ou desative funções para cada condomínio e exporte o PDF completo.</p></div><button class="save" id="saveFeatures" type="button">Salvar alterações</button></div>
           <div class="config-grid"><div class="panel-box"><div class="field"><label>Condomínio</label><select id="adminCondo"></select></div><div class="field"><label>Novo condomínio</label><input id="newCondo" placeholder="Ex.: Paraíso dos Lagos"><button class="secondary" id="addCondo" type="button">+ Adicionar condomínio</button></div><hr style="border:0;border-top:1px solid var(--line);margin:20px 0"><div class="field"><label>Novo usuário admin</label><input id="newAdminUser" placeholder="Usuário"><input id="newAdminPass" type="password" placeholder="Nova senha"><button class="secondary" id="changeAdmin" type="button">Alterar credencial</button></div></div><div class="panel-box"><div class="section-head"><div><h3 style="margin:0">Funções disponíveis</h3><div class="hint">Defina o que entra no manual deste condomínio e o que aparece nos acessos rápidos.</div></div></div><div id="featureList"></div></div></div>
           <div class="panel-box" style="margin-top:16px">
-            <div class="section-head"><div><h3 style="margin:0">Gerar Manual PDF por Condomínio</h3><div class="hint">Organiza automaticamente todos os tutoriais ativos do condomínio em grade compacta (até 6 etapas por página) para economizar folhas.</div></div></div>
+            <div class="section-head"><div><h3 style="margin:0">Gerar Manual PDF por Condomínio</h3><div class="hint">Organiza automaticamente todos os tutoriais ativos do condomínio em grade compacta para economizar folhas.</div></div></div>
             <div class="pdf-condo-list" id="pdfCondoList"></div>
           </div>
         </section>
@@ -445,7 +487,7 @@ async function resolveImage(ref){if(!ref)return'';const id=imageId(ref);if(!id)r
 function revokeUrl(which){if(which==='public'&&currentPublicUrl){URL.revokeObjectURL(currentPublicUrl);currentPublicUrl=null}if(which==='editor'&&currentEditorUrl){URL.revokeObjectURL(currentEditorUrl);currentEditorUrl=null}}
 
 /* =========================================================
-   GERADOR DE PDF PREMIUM (3 COLUNAS x 2 LINHAS = 6/PÁGINA A4)
+   GERADOR DE PDF FULL-PAGE SEM ESPAÇO EM BRANCO
    ========================================================= */
 async function resolveImageDataUrl(ref){
   if(!ref) return '';
@@ -471,11 +513,13 @@ async function generateOrganizedPDF({titleSubtitle, tutorialKeys}){
   const today=new Date().toLocaleDateString('pt-BR');
   let sectionsHtml='';
   let totalSteps=0;
+  let validTutorials=0;
 
   for(const k of tutorialKeys){
     const feat=state.features[k];
     const tut=state.tutorials[k];
     if(!feat || !tut || !tut.steps?.length) continue;
+    validTutorials++;
 
     let stepsHtml='';
     for(let i=0;i<tut.steps.length;i++){
@@ -505,18 +549,26 @@ async function generateOrganizedPDF({titleSubtitle, tutorialKeys}){
       `;
     }
 
+    const stepCount=tut.steps.length;
+    const gridClasses=['pdf-steps-grid'];
+    if(stepCount===2 || stepCount===4) gridClasses.push('cols-2');
+    if(validTutorials===1 && tutorialKeys.length===1 && stepCount<=3) gridClasses.push('pdf-single-row');
+
     sectionsHtml+=`
       <section class="pdf-tutorial">
         <div class="pdf-tut-banner">
           <h2>${esc(feat.icon||'📌')} ${esc(tut.title || feat.label)}</h2>
-          <span>${tut.steps.length} ${tut.steps.length===1?'ETAPA':'ETAPAS'}</span>
+          <span>${stepCount} ${stepCount===1?'ETAPA':'ETAPAS'}</span>
         </div>
-        <div class="pdf-steps-grid">${stepsHtml}</div>
+        <div class="${gridClasses.join(' ')}">${stepsHtml}</div>
       </section>
     `;
   }
 
   if(!sectionsHtml) return toast('Os tutoriais selecionados ainda não possuem etapas.');
+
+  // Se for 1 tutorial com até 6 etapas, ativa o modo Full-Page para preencher 100% da folha A4 sem sobras
+  root.className = (validTutorials===1 && totalSteps<=6) ? 'pdf-single-fit' : 'pdf-multi-mode';
 
   root.innerHTML=`
     <div class="pdf-doc-header">

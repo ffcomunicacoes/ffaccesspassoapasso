@@ -8,35 +8,107 @@
 <style>
 :root{
   --navy:#071343;--navy-2:#10266f;--blue:#2563eb;--blue-soft:#eef4ff;
-  --bg:#f5f7fb;--surface:#fff;--surface-2:#f8fafc;--text:#172033;--muted:#697386;
-  --line:#dfe5ee;--green:#148a50;--red:#c9362b;--yellow:#ffb400;--shadow:0 18px 45px rgba(7,19,67,.10);
+  --bg:#f1f5fb;--surface:#fff;--surface-2:#f8fafc;--text:#172033;--muted:#64748b;
+  --line:#dce4f0;--green:#148a50;--red:#c9362b;--yellow:#ffb400;--shadow:0 18px 45px rgba(7,19,67,.09);
   --r-lg:24px;--r-md:16px;--r-sm:12px;
 }
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--text);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+body{
+  margin:0;
+  color:var(--text);
+  font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  background-color:#eef3fa;
+  background-image:
+    radial-gradient(at 0% 0%, rgba(37,99,235,0.12) 0px, transparent 50%),
+    radial-gradient(at 100% 0%, rgba(7,19,67,0.10) 0px, transparent 50%),
+    radial-gradient(at 50% 100%, rgba(255,180,0,0.08) 0px, transparent 55%),
+    radial-gradient(#cbd5e1 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 100% 100%, 24px 24px;
+  min-height:100vh;
+}
 button,input,select,textarea{font:inherit}
 button{cursor:pointer}
 button:disabled{cursor:not-allowed;opacity:.45}
 :focus-visible{outline:3px solid rgba(37,99,235,.28);outline-offset:2px}
 
 /* Header */
-.appbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;box-shadow:0 6px 22px rgba(7,19,67,.18)}
+.appbar{position:sticky;top:0;z-index:40;background:linear-gradient(135deg,#050e33 0%,#0b1e63 60%,#133194 100%);color:#fff;box-shadow:0 8px 28px rgba(7,19,67,.22)}
 .topbar{max-width:1280px;margin:auto;padding:14px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}
-.brand{display:flex;align-items:center;gap:12px;min-width:0}.logo{width:46px;height:46px;border-radius:14px;background:#fff;color:var(--navy);display:grid;place-items:center;font-weight:900;flex:0 0 auto}.brand h1{font-size:18px;margin:0;white-space:nowrap}.brand p{margin:2px 0 0;font-size:12px;opacity:.78}
-.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}.header-actions select,.header-actions button{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.10);color:#fff;padding:0 13px}.header-actions option{color:#111}
+.brand{display:flex;align-items:center;gap:12px;min-width:0}
+.logo{width:46px;height:46px;border-radius:14px;background:linear-gradient(145deg,#ffffff,#e8effc);color:var(--navy);display:grid;place-items:center;font-weight:900;flex:0 0 auto;box-shadow:0 4px 12px rgba(0,0,0,.18)}
+.brand h1{font-size:18px;margin:0;white-space:nowrap}
+.brand p{margin:2px 0 0;font-size:12px;opacity:.8}
+.header-actions{display:flex;align-items:center;gap:9px;flex-wrap:wrap;justify-content:flex-end}
+.header-actions select,.header-actions button{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.11);backdrop-filter:blur(6px);color:#fff;padding:0 13px;transition:.15s}
+.header-actions button:hover{background:rgba(255,255,255,.2)}
+.header-actions option{color:#111}
 
 /* Public */
-.page{max-width:1280px;margin:24px auto 48px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:20px}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
-.hero{padding:28px}.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--blue-soft);color:#3157a5;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;margin-bottom:12px}.hero h2{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0 0 10px}.hero>p{font-size:17px;line-height:1.55;color:var(--muted);margin:0;max-width:760px}
-.ask{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:22px}.ask input{min-height:58px;border:2px solid #d9e0ea;border-radius:16px;padding:0 17px;font-size:18px;background:#fff}.primary{min-height:52px;border:0;border-radius:14px;background:var(--navy);color:#fff;font-weight:800;padding:0 20px}.primary:hover{background:#0c205d}.hint{font-size:13px;line-height:1.45;color:var(--muted);margin-top:9px}
-.quick{padding:22px}.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}.section-head h3{margin:0;font-size:20px}.pill{display:inline-flex;align-items:center;gap:6px;background:#edf3ff;color:#274e9e;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}
-.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}.topic{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px;text-align:left;min-height:106px;transition:.16s ease}.topic:hover{transform:translateY(-2px);box-shadow:0 10px 25px rgba(7,19,67,.08);border-color:#c7d6f7}.topic-icon{width:38px;height:38px;border-radius:12px;background:#f1f5fb;display:grid;place-items:center;font-size:21px}.topic b{display:block;margin-top:9px;font-size:15px}.topic span{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:4px}
-.viewer{grid-column:1/-1;overflow:hidden}.viewer-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}.viewer-head h3{margin:0;font-size:19px}.viewer-actions{display:flex;align-items:center;gap:10px}.walk{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);min-height:620px}.screen-col{background:#edf2f8;padding:24px;display:flex;justify-content:center;align-items:flex-start}.screen-stage{position:relative;width:100%;max-width:370px;overflow:hidden;background:#fff;border:1px solid #dbe3ee;border-radius:26px;box-shadow:0 20px 50px rgba(0,0,0,.18);line-height:0}.screen-stage img{display:block;width:100%;height:auto}.empty-screen{min-height:610px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:32px;color:#59667a;background:linear-gradient(180deg,#fbfdff,#eef3f9);font-weight:750}.spot{position:absolute;border:5px solid var(--yellow);border-radius:16px;box-shadow:0 0 0 9999px rgba(0,0,0,.48),0 0 0 4px rgba(255,255,255,.72);pointer-events:none}.badge{position:absolute;left:-18px;top:-18px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:3px solid #fff;color:#111;font-weight:900;font-size:17px;line-height:1}
-.step-info{padding:34px;display:flex;flex-direction:column;min-width:0}.counter{font-size:13px;font-weight:900;letter-spacing:.03em;color:var(--navy);margin-bottom:12px}.step-info h4{font-size:clamp(24px,3vw,32px);line-height:1.12;margin:0 0 12px}.step-info p{font-size:18px;line-height:1.62;color:#475366;max-width:760px}.step-progress{height:7px;background:#edf0f5;border-radius:999px;overflow:hidden;margin-top:8px}.step-progress span{display:block;height:100%;background:var(--navy);transition:width .2s}.nav{display:flex;gap:12px;margin-top:auto;padding-top:28px}.nav button{flex:1;min-height:56px;border-radius:14px;font-weight:850}.prev{background:#fff;color:var(--navy);border:2px solid #d7e0eb}.next{background:var(--navy);color:#fff;border:2px solid var(--navy)}
-.pdf-btn{min-height:40px;border:1px solid #cbd6f6;background:#eef4ff;color:var(--navy);border-radius:11px;padding:0 14px;font-weight:800;display:inline-flex;align-items:center;gap:6px}.pdf-btn:hover{background:#dce8ff}
+.page{max-width:1280px;margin:26px auto 48px;padding:0 20px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(330px,.85fr);gap:20px}
+.card{background:rgba(255,255,255,.96);backdrop-filter:blur(8px);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow)}
+.hero{padding:28px;position:relative;overflow:hidden}
+.hero::after{content:"";position:absolute;right:-60px;top:-60px;width:220px;height:220px;border-radius:50%;background:radial-gradient(circle,rgba(37,99,235,.09),transparent 70%);pointer-events:none}
+.eyebrow{display:inline-flex;align-items:center;gap:7px;background:var(--blue-soft);color:#254ea8;border:1px solid #d4e3ff;border-radius:999px;padding:7px 12px;font-size:12px;font-weight:800;margin-bottom:12px}
+.hero h2{font-size:clamp(26px,3.4vw,40px);line-height:1.05;margin:0 0 10px;color:var(--navy)}
+.hero>p{font-size:16.5px;line-height:1.55;color:var(--muted);margin:0;max-width:760px}
+.ask{display:grid;grid-template-columns:1fr auto;gap:10px;margin-top:22px}
+.ask input{min-height:58px;border:2px solid #d9e0ea;border-radius:16px;padding:0 17px;font-size:17px;background:#fff;transition:.15s}
+.ask input:focus{border-color:var(--blue)}
+.primary{min-height:52px;border:0;border-radius:14px;background:linear-gradient(135deg,var(--navy),#153394);color:#fff;font-weight:800;padding:0 22px;box-shadow:0 8px 20px rgba(7,19,67,.2);transition:.15s}
+.primary:hover{transform:translateY(-1px);box-shadow:0 10px 24px rgba(7,19,67,.28)}
+.hint{font-size:13px;line-height:1.45;color:var(--muted);margin-top:9px}
+
+.quick{padding:22px}
+.section-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px}
+.section-head h3{margin:0;font-size:20px;color:var(--navy)}
+.pill{display:inline-flex;align-items:center;gap:6px;background:#edf3ff;color:#274e9e;border:1px solid #d5e3ff;border-radius:999px;padding:7px 11px;font-size:12px;font-weight:800;white-space:nowrap}
+.topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.topic{border:1px solid var(--line);background:#fff;border-radius:16px;padding:15px;text-align:left;min-height:106px;transition:.18s ease}
+.topic:hover{transform:translateY(-2px);box-shadow:0 12px 26px rgba(7,19,67,.09);border-color:#b8cdfa;background:#fcfdff}
+.topic-icon{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,#eef4ff,#e2ecff);display:grid;place-items:center;font-size:21px}
+.topic b{display:block;margin-top:9px;font-size:15px;color:var(--navy)}
+.topic span{display:block;color:var(--muted);font-size:12.5px;line-height:1.4;margin-top:4px}
+
+.viewer{grid-column:1/-1;overflow:hidden}
+.viewer-head{padding:18px 22px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;background:#fbfcfe}
+.viewer-head h3{margin:0;font-size:19px;color:var(--navy)}
+.viewer-actions{display:flex;align-items:center;gap:10px}
+.walk{display:grid;grid-template-columns:minmax(330px,430px) minmax(0,1fr);min-height:620px}
+.screen-col{
+  background:radial-gradient(circle at top,#e4ebf7,#d8e2f1);
+  padding:24px;display:flex;justify-content:center;align-items:flex-start
+}
+.screen-stage{position:relative;width:100%;max-width:370px;overflow:hidden;background:#fff;border:2px solid #cbd5e1;border-radius:26px;box-shadow:0 22px 50px rgba(7,19,67,.20);line-height:0}
+.screen-stage img{display:block;width:100%;height:auto}
+.empty-screen{min-height:610px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;padding:32px;color:#59667a;background:linear-gradient(180deg,#fbfdff,#eef3f9);font-weight:750}
+
+/* Destaque e Desfoque na Tela Pública */
+.spot{position:absolute;z-index:4;border:5px solid var(--yellow);border-radius:16px;box-shadow:0 0 0 9999px rgba(4,11,36,.46),0 0 0 4px rgba(255,255,255,.78);pointer-events:none}
+.badge{position:absolute;left:-18px;top:-18px;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;background:var(--yellow);border:3px solid #fff;color:#111;font-weight:900;font-size:17px;line-height:1;box-shadow:0 4px 10px rgba(0,0,0,.25)}
+.blur-box{
+  position:absolute;
+  z-index:3;
+  border-radius:8px;
+  backdrop-filter:blur(9px) brightness(0.95);
+  -webkit-backdrop-filter:blur(9px) brightness(0.95);
+  background:rgba(226,232,240,.52);
+  pointer-events:none;
+}
+
+.step-info{padding:34px;display:flex;flex-direction:column;min-width:0}
+.counter{font-size:13px;font-weight:900;letter-spacing:.04em;color:#2563eb;margin-bottom:12px}
+.step-info h4{font-size:clamp(24px,3vw,32px);line-height:1.12;margin:0 0 12px;color:var(--navy)}
+.step-info p{font-size:18px;line-height:1.62;color:#475366;max-width:760px}
+.step-progress{height:8px;background:#e8eef6;border-radius:999px;overflow:hidden;margin-top:8px}
+.step-progress span{display:block;height:100%;background:linear-gradient(90deg,var(--navy),#2563eb);transition:width .2s}
+.nav{display:flex;gap:12px;margin-top:auto;padding-top:28px}
+.nav button{flex:1;min-height:56px;border-radius:14px;font-weight:850}
+.prev{background:#fff;color:var(--navy);border:2px solid #d7e0eb}
+.next{background:var(--navy);color:#fff;border:2px solid var(--navy)}
+.pdf-btn{min-height:40px;border:1px solid #bfd1fa;background:#eef4ff;color:var(--navy);border-radius:11px;padding:0 14px;font-weight:800;display:inline-flex;align-items:center;gap:6px;transition:.15s}
+.pdf-btn:hover{background:#dce8ff}
 
 /* Welcome */
 .welcome-screen{min-height:560px;padding:24px 18px;display:flex;flex-direction:column;justify-content:center;line-height:1.35;background:linear-gradient(180deg,#fbfdff,#eef4fb)}
@@ -44,19 +116,106 @@ button:disabled{cursor:not-allowed;opacity:.45}
 .welcome-screen p{margin:0 0 16px;color:var(--muted);font-size:14px}
 
 /* Admin */
-.overlay{position:fixed;inset:0;background:rgba(4,11,36,.70);z-index:100;display:none;align-items:center;justify-content:center;padding:14px}.overlay.show{display:flex}.login{width:min(430px,100%);background:#fff;border-radius:24px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.35)}.login h3{font-size:24px;margin:0 0 5px}.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}.field label{font-size:13px;font-weight:850}.field input,.field select,.field textarea{width:100%;border:1px solid #ccd6e3;border-radius:12px;padding:11px 12px;background:#fff;color:var(--text)}.field textarea{min-height:100px;resize:vertical}.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:3px solid rgba(37,99,235,.11)}
-.admin-shell{width:min(1340px,100%);height:min(94vh,920px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.38);display:grid;grid-template-rows:auto 1fr}.admin-head{height:70px;background:var(--navy);color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between}.admin-head b{font-size:18px}.admin-head small{display:block;opacity:.75;margin-top:2px}.close{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.1);color:#fff;font-size:26px}.admin-layout{min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr)}.admin-nav{background:#f7f9fc;border-right:1px solid var(--line);padding:16px;overflow:auto}.nav-title{font-size:11px;font-weight:900;color:#8a94a6;letter-spacing:.08em;text-transform:uppercase;margin:4px 8px 10px}.admin-tab{width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:11px 12px;margin-bottom:6px;font-weight:800;color:#42506a}.admin-tab.active{background:#eaf1ff;border-color:#cbdafa;color:#183a86}.admin-body{min-width:0;overflow:auto;padding:22px;background:#f6f8fc}.admin-pane{display:none}.admin-pane.active{display:block;width:100%;min-width:0}.admin-pane>.pane-title,.admin-pane>.config-grid,.admin-pane>.panel-box,.admin-pane>.editor-grid,.admin-pane>.storage-note,.admin-pane>.io-grid{width:100%;max-width:1120px;margin-left:auto;margin-right:auto}.pane-title{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}.pane-title h3{margin:0;font-size:24px}.pane-title p{margin:5px 0 0;color:var(--muted);font-size:13px}.btn-row{display:flex;gap:9px;flex-wrap:wrap}.secondary{min-height:42px;border:1px solid #ccd6e3;background:#fff;color:var(--navy);border-radius:11px;padding:0 13px;font-weight:800}.save{min-height:42px;border:0;background:var(--green);color:#fff;border-radius:11px;padding:0 14px;font-weight:850;box-shadow:0 6px 16px rgba(20,138,80,.16)}.danger{min-height:42px;border:1px solid #efb5b0;background:#fff;color:var(--red);border-radius:11px;padding:0 14px;font-weight:800}.config-grid{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:20px}.panel-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;box-shadow:0 7px 24px rgba(7,19,67,.04)}.feature{display:grid;grid-template-columns:auto 1fr;gap:11px;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px;align-items:start;background:#fff}.feature input{width:21px;height:21px;margin-top:2px}.feature small{display:block;color:var(--muted);line-height:1.35;margin-top:3px}
-.editor-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}.tutorial-list{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:12px;max-height:690px;overflow:auto}.tutorial-item{width:100%;text-align:left;background:#fff;border:1px solid #dce3ec;border-radius:12px;padding:11px;margin-bottom:8px}.tutorial-item.active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.12)}.tutorial-item small{display:block;color:var(--muted);margin-top:4px}.editor-main{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}.flow-help{background:#eef5ff;border:1px solid #cfe0ff;border-radius:13px;padding:12px 14px;color:#31507f;font-size:13px;line-height:1.5;margin:6px 0 16px}.step-editor{display:grid;grid-template-columns:220px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:16px}.steps-panel{background:#fafbfd;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:300px}.step-pick{width:100%;text-align:left;border:1px solid #dce3ed;background:#fff;border-radius:11px;padding:10px;margin-bottom:7px}.step-pick.active{border-color:var(--blue);background:#edf4ff}.step-pick small{display:block;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.visual-editor{display:grid;grid-template-columns:minmax(280px,390px) minmax(250px,1fr);gap:16px}.mark-stage{position:relative;width:100%;overflow:hidden;background:#eef2f7;border:2px dashed #c7d0dd;border-radius:16px;line-height:0;user-select:none;touch-action:none}.mark-stage img{display:block;width:100%;height:auto}.mark-placeholder{min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;color:var(--muted);padding:30px}.edit-spot{position:absolute;border:4px solid var(--yellow);border-radius:12px;background:rgba(255,180,0,.12);pointer-events:none}.mark-stage.drawing{cursor:crosshair}.upload-label{display:inline-flex;align-items:center;gap:7px;min-height:42px;padding:0 13px;border:1px solid #ccd6e3;background:#fff;color:var(--navy);border-radius:11px;font-weight:800;cursor:pointer}.coords{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}.coords input{text-align:center}.storage-note{padding:12px 14px;border-radius:13px;background:#fff8e6;border:1px solid #f2d48b;color:#76560c;font-size:13px;line-height:1.5}.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}.toast{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,140px);background:#101828;color:#fff;padding:12px 17px;border-radius:12px;transition:.2s;box-shadow:0 12px 30px rgba(0,0,0,.25)}.toast.show{transform:translate(-50%,0)}
+.overlay{position:fixed;inset:0;background:rgba(4,11,36,.72);backdrop-filter:blur(4px);z-index:100;display:none;align-items:center;justify-content:center;padding:14px}
+.overlay.show{display:flex}
+.login{width:min(430px,100%);background:#fff;border-radius:24px;padding:28px;box-shadow:0 30px 90px rgba(0,0,0,.35)}
+.login h3{font-size:24px;margin:0 0 5px;color:var(--navy)}
+.field{display:flex;flex-direction:column;gap:6px;margin-bottom:13px}
+.field label{font-size:13px;font-weight:850;color:#2c3850}
+.field input,.field select,.field textarea{width:100%;border:1px solid #ccd6e3;border-radius:12px;padding:11px 12px;background:#fff;color:var(--text)}
+.field textarea{min-height:92px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--blue);outline:3px solid rgba(37,99,235,.11)}
+.admin-shell{width:min(1340px,100%);height:min(94vh,920px);background:#fff;border-radius:24px;overflow:hidden;box-shadow:0 30px 100px rgba(0,0,0,.38);display:grid;grid-template-rows:auto 1fr}
+.admin-head{height:70px;background:linear-gradient(135deg,var(--navy),var(--navy-2));color:#fff;padding:0 22px;display:flex;align-items:center;justify-content:space-between}
+.admin-head b{font-size:18px}
+.admin-head small{display:block;opacity:.78;margin-top:2px}
+.close{width:44px;height:44px;border:0;border-radius:12px;background:rgba(255,255,255,.12);color:#fff;font-size:26px}
+.admin-layout{min-height:0;display:grid;grid-template-columns:220px minmax(0,1fr)}
+.admin-nav{background:#f7f9fc;border-right:1px solid var(--line);padding:16px;overflow:auto}
+.nav-title{font-size:11px;font-weight:900;color:#8a94a6;letter-spacing:.08em;text-transform:uppercase;margin:4px 8px 10px}
+.admin-tab{width:100%;text-align:left;border:1px solid transparent;background:transparent;border-radius:12px;padding:11px 12px;margin-bottom:6px;font-weight:800;color:#42506a}
+.admin-tab.active{background:#eaf1ff;border-color:#cbdafa;color:#183a86}
+.admin-body{min-width:0;overflow:auto;padding:22px;background:#f4f7fc}
+.admin-pane{display:none}
+.admin-pane.active{display:block;width:100%;min-width:0}
+.admin-pane>.pane-title,.admin-pane>.config-grid,.admin-pane>.panel-box,.admin-pane>.editor-grid,.admin-pane>.storage-note,.admin-pane>.io-grid{width:100%;max-width:1120px;margin-left:auto;margin-right:auto}
+.pane-title{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;margin-bottom:18px}
+.pane-title h3{margin:0;font-size:24px;color:var(--navy)}
+.pane-title p{margin:5px 0 0;color:var(--muted);font-size:13px}
+.btn-row{display:flex;gap:8px;flex-wrap:wrap}
+.secondary{min-height:40px;border:1px solid #ccd6e3;background:#fff;color:var(--navy);border-radius:11px;padding:0 12px;font-weight:800;font-size:13px}
+.secondary:hover{background:#f5f8ff;border-color:#adc2eb}
+.secondary.blur-mode-btn{border-color:#94a3b8;background:#f1f5f9;color:#1e293b}
+.secondary.blur-mode-btn:hover{background:#e2e8f0}
+.save{min-height:42px;border:0;background:var(--green);color:#fff;border-radius:11px;padding:0 14px;font-weight:850;box-shadow:0 6px 16px rgba(20,138,80,.18)}
+.danger{min-height:42px;border:1px solid #efb5b0;background:#fff;color:var(--red);border-radius:11px;padding:0 14px;font-weight:800}
+.config-grid{display:grid;grid-template-columns:minmax(280px,340px) minmax(0,1fr);gap:20px}
+.panel-box{border:1px solid var(--line);border-radius:16px;padding:16px;background:#fff;box-shadow:0 7px 24px rgba(7,19,67,.04)}
+.feature{display:grid;grid-template-columns:auto 1fr;gap:11px;border:1px solid var(--line);border-radius:13px;padding:12px;margin-bottom:9px;align-items:start;background:#fff}
+.feature input{width:21px;height:21px;margin-top:2px}
+.feature small{display:block;color:var(--muted);line-height:1.35;margin-top:3px}
+.editor-grid{display:grid;grid-template-columns:250px minmax(0,1fr);gap:18px}
+.tutorial-list{background:#f8fafc;border:1px solid var(--line);border-radius:16px;padding:12px;max-height:690px;overflow:auto}
+.tutorial-item{width:100%;text-align:left;background:#fff;border:1px solid #dce3ec;border-radius:12px;padding:11px;margin-bottom:8px}
+.tutorial-item.active{border-color:var(--blue);box-shadow:0 0 0 2px rgba(37,99,235,.12)}
+.tutorial-item small{display:block;color:var(--muted);margin-top:4px}
+.editor-main{min-width:0;background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}
+.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.flow-help{background:#eef5ff;border:1px solid #cfe0ff;border-radius:13px;padding:12px 14px;color:#31507f;font-size:13px;line-height:1.5;margin:6px 0 16px}
+.step-editor{display:grid;grid-template-columns:210px minmax(0,1fr);gap:16px;border-top:1px solid var(--line);padding-top:16px}
+.steps-panel{background:#fafbfd;border:1px solid var(--line);border-radius:14px;padding:10px;min-height:300px}
+.step-pick{width:100%;text-align:left;border:1px solid #dce3ed;background:#fff;border-radius:11px;padding:10px;margin-bottom:7px}
+.step-pick.active{border-color:var(--blue);background:#edf4ff}
+.step-pick small{display:block;color:var(--muted);margin-top:3px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.visual-editor{display:grid;grid-template-columns:minmax(280px,390px) minmax(250px,1fr);gap:16px}
+.mark-stage{position:relative;width:100%;overflow:hidden;background:#eef2f7;border:2px dashed #c7d0dd;border-radius:16px;line-height:0;user-select:none;touch-action:none}
+.mark-stage img{display:block;width:100%;height:auto}
+.mark-placeholder{min-height:460px;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.5;color:var(--muted);padding:30px}
+.edit-spot{position:absolute;z-index:4;border:4px solid var(--yellow);border-radius:12px;background:rgba(255,180,0,.12);pointer-events:none}
+.edit-blur{
+  position:absolute;
+  z-index:3;
+  border:2px dashed #475569;
+  border-radius:6px;
+  backdrop-filter:blur(8px);
+  -webkit-backdrop-filter:blur(8px);
+  background:rgba(148,163,184,.42);
+  pointer-events:none;
+}
+.mark-stage.drawing{cursor:crosshair}
+.upload-label{display:inline-flex;align-items:center;gap:7px;min-height:40px;padding:0 12px;border:1px solid #ccd6e3;background:#fff;color:var(--navy);border-radius:11px;font-weight:800;font-size:13px;cursor:pointer}
+.coords{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.coords input{text-align:center}
+
+/* Lista de desfoques no editor */
+.blur-manager{background:#f8fafc;border:1px solid #dbe3ee;border-radius:12px;padding:10px 12px;margin-bottom:12px}
+.blur-manager-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.blur-manager-head b{font-size:12.5px;color:#334155}
+.blur-tags{display:flex;flex-wrap:wrap;gap:6px}
+.blur-tag{display:inline-flex;align-items:center;gap:6px;background:#e2e8f0;color:#1e293b;border-radius:8px;padding:4px 8px;font-size:11.5px;font-weight:700}
+.blur-tag button{border:0;background:#cbd5e1;color:#0f172a;width:18px;height:18px;border-radius:50%;display:grid;place-items:center;font-size:12px;line-height:1;padding:0}
+.blur-tag button:hover{background:#ef4444;color:#fff}
+
+.io-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.toast{position:fixed;left:50%;bottom:22px;z-index:200;transform:translate(-50%,140px);background:#101828;color:#fff;padding:12px 17px;border-radius:12px;transition:.2s;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.toast.show{transform:translate(-50%,0)}
 
 .pdf-condo-list{display:grid;gap:10px}
 .pdf-condo-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--surface-2)}
 .pdf-condo-row b{font-size:15px;color:var(--navy)}
 .pdf-condo-row small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
 
-.github-picker{margin-top:14px;border:1px solid #d7e1ef;border-radius:16px;padding:14px;background:#f8fbff}.github-config{display:grid;grid-template-columns:1fr 1fr 130px 1fr auto;gap:9px;align-items:end}.github-config .field{margin:0}.github-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;max-height:420px;overflow:auto}.gh-img{border:1px solid #dbe3ee;border-radius:12px;background:#fff;padding:8px;text-align:left;min-width:0}.gh-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eef2f7;display:block}.gh-img b{display:block;margin-top:7px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.gh-img small{display:block;color:var(--muted);font-size:10px;margin-top:2px}.github-note{font-size:12px;color:var(--muted);line-height:1.45;margin-top:8px}
+.github-picker{margin-top:14px;border:1px solid #d7e1ef;border-radius:16px;padding:14px;background:#f8fbff}
+.github-config{display:grid;grid-template-columns:1fr 1fr 130px 1fr auto;gap:9px;align-items:end}
+.github-config .field{margin:0}
+.github-gallery{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px;max-height:420px;overflow:auto}
+.gh-img{border:1px solid #dbe3ee;border-radius:12px;background:#fff;padding:8px;text-align:left;min-width:0}
+.gh-img img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;background:#eef2f7;display:block}
+.gh-img b{display:block;margin-top:7px;font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gh-img small{display:block;color:var(--muted);font-size:10px;margin-top:2px}
 
 /* =========================================================
-   MOTOR DE IMPRESSÃO / PDF FULL-PAGE SEM ESPAÇO EM BRANCO
+   MOTOR DE IMPRESSÃO / PDF COM FUNDO BONITO E SEM CARD SOLTO
    ========================================================= */
 #pdfPrintRoot{display:none}
 
@@ -66,11 +225,16 @@ button:disabled{cursor:not-allowed;opacity:.45}
     margin:8mm 9mm 8mm 9mm;
   }
   html,body{
-    background:#fff!important;
     margin:0!important;
     padding:0!important;
     -webkit-print-color-adjust:exact!important;
     print-color-adjust:exact!important;
+    background-color:#f4f7fc!important;
+    background-image:
+      radial-gradient(at 0% 0%, rgba(37,99,235,0.09) 0px, transparent 55%),
+      radial-gradient(at 100% 100%, rgba(7,19,67,0.08) 0px, transparent 55%),
+      radial-gradient(#cbd5e1 0.85px, transparent 0.85px)!important;
+    background-size: 100% 100%, 100% 100%, 18px 18px!important;
   }
   .appbar,.page,.overlay,.toast{display:none!important}
   #pdfPrintRoot{
@@ -81,7 +245,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
     font-family:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
   }
 
-  /* Modo Página Cheia (1 tutorial com até 6 etapas ocupa 100% da folha A4) */
+  /* Modo Página Cheia (até 6 etapas preenche 100% da folha A4) */
   #pdfPrintRoot.pdf-single-fit{
     min-height:280mm;
     justify-content:space-between;
@@ -104,41 +268,43 @@ button:disabled{cursor:not-allowed;opacity:.45}
     padding:10px;
   }
 
-  /* Cabeçalho Executivo */
+  /* Cabeçalho Executivo com Fundo Degradê */
   .pdf-doc-header{
     display:flex;
     align-items:center;
     justify-content:space-between;
-    background:linear-gradient(135deg,#071343 0%,#15328a 100%);
+    background:linear-gradient(135deg,#06113c 0%,#122b7a 65%,#1d4ed8 100%);
     color:#fff;
-    padding:11px 16px;
-    border-radius:12px;
+    padding:12px 18px;
+    border-radius:14px;
     margin-bottom:10px;
+    box-shadow:0 4px 12px rgba(7,19,67,.16);
     flex-shrink:0;
   }
   .pdf-brand{display:flex;align-items:center;gap:12px}
   .pdf-logo{
-    width:36px;height:36px;border-radius:10px;background:#fff;color:#071343;
-    display:grid;place-items:center;font-weight:900;font-size:14px;
+    width:38px;height:38px;border-radius:11px;background:#fff;color:#071343;
+    display:grid;place-items:center;font-weight:900;font-size:14.5px;
   }
   .pdf-brand h1{margin:0;font-size:15.5px;font-weight:800;letter-spacing:-.01em}
-  .pdf-brand p{margin:2px 0 0;font-size:10.5px;opacity:.85}
-  .pdf-meta{text-align:right;font-size:9.5px;line-height:1.4;opacity:.92}
+  .pdf-brand p{margin:2px 0 0;font-size:10.5px;opacity:.88}
+  .pdf-meta{text-align:right;font-size:9.5px;line-height:1.4;opacity:.95}
   .pdf-meta b{display:block;font-size:11.5px;color:#ffb400;font-weight:800}
 
-  /* Título do Tutorial */
+  /* Banner do Tutorial */
   .pdf-tutorial{margin-bottom:12px}
   .pdf-tut-banner{
     display:flex;
     align-items:center;
     justify-content:space-between;
     gap:10px;
-    background:#f1f5fb;
-    border:1px solid #dbe4f3;
-    border-left:5px solid #071343;
-    padding:8px 12px;
-    border-radius:8px;
-    margin-bottom:9px;
+    background:#ffffff;
+    border:1px solid #d5e0f2;
+    border-left:5px solid #2563eb;
+    padding:8px 14px;
+    border-radius:10px;
+    margin-bottom:10px;
+    box-shadow:0 2px 6px rgba(7,19,67,.04);
     break-after:avoid;
     page-break-after:avoid;
     flex-shrink:0;
@@ -153,10 +319,10 @@ button:disabled{cursor:not-allowed;opacity:.45}
     background:#071343;
     color:#fff;
     font-size:9px;
-    padding:3px 9px;
+    padding:3px 10px;
     border-radius:999px;
-    font-weight:700;
-    letter-spacing:.02em;
+    font-weight:800;
+    letter-spacing:.03em;
     white-space:nowrap;
   }
 
@@ -170,31 +336,32 @@ button:disabled{cursor:not-allowed;opacity:.45}
     grid-template-columns:repeat(2,1fr);
   }
   .pdf-step-card{
-    border:1px solid #dce3ee;
-    border-radius:12px;
+    border:1px solid #d5dfee;
+    border-radius:14px;
     background:#ffffff;
     overflow:hidden;
     display:flex;
     flex-direction:column;
+    box-shadow:0 3px 10px rgba(7,19,67,.05);
     break-inside:avoid;
     page-break-inside:avoid;
   }
 
-  /* Área do Smartphone no topo do Card */
+  /* Área do Smartphone no Card Padrão */
   .pdf-phone-area{
-    background:linear-gradient(180deg,#eef2f9 0%,#e2e8f2 100%);
-    padding:9px 10px 7px;
+    background:linear-gradient(180deg,#eaf0fa 0%,#dde6f5 100%);
+    padding:9px 10px 8px;
     display:flex;
     justify-content:center;
     align-items:center;
-    border-bottom:1px solid #dce3ee;
+    border-bottom:1px solid #d8e2f0;
     position:relative;
   }
   .pdf-step-pill{
     position:absolute;
     top:8px;
     left:8px;
-    z-index:3;
+    z-index:5;
     display:inline-flex;
     align-items:center;
     gap:4px;
@@ -204,7 +371,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
     font-weight:800;
     padding:2px 8px 2px 3px;
     border-radius:999px;
-    box-shadow:0 2px 5px rgba(0,0,0,.25);
+    box-shadow:0 2px 5px rgba(0,0,0,.22);
   }
   .pdf-step-pill i{
     font-style:normal;
@@ -218,10 +385,10 @@ button:disabled{cursor:not-allowed;opacity:.45}
     font-size:9.5px;
   }
 
-  /* Moldura de Celular (Maior e nítida para preencher a folha) */
+  /* Moldura de Celular */
   .pdf-shot-wrap{
     position:relative;
-    width:156px;
+    width:154px;
     border-radius:14px;
     overflow:hidden;
     border:2.5px solid #1e293b;
@@ -231,24 +398,80 @@ button:disabled{cursor:not-allowed;opacity:.45}
   }
   .pdf-shot-wrap img{
     width:100%;
-    height:310px;
+    height:305px;
     object-fit:cover;
     object-position:top center;
     display:block;
   }
-  /* Quando tiver 1 a 3 passos, o celular fica ainda maior */
   .pdf-single-row .pdf-shot-wrap{
-    width:190px;
+    width:185px;
   }
   .pdf-single-row .pdf-shot-wrap img{
-    height:420px;
+    height:410px;
   }
-  /* Em manuais com vários tutoriais juntos, mantém altura equilibrada */
   .pdf-multi-mode .pdf-shot-wrap{
     width:130px;
   }
   .pdf-multi-mode .pdf-shot-wrap img{
     height:225px;
+  }
+
+  /* =========================================================
+     CARD DESTAQUE HORIZONTAL (QUANDO SOBRA 1 PASSO SOZINHO NA FOLHA)
+     Evita o efeito "card estreito e vazio" na página 2!
+     ========================================================= */
+  .pdf-step-card.is-solo-card{
+    grid-column: 1 / -1;
+    flex-direction: row;
+    align-items: stretch;
+    border: 1.5px solid #bfd1f0;
+    background: linear-gradient(135deg, #ffffff 0%, #f8fbff 100%);
+    min-height: 360px;
+  }
+  .pdf-step-card.is-solo-card .pdf-phone-area{
+    width: 44%;
+    border-bottom: 0;
+    border-right: 1px solid #d8e2f0;
+    padding: 18px;
+    background: linear-gradient(145deg, #e5eefc 0%, #d4e2f8 100%);
+  }
+  .pdf-step-card.is-solo-card .pdf-shot-wrap{
+    width: 188px;
+  }
+  .pdf-step-card.is-solo-card .pdf-shot-wrap img{
+    height: 375px;
+  }
+  .pdf-step-card.is-solo-card .pdf-step-body{
+    flex: 1;
+    padding: 26px 28px;
+    justify-content: center;
+    background: transparent;
+  }
+  .pdf-step-card.is-solo-card .pdf-solo-tag{
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: #eef4ff;
+    color: #1d4ed8;
+    border: 1px solid #c7d9fc;
+    font-size: 9.5px;
+    font-weight: 800;
+    padding: 4px 10px;
+    border-radius: 999px;
+    width: max-content;
+    margin-bottom: 10px;
+    text-transform: uppercase;
+    letter-spacing: .04em;
+  }
+  .pdf-step-card.is-solo-card .pdf-step-body h3{
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #071343;
+  }
+  .pdf-step-card.is-solo-card .pdf-step-body p{
+    font-size: 13px;
+    line-height: 1.55;
+    color: #334155;
   }
 
   .pdf-no-img{
@@ -264,9 +487,18 @@ button:disabled{cursor:not-allowed;opacity:.45}
   }
   .pdf-spot{
     position:absolute;
+    z-index:4;
     border:2.5px solid #ffb400;
     border-radius:6px;
-    box-shadow:0 0 0 999px rgba(7,19,67,.38), 0 0 0 1px rgba(255,255,255,.7);
+    box-shadow:0 0 0 999px rgba(7,19,67,.36), 0 0 0 1px rgba(255,255,255,.75);
+  }
+  .pdf-blur{
+    position:absolute;
+    z-index:3;
+    border-radius:4px;
+    backdrop-filter:blur(7px);
+    -webkit-backdrop-filter:blur(7px);
+    background:rgba(203,213,225,.72);
   }
 
   /* Texto da Instrução abaixo do Celular */
@@ -292,16 +524,18 @@ button:disabled{cursor:not-allowed;opacity:.45}
     color:#475569;
   }
 
-  /* Rodapé ancorado no fim da página */
+  /* Rodapé */
   .pdf-footer{
-    margin-top:8px;
-    padding-top:6px;
-    border-top:1px solid #cbd5e1;
+    margin-top:10px;
+    padding:7px 12px;
+    border-radius:8px;
+    background:#ffffff;
+    border:1px solid #d5dfee;
     display:flex;
     justify-content:space-between;
     font-size:8.5px;
-    color:#64748b;
-    font-weight:600;
+    color:#475569;
+    font-weight:700;
     flex-shrink:0;
   }
 }
@@ -345,7 +579,14 @@ button:disabled{cursor:not-allowed;opacity:.45}
       </div>
     </div>
     <div class="walk">
-      <div class="screen-col"><div class="screen-stage" id="publicStage"><div class="empty-screen" id="publicEmpty">Escolha um tutorial para visualizar cada clique na tela.</div><img id="stepImage" hidden alt="Print da etapa"><div class="spot" id="spot" hidden><div class="badge" id="badge">1</div></div></div></div>
+      <div class="screen-col">
+        <div class="screen-stage" id="publicStage">
+          <div class="empty-screen" id="publicEmpty">Escolha um tutorial para visualizar cada clique na tela.</div>
+          <img id="stepImage" hidden alt="Print da etapa">
+          <div id="publicBlurs"></div>
+          <div class="spot" id="spot" hidden><div class="badge" id="badge">1</div></div>
+        </div>
+      </div>
       <div class="step-info"><div class="counter" id="counter">PASSO</div><h4 id="stepTitle">Escolha um tutorial</h4><p id="stepText">A imagem, a área destacada e a instrução serão atualizadas em cada etapa.</p><div class="step-progress" aria-hidden="true"><span id="progressBar" style="width:0%"></span></div><div class="nav"><button class="prev" id="prevBtn" type="button">← Anterior</button><button class="next" id="nextBtn" type="button">Próximo →</button></div></div>
     </div>
   </section>
@@ -358,7 +599,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
   <div class="login" id="loginBox"><h3>Acesso administrativo</h3><p class="hint">Entre para gerenciar condomínios, menus, imagens e gerar PDFs.</p><div class="field"><label for="adminUser">Usuário</label><input id="adminUser" autocomplete="username"></div><div class="field"><label for="adminPass">Senha</label><input id="adminPass" type="password" autocomplete="current-password"></div><button class="primary" id="loginBtn" type="button" style="width:100%">Entrar</button></div>
 
   <div class="admin-shell" id="adminPanel" hidden>
-    <div class="admin-head"><div><b>Painel Administrativo</b><small>Crie novos passo a passo e gere PDFs organizados</small></div><button class="close" id="closeAdmin" type="button" aria-label="Fechar">×</button></div>
+    <div class="admin-head"><div><b>Painel Administrativo</b><small>Crie novos passo a passo, borre dados sensíveis e gere PDFs</small></div><button class="close" id="closeAdmin" type="button" aria-label="Fechar">×</button></div>
     <div class="admin-layout">
       <aside class="admin-nav"><div class="nav-title">Administração</div><button class="admin-tab active" data-tab="condos" type="button">🏢 Condomínios & PDF</button><button class="admin-tab" data-tab="editor" type="button">🧭 Editor de fluxo</button><button class="admin-tab" data-tab="backup" type="button">💾 Backup</button></aside>
       <div class="admin-body">
@@ -373,7 +614,7 @@ button:disabled{cursor:not-allowed;opacity:.45}
 
         <section class="admin-pane" id="pane-editor">
           <div class="pane-title">
-            <div><h3>Editor de passo a passo</h3><p>Crie um novo tutorial, adicione prints, marque os cliques e gere o PDF.</p></div>
+            <div><h3>Editor de passo a passo</h3><p>Crie um novo tutorial, adicione prints, marque os cliques ou borre informações pessoais.</p></div>
             <div class="btn-row">
               <button class="pdf-btn" id="editorGeneratePdf" type="button">📄 Gerar PDF deste tutorial</button>
               <button class="danger" id="deleteTutorial" type="button">Excluir menu</button>
@@ -385,8 +626,38 @@ button:disabled{cursor:not-allowed;opacity:.45}
             <div class="editor-main">
               <div class="form-grid"><div class="field"><label>Nome do menu</label><input id="edLabel" placeholder="Cadastrar morador"></div><div class="field"><label>Ícone/emoji</label><input id="edIcon" placeholder="➕"></div><div class="field"><label>Pergunta / Título do PDF</label><input id="edTitle" placeholder="Como cadastrar um morador?"></div><div class="field"><label>Palavras da busca</label><input id="edKeywords" placeholder="cadastrar, novo morador, adicionar morador"></div></div>
               <div class="field"><label>Descrição curta</label><input id="edDesc" placeholder="Adicionar um novo morador na unidade."></div>
-              <div class="flow-help"><b>Como funciona:</b> clique em <b>+ Novo passo a passo</b>, adicione as etapas, envie cada print e clique em <b>Marcar área</b> para destacar o botão. Depois clique em <b>Gerar PDF deste tutorial</b> para salvar o PDF organizado.</div>
-              <div class="step-editor"><div class="steps-panel"><button class="save" id="addStep" type="button" style="width:100%;margin-bottom:10px">+ Nova etapa</button><div id="stepList"></div></div><div id="stepForm"><div class="visual-editor"><div><div class="mark-stage" id="markStage"><div class="mark-placeholder" id="markPlaceholder">Adicione um print para esta etapa.</div><img id="markImage" hidden alt="Print em edição"><div class="edit-spot" id="editSpot" hidden></div></div><div class="btn-row" style="margin-top:10px"><label class="upload-label">📷 Adicionar print<input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp" hidden></label><button class="secondary" id="chooseGithub" type="button">🖼 Galeria GitHub</button><button class="secondary" id="drawArea" type="button">✏ Marcar área</button><button class="secondary" id="clearArea" type="button">Sem destaque</button></div></div><div><div class="field"><label>Título da etapa</label><input id="stTitle" placeholder="Toque no botão +"></div><div class="field"><label>Instrução detalhada</label><textarea id="stText" placeholder="Explique de forma simples o que o usuário deve fazer."></textarea></div><div class="field"><label>Posição do destaque (%)</label><div class="coords"><input id="cx" type="number" step="0.1" placeholder="X"><input id="cy" type="number" step="0.1" placeholder="Y"><input id="cw" type="number" step="0.1" placeholder="Larg."><input id="ch" type="number" step="0.1" placeholder="Alt."></div></div><div class="btn-row"><button class="secondary" id="stepUp" type="button">↑ Subir</button><button class="secondary" id="stepDown" type="button">↓ Descer</button><button class="danger" id="deleteStep" type="button">Excluir etapa</button></div></div></div><div class="github-picker" id="githubPicker" hidden><div class="section-head"><div><h3 style="margin:0;font-size:17px">Imagens do GitHub</h3><div class="hint">Carrega as imagens já existentes na pasta do repositório.</div></div><button class="secondary" id="closeGithubPicker" type="button">Fechar</button></div><div class="github-config"><div class="field"><label>Usuário/organização</label><input id="ghOwner" placeholder="usuario"></div><div class="field"><label>Repositório</label><input id="ghRepo" placeholder="ffaccesspassoapasso"></div><div class="field"><label>Branch</label><input id="ghBranch" value="main"></div><div class="field"><label>Pasta das imagens</label><input id="ghFolder" value="assets"></div><button class="primary" id="loadGithubImages" type="button">Carregar</button></div><div class="github-gallery" id="githubGallery"></div></div></div></div></div>
+              <div class="flow-help"><b>Dica de privacidade e destaque:</b> clique em <b>✏ Marcar área</b> para criar a borda amarela do clique, ou clique em <b>🌫 Borrar área</b> e arraste sobre nomes, CPFs, telefones ou fotos para ocultá-los tanto no site quanto no PDF.</div>
+              <div class="step-editor"><div class="steps-panel"><button class="save" id="addStep" type="button" style="width:100%;margin-bottom:10px">+ Nova etapa</button><div id="stepList"></div></div><div id="stepForm"><div class="visual-editor">
+                <div>
+                  <div class="mark-stage" id="markStage">
+                    <div class="mark-placeholder" id="markPlaceholder">Adicione um print para esta etapa.</div>
+                    <img id="markImage" hidden alt="Print em edição">
+                    <div id="editBlurs"></div>
+                    <div class="edit-spot" id="editSpot" hidden></div>
+                  </div>
+                  <div class="btn-row" style="margin-top:10px">
+                    <label class="upload-label">📷 Adicionar print<input type="file" id="imageUpload" accept="image/png,image/jpeg,image/webp" hidden></label>
+                    <button class="secondary" id="chooseGithub" type="button">🖼 Galeria GitHub</button>
+                    <button class="secondary" id="drawArea" type="button">✏ Marcar área</button>
+                    <button class="secondary blur-mode-btn" id="drawBlurArea" type="button">🌫 Borrar área</button>
+                    <button class="secondary" id="clearArea" type="button">Sem destaque</button>
+                  </div>
+                </div>
+                <div>
+                  <div class="field"><label>Título da etapa</label><input id="stTitle" placeholder="Toque no botão +"></div>
+                  <div class="field"><label>Instrução detalhada</label><textarea id="stText" placeholder="Explique de forma simples o que o usuário deve fazer."></textarea></div>
+                  <div class="field"><label>Posição do destaque amarelo (%)</label><div class="coords"><input id="cx" type="number" step="0.1" placeholder="X"><input id="cy" type="number" step="0.1" placeholder="Y"><input id="cw" type="number" step="0.1" placeholder="Larg."><input id="ch" type="number" step="0.1" placeholder="Alt."></div></div>
+                  <div class="blur-manager" id="blurManager" hidden>
+                    <div class="blur-manager-head">
+                      <b>🌫 Áreas borradas nesta etapa</b>
+                      <button class="secondary" id="clearAllBlurs" type="button" style="min-height:28px;font-size:11px;padding:0 8px">Limpar desfoques</button>
+                    </div>
+                    <div class="blur-tags" id="blurTags"></div>
+                  </div>
+                  <div class="btn-row"><button class="secondary" id="stepUp" type="button">↑ Subir</button><button class="secondary" id="stepDown" type="button">↓ Descer</button><button class="danger" id="deleteStep" type="button">Excluir etapa</button></div>
+                </div>
+              </div>
+              <div class="github-picker" id="githubPicker" hidden><div class="section-head"><div><h3 style="margin:0;font-size:17px">Imagens do GitHub</h3><div class="hint">Carrega as imagens já existentes na pasta do repositório.</div></div><button class="secondary" id="closeGithubPicker" type="button">Fechar</button></div><div class="github-config"><div class="field"><label>Usuário/organização</label><input id="ghOwner" placeholder="usuario"></div><div class="field"><label>Repositório</label><input id="ghRepo" placeholder="ffaccesspassoapasso"></div><div class="field"><label>Branch</label><input id="ghBranch" value="main"></div><div class="field"><label>Pasta das imagens</label><input id="ghFolder" value="assets"></div><button class="primary" id="loadGithubImages" type="button">Carregar</button></div><div class="github-gallery" id="githubGallery"></div></div></div></div>
             </div>
           </div>
         </section>
@@ -419,37 +690,37 @@ const SEED_FEATURES={
 };
 const SEED_TUTORIALS={
   moradores:{title:'Como ver os moradores da unidade?',keywords:['morador','moradores','ver moradores'],steps:[
-    {img:'assets/unidade-noc.jpeg',x:4,y:12,w:44,h:15,highlight:true,title:'Abra “Moradores”',text:'Na tela da unidade, toque no card “Moradores”.'},
-    {img:'assets/moradores.jpeg',x:2,y:12,w:95,h:76,highlight:true,title:'Consulte a lista',text:'A tela exibirá os moradores vinculados, com foto, nome e dados disponíveis.'}
+    {img:'assets/unidade-noc.jpeg',x:4,y:12,w:44,h:15,highlight:true,blurs:[],title:'Abra “Moradores”',text:'Na tela da unidade, toque no card “Moradores”.'},
+    {img:'assets/moradores.jpeg',x:2,y:12,w:95,h:76,highlight:true,blurs:[],title:'Consulte a lista',text:'A tela exibirá os moradores vinculados, com foto, nome e dados disponíveis.'}
   ]},
   cadastrar:{title:'Como cadastrar um morador?',keywords:['cadastrar','cadastro','adicionar morador','novo morador'],steps:[
-    {img:'assets/unidade-noc.jpeg',x:4,y:12,w:44,h:15,highlight:true,title:'Entre em “Moradores”',text:'Na unidade desejada, toque no card “Moradores”.'},
-    {img:'assets/moradores-menu.jpeg',x:82,y:82,w:12,h:7,highlight:true,title:'Toque no botão +',text:'No canto inferior direito, toque no botão azul com o sinal de “+”.'},
-    {img:'assets/moradores-menu.jpeg',x:55,y:73,w:40,h:7,highlight:true,title:'Escolha “Cadastrar”',text:'No menu aberto, toque em “Cadastrar”. Depois preencha os dados solicitados.'}
+    {img:'assets/unidade-noc.jpeg',x:4,y:12,w:44,h:15,highlight:true,blurs:[],title:'Entre em “Moradores”',text:'Na unidade desejada, toque no card “Moradores”.'},
+    {img:'assets/moradores-menu.jpeg',x:82,y:82,w:12,h:7,highlight:true,blurs:[],title:'Toque no botão +',text:'No canto inferior direito, toque no botão azul com o sinal de “+”.'},
+    {img:'assets/moradores-menu.jpeg',x:55,y:73,w:40,h:7,highlight:true,blurs:[],title:'Escolha “Cadastrar”',text:'No menu aberto, toque em “Cadastrar”. Depois preencha os dados solicitados.'}
   ]},
   convidar:{title:'Como convidar um morador?',keywords:['convidar morador','convite morador','criar conta'],steps:[
-    {img:'assets/moradores.jpeg',x:82,y:82,w:13,h:7,highlight:true,title:'Abra o menu +',text:'Na lista de moradores, toque no botão azul “+”.'},
-    {img:'assets/moradores-menu.jpeg',x:57,y:66,w:38,h:7,highlight:true,title:'Toque em “Convidar”',text:'Selecione “Convidar” para iniciar o envio do convite.'}
+    {img:'assets/moradores.jpeg',x:82,y:82,w:13,h:7,highlight:true,blurs:[],title:'Abra o menu +',text:'Na lista de moradores, toque no botão azul “+”.'},
+    {img:'assets/moradores-menu.jpeg',x:57,y:66,w:38,h:7,highlight:true,blurs:[],title:'Toque em “Convidar”',text:'Selecione “Convidar” para iniciar o envio do convite.'}
   ]},
   facial:{title:'Como convidar por reconhecimento facial?',keywords:['reconhecimento facial','facial','cadastrar rosto','convite facial'],steps:[
-    {img:'assets/convidados.jpeg',x:3,y:20,w:94,h:12,highlight:true,title:'Escolha “Reconhecimento facial”',text:'Em Convidados, toque em “Reconhecimento facial”.'},
-    {img:'assets/lista-convites.jpeg',x:81,y:82,w:13,h:7,highlight:true,title:'Crie um novo convite',text:'Na lista de convites, toque no botão “+”.'},
-    {img:'assets/cadastro-facial.jpeg',x:17,y:11,w:76,h:11,highlight:true,title:'Informe nome e celular',text:'Preencha o nome completo e o celular do convidado.'},
-    {img:'assets/cadastro-facial.jpeg',x:4,y:27,w:92,h:7,highlight:true,title:'Selecione a unidade',text:'Escolha a unidade que o convidado poderá acessar.'},
-    {img:'assets/cadastro-facial.jpeg',x:4,y:35,w:92,h:21,highlight:true,title:'Defina início e fim',text:'Informe a data e a hora de início e término.'},
-    {img:'assets/cadastro-facial.jpeg',x:4,y:74,w:92,h:7,highlight:true,title:'Salve o convite',text:'Revise os dados e toque em “Salvar”.'}
+    {img:'assets/convidados.jpeg',x:3,y:20,w:94,h:12,highlight:true,blurs:[],title:'Escolha “Reconhecimento facial”',text:'Em Convidados, toque em “Reconhecimento facial”.'},
+    {img:'assets/lista-convites.jpeg',x:81,y:82,w:13,h:7,highlight:true,blurs:[],title:'Crie um novo convite',text:'Na lista de convites, toque no botão “+”.'},
+    {img:'assets/cadastro-facial.jpeg',x:17,y:11,w:76,h:11,highlight:true,blurs:[],title:'Informe nome e celular',text:'Preencha o nome completo e o celular do convidado.'},
+    {img:'assets/cadastro-facial.jpeg',x:4,y:27,w:92,h:7,highlight:true,blurs:[],title:'Selecione a unidade',text:'Escolha a unidade que o convidado poderá acessar.'},
+    {img:'assets/cadastro-facial.jpeg',x:4,y:35,w:92,h:21,highlight:true,blurs:[],title:'Defina início e fim',text:'Informe a data e a hora de início e término.'},
+    {img:'assets/cadastro-facial.jpeg',x:4,y:74,w:92,h:7,highlight:true,blurs:[],title:'Salve o convite',text:'Revise os dados e toque em “Salvar”.'}
   ]},
-  qrscanner:{title:'Como usar QR Scanner para convidado?',keywords:['qr scanner','scanner','ler qr'],steps:[{img:'assets/convidados.jpeg',x:3,y:29,w:94,h:12,highlight:true,title:'Selecione “QR Scanner”',text:'Na tela de convidados, toque em “QR Scanner”.'}]},
-  chave:{title:'Como criar uma chave virtual?',keywords:['chave virtual','chave'],steps:[{img:'assets/convidados.jpeg',x:3,y:39,w:94,h:12,highlight:true,title:'Selecione “Chave virtual”',text:'Toque em “Chave virtual” para iniciar a criação do acesso.'}]},
-  qrcode:{title:'Como criar acesso por QR Code?',keywords:['qr code','qrcode','codigo qr'],steps:[{img:'assets/convidados.jpeg',x:3,y:49,w:94,h:12,highlight:true,title:'Selecione “QR Code”',text:'Toque em “QR Code” para criar o convite.'}]},
-  listaportaria:{title:'Como avisar a portaria?',keywords:['avisar portaria','lista portaria','criar lista'],steps:[{img:'assets/convidados.jpeg',x:3,y:63,w:94,h:12,highlight:true,title:'Toque em “Criar lista”',text:'Na seção “Avisar portaria”, toque em “Criar lista”.'}]},
-  veiculos:{title:'Como acessar veículos?',keywords:['veiculo','veículo','carro','placa'],steps:[{img:'assets/unidade-noc.jpeg',x:51,y:28,w:45,h:15,highlight:true,title:'Abra “Veículos”',text:'Na tela da unidade, toque em “Veículos”.'}]},
-  prestadores:{title:'Como acessar prestadores e funcionários?',keywords:['prestador','funcionario','prestadores'],steps:[{img:'assets/unidade-noc.jpeg',x:4,y:28,w:44,h:15,highlight:true,title:'Abra “Prestadores e funcionários”',text:'Toque neste card para acessar os cadastros disponíveis.'}]},
+  qrscanner:{title:'Como usar QR Scanner para convidado?',keywords:['qr scanner','scanner','ler qr'],steps:[{img:'assets/convidados.jpeg',x:3,y:29,w:94,h:12,highlight:true,blurs:[],title:'Selecione “QR Scanner”',text:'Na tela de convidados, toque em “QR Scanner”.'}]},
+  chave:{title:'Como criar uma chave virtual?',keywords:['chave virtual','chave'],steps:[{img:'assets/convidados.jpeg',x:3,y:39,w:94,h:12,highlight:true,blurs:[],title:'Selecione “Chave virtual”',text:'Toque em “Chave virtual” para iniciar a criação do acesso.'}]},
+  qrcode:{title:'Como criar acesso por QR Code?',keywords:['qr code','qrcode','codigo qr'],steps:[{img:'assets/convidados.jpeg',x:3,y:49,w:94,h:12,highlight:true,blurs:[],title:'Selecione “QR Code”',text:'Toque em “QR Code” para criar o convite.'}]},
+  listaportaria:{title:'Como avisar a portaria?',keywords:['avisar portaria','lista portaria','criar lista'],steps:[{img:'assets/convidados.jpeg',x:3,y:63,w:94,h:12,highlight:true,blurs:[],title:'Toque em “Criar lista”',text:'Na seção “Avisar portaria”, toque em “Criar lista”.'}]},
+  veiculos:{title:'Como acessar veículos?',keywords:['veiculo','veículo','carro','placa'],steps:[{img:'assets/unidade-noc.jpeg',x:51,y:28,w:45,h:15,highlight:true,blurs:[],title:'Abra “Veículos”',text:'Na tela da unidade, toque em “Veículos”.'}]},
+  prestadores:{title:'Como acessar prestadores e funcionários?',keywords:['prestador','funcionario','prestadores'],steps:[{img:'assets/unidade-noc.jpeg',x:4,y:28,w:44,h:15,highlight:true,blurs:[],title:'Abra “Prestadores e funcionários”',text:'Toque neste card para acessar os cadastros disponíveis.'}]},
   documentos:{title:'Como acessar documentos da unidade?',keywords:['documento','documentos','arquivo','criar pasta','adicionar documento'],steps:[
-    {img:'assets/unidade-noc.jpeg',x:51,y:45,w:45,h:15,highlight:true,title:'Abra “Documentos deste(a) Unidade”',text:'Toque no card de documentos.'},
-    {img:'assets/documentos-menu.jpeg',x:82,y:83,w:13,h:8,highlight:true,title:'Toque no botão +',text:'Na tela de documentos, toque no botão azul “+”.'},
-    {img:'assets/documentos-menu.jpeg',x:58,y:69,w:35,h:6,highlight:true,title:'Escolha “Adicionar Documento”',text:'Para enviar um arquivo, toque em “Adicionar Documento”.'},
-    {img:'assets/documentos-menu.jpeg',x:63,y:57,w:30,h:6,highlight:true,title:'Ou escolha “Criar Pasta”',text:'Para organizar os arquivos, toque em “Criar Pasta”.'}
+    {img:'assets/unidade-noc.jpeg',x:51,y:45,w:45,h:15,highlight:true,blurs:[],title:'Abra “Documentos deste(a) Unidade”',text:'Toque no card de documentos.'},
+    {img:'assets/documentos-menu.jpeg',x:82,y:83,w:13,h:8,highlight:true,blurs:[],title:'Toque no botão +',text:'Na tela de documentos, toque no botão azul “+”.'},
+    {img:'assets/documentos-menu.jpeg',x:58,y:69,w:35,h:6,highlight:true,blurs:[],title:'Escolha “Adicionar Documento”',text:'Para enviar um arquivo, toque em “Adicionar Documento”.'},
+    {img:'assets/documentos-menu.jpeg',x:63,y:57,w:30,h:6,highlight:true,blurs:[],title:'Ou escolha “Criar Pasta”',text:'Para organizar os arquivos, toque em “Criar Pasta”.'}
   ]}
 };
 
@@ -459,15 +730,35 @@ Object.keys(SEED_FEATURES).forEach(k=>{DEFAULT.condos['Showroom F&F Comunicaçõ
 
 const $=id=>document.getElementById(id);
 const esc=(s='')=>String(s).replace(/[&<>"']/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[m]));
-const STORAGE_KEY='ffaccess_help_pdf_v1';
+const STORAGE_KEY='ffaccess_help_pdf_v2';
 let state=loadState();
-let currentTutorial=null,stepIndex=0,editKey=null,editStep=0,drawing=false,drawStart=null;
+let currentTutorial=null,stepIndex=0,editKey=null,editStep=0;
+let drawMode=null,drawStart=null,activeBlurIdx=-1;
 let currentPublicUrl=null,currentEditorUrl=null;
 
-function migrate(s){if(!s)return clone(DEFAULT);s.meta=s.meta||{updatedAt:0};s.admin=s.admin||clone(DEFAULT.admin);s.github={...clone(DEFAULT.github),...(s.github||{})};s.features=s.features||clone(SEED_FEATURES);s.tutorials=s.tutorials||clone(SEED_TUTORIALS);s.condos=s.condos||clone(DEFAULT.condos);const featureKeys=Object.keys(s.features);featureKeys.forEach((k,i)=>{const f=s.features[k]||{};if(typeof f.featured!=='boolean')f.featured=PRIMARY_FEATURE_KEYS.includes(k)||(i<8&&!SEED_FEATURES[k]);s.features[k]=f});for(const c of Object.keys(s.condos))for(const k of featureKeys)if(typeof s.condos[c][k]!=='boolean')s.condos[c][k]=true;return s}
-function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem('ffaccess_help_v10')||localStorage.getItem('ffaccess_help_v8');return raw?migrate(JSON.parse(raw)):clone(DEFAULT)}catch{return clone(DEFAULT)}}
+function migrate(s){
+  if(!s)return clone(DEFAULT);
+  s.meta=s.meta||{updatedAt:0};
+  s.admin=s.admin||clone(DEFAULT.admin);
+  s.github={...clone(DEFAULT.github),...(s.github||{})};
+  s.features=s.features||clone(SEED_FEATURES);
+  s.tutorials=s.tutorials||clone(SEED_TUTORIALS);
+  s.condos=s.condos||clone(DEFAULT.condos);
+  const featureKeys=Object.keys(s.features);
+  featureKeys.forEach((k,i)=>{
+    const f=s.features[k]||{};
+    if(typeof f.featured!=='boolean')f.featured=PRIMARY_FEATURE_KEYS.includes(k)||(i<8&&!SEED_FEATURES[k]);
+    s.features[k]=f;
+    if(s.tutorials[k]?.steps){
+      s.tutorials[k].steps.forEach(st=>{if(!Array.isArray(st.blurs))st.blurs=[]});
+    }
+  });
+  for(const c of Object.keys(s.condos))for(const k of featureKeys)if(typeof s.condos[c][k]!=='boolean')s.condos[c][k]=true;
+  return s;
+}
+function loadState(){try{const raw=localStorage.getItem(STORAGE_KEY)||localStorage.getItem('ffaccess_help_pdf_v1')||localStorage.getItem('ffaccess_help_v10');return raw?migrate(JSON.parse(raw)):clone(DEFAULT)}catch{return clone(DEFAULT)}}
 function persist(touch=true){if(touch){state.meta=state.meta||{};state.meta.updatedAt=Date.now()}localStorage.setItem(STORAGE_KEY,JSON.stringify(state))}
-function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2500)}
+function toast(msg){$('toast').textContent=msg;$('toast').classList.add('show');clearTimeout(toast.t);toast.t=setTimeout(()=>$('toast').classList.remove('show'),2600)}
 function condo(){return $('condoSelect').value||Object.keys(state.condos)[0]}
 function enabled(k,c=condo()){return !!state.condos[c]?.[k]}
 function clamp(v,min=0,max=100){const n=Number(v);return Number.isFinite(n)?Math.max(min,Math.min(max,n)):min}
@@ -487,7 +778,7 @@ async function resolveImage(ref){if(!ref)return'';const id=imageId(ref);if(!id)r
 function revokeUrl(which){if(which==='public'&&currentPublicUrl){URL.revokeObjectURL(currentPublicUrl);currentPublicUrl=null}if(which==='editor'&&currentEditorUrl){URL.revokeObjectURL(currentEditorUrl);currentEditorUrl=null}}
 
 /* =========================================================
-   GERADOR DE PDF FULL-PAGE SEM ESPAÇO EM BRANCO
+   GERADOR DE PDF COM FUNDO BONITO E CARD DESTAQUE PARA PASSO SOLTO
    ========================================================= */
 async function resolveImageDataUrl(ref){
   if(!ref) return '';
@@ -503,6 +794,16 @@ async function resolveImageDataUrl(ref){
     });
   }
   return ref;
+}
+
+function buildBlursHtml(blurs, cssClass){
+  if(!Array.isArray(blurs) || !blurs.length) return '';
+  return blurs.map(b=>{
+    const x=clamp(b.x), y=clamp(b.y);
+    const w=Math.max(1,Math.min(100-x,clamp(b.w,1,100)));
+    const h=Math.max(1,Math.min(100-y,clamp(b.h,1,100)));
+    return `<div class="${cssClass}" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`;
+  }).join('');
 }
 
 async function generateOrganizedPDF({titleSubtitle, tutorialKeys}){
@@ -521,11 +822,19 @@ async function generateOrganizedPDF({titleSubtitle, tutorialKeys}){
     if(!feat || !tut || !tut.steps?.length) continue;
     validTutorials++;
 
+    const stepCount=tut.steps.length;
+    const isTwoCols=(stepCount===2 || stepCount===4);
+    const cols=isTwoCols ? 2 : 3;
+    // Verifica se o último passo fica sozinho na última linha (ex: 7 etapas em grade de 3 -> 3 + 3 + 1)
+    const hasSoloLastCard = stepCount > 1 && (stepCount % cols === 1);
+
     let stepsHtml='';
-    for(let i=0;i<tut.steps.length;i++){
+    for(let i=0;i<stepCount;i++){
       const s=tut.steps[i];
       totalSteps++;
+      const isSolo = hasSoloLastCard && (i === stepCount - 1);
       const imgSrc=await resolveImageDataUrl(s.img);
+
       let spotHtml='';
       if(imgSrc && s.highlight!==false){
         const x=clamp(s.x),y=clamp(s.y);
@@ -533,15 +842,18 @@ async function generateOrganizedPDF({titleSubtitle, tutorialKeys}){
         const h=Math.max(2,Math.min(100-y,clamp(s.h,1,100)));
         spotHtml=`<div class="pdf-spot" style="left:${x}%;top:${y}%;width:${w}%;height:${h}%"></div>`;
       }
+      const blursHtml = imgSrc ? buildBlursHtml(s.blurs, 'pdf-blur') : '';
+
       stepsHtml+=`
-        <div class="pdf-step-card">
+        <div class="pdf-step-card ${isSolo ? 'is-solo-card' : ''}">
           <div class="pdf-phone-area">
             <span class="pdf-step-pill"><i>${i+1}</i> PASSO ${i+1}</span>
             <div class="pdf-shot-wrap">
-              ${imgSrc ? `<img src="${esc(imgSrc)}" alt="Passo ${i+1}">${spotHtml}` : `<div class="pdf-no-img">Sem imagem</div>`}
+              ${imgSrc ? `<img src="${esc(imgSrc)}" alt="Passo ${i+1}">${blursHtml}${spotHtml}` : `<div class="pdf-no-img">Sem imagem</div>`}
             </div>
           </div>
           <div class="pdf-step-body">
+            ${isSolo ? `<span class="pdf-solo-tag">✨ Etapa Final • Passo ${i+1} de ${stepCount}</span>` : ''}
             <h3>${esc(s.title || `Etapa ${i+1}`)}</h3>
             <p>${esc(s.text || 'Siga a área destacada na tela acima.')}</p>
           </div>
@@ -549,9 +861,8 @@ async function generateOrganizedPDF({titleSubtitle, tutorialKeys}){
       `;
     }
 
-    const stepCount=tut.steps.length;
     const gridClasses=['pdf-steps-grid'];
-    if(stepCount===2 || stepCount===4) gridClasses.push('cols-2');
+    if(isTwoCols) gridClasses.push('cols-2');
     if(validTutorials===1 && tutorialKeys.length===1 && stepCount<=3) gridClasses.push('pdf-single-row');
 
     sectionsHtml+=`
@@ -567,7 +878,6 @@ async function generateOrganizedPDF({titleSubtitle, tutorialKeys}){
 
   if(!sectionsHtml) return toast('Os tutoriais selecionados ainda não possuem etapas.');
 
-  // Se for 1 tutorial com até 6 etapas, ativa o modo Full-Page para preencher 100% da folha A4 sem sobras
   root.className = (validTutorials===1 && totalSteps<=6) ? 'pdf-single-fit' : 'pdf-multi-mode';
 
   root.innerHTML=`
@@ -630,7 +940,7 @@ function showWelcome(){
   $('exportSinglePdfBtn').hidden=true;
   const items=Object.entries(state.features).filter(([k])=>enabled(k));
   const principal=items.filter(([,f])=>f.featured!==false).slice(0,8);
-  $('stepImage').hidden=true;$('spot').hidden=true;$('publicEmpty').hidden=false;$('publicEmpty').className='welcome-screen';
+  $('stepImage').hidden=true;$('spot').hidden=true;$('publicBlurs').innerHTML='';$('publicEmpty').hidden=false;$('publicEmpty').className='welcome-screen';
   $('publicEmpty').innerHTML=`<h4>Encontre ou gere o PDF do passo a passo</h4><p>Pesquise entre os ${items.length} tutoriais disponíveis, clique em um dos ${principal.length||Math.min(items.length,8)} acessos ao lado ou clique em <b>PDF Completo</b> no topo para baixar o guia inteiro.</p>`;
   $('tutorialTitle').textContent='Central de tutoriais';
   $('tutorialSub').textContent='Conteúdo do condomínio selecionado';
@@ -640,8 +950,15 @@ function showWelcome(){
   $('progressBar').style.width='0%';$('prevBtn').disabled=true;$('nextBtn').disabled=true;$('nextBtn').textContent='Pesquise acima';
 }
 
-function showPublicEmpty(msg){revokeUrl('public');$('stepImage').hidden=true;$('spot').hidden=true;$('publicEmpty').className='empty-screen';$('publicEmpty').textContent=msg;$('publicEmpty').hidden=false;$('progressBar').style.width='0%'}
-function placePublicSpot(step){const sp=$('spot');if(!step||step.highlight===false){sp.hidden=true;return}const x=clamp(step.x),y=clamp(step.y),w=Math.max(1,Math.min(100-x,clamp(step.w,1,100))),h=Math.max(1,Math.min(100-y,clamp(step.h,1,100)));sp.style.left=x+'%';sp.style.top=y+'%';sp.style.width=w+'%';sp.style.height=h+'%';$('badge').textContent=stepIndex+1;sp.hidden=false}
+function showPublicEmpty(msg){revokeUrl('public');$('stepImage').hidden=true;$('spot').hidden=true;$('publicBlurs').innerHTML='';$('publicEmpty').className='empty-screen';$('publicEmpty').textContent=msg;$('publicEmpty').hidden=false;$('progressBar').style.width='0%'}
+
+function placePublicOverlays(step){
+  $('publicBlurs').innerHTML = buildBlursHtml(step?.blurs, 'blur-box');
+  const sp=$('spot');
+  if(!step||step.highlight===false){sp.hidden=true;return}
+  const x=clamp(step.x),y=clamp(step.y),w=Math.max(1,Math.min(100-x,clamp(step.w,1,100))),h=Math.max(1,Math.min(100-y,clamp(step.h,1,100)));
+  sp.style.left=x+'%';sp.style.top=y+'%';sp.style.width=w+'%';sp.style.height=h+'%';$('badge').textContent=stepIndex+1;sp.hidden=false;
+}
 
 async function renderStep(){
   const t=state.tutorials[currentTutorial];
@@ -661,11 +978,11 @@ async function renderStep(){
   const src=await resolveImage(s.img);
   if(!src){showPublicEmpty('O print desta etapa não foi encontrado.');return}
   if(imageId(s.img))currentPublicUrl=src;
-  const img=$('stepImage');$('publicEmpty').className='empty-screen';$('publicEmpty').hidden=true;$('spot').hidden=true;img.hidden=false;
-  img.onload=()=>requestAnimationFrame(()=>placePublicSpot(s));
+  const img=$('stepImage');$('publicEmpty').className='empty-screen';$('publicEmpty').hidden=true;$('spot').hidden=true;$('publicBlurs').innerHTML='';img.hidden=false;
+  img.onload=()=>requestAnimationFrame(()=>placePublicOverlays(s));
   img.onerror=()=>showPublicEmpty('Não foi possível carregar esta imagem.');
   img.src=src;
-  if(img.complete&&img.naturalWidth)requestAnimationFrame(()=>placePublicSpot(s));
+  if(img.complete&&img.naturalWidth)requestAnimationFrame(()=>placePublicOverlays(s));
 }
 
 function startTutorial(k){if(!enabled(k)||!state.tutorials[k])return toast('Este tutorial não está disponível para este condomínio.');currentTutorial=k;stepIndex=0;renderStep();$('viewer').scrollIntoView({behavior:'smooth',block:'start'})}
@@ -720,7 +1037,7 @@ $('loginBtn').addEventListener('click',async()=>{
     renderCondoSelects();renderAdminFeatures();renderTutorialList();renderPdfCondoList();loadGithubSettings();
   }else toast('Usuário ou senha inválidos.');
 });
-$('closeAdmin').addEventListener('click',()=>{$('adminOverlay').classList.remove('show');revokeUrl('editor')});
+$('closeAdmin').addEventListener('click',()=>{$('adminOverlay').classList.remove('show');revokeUrl('editor');if(currentTutorial)renderStep()});
 document.querySelectorAll('.admin-tab').forEach(btn=>btn.addEventListener('click',()=>{
   document.querySelectorAll('.admin-tab').forEach(x=>x.classList.toggle('active',x===btn));
   document.querySelectorAll('.admin-pane').forEach(p=>p.classList.remove('active'));
@@ -787,10 +1104,62 @@ function renderTutorialList(){
   document.querySelectorAll('.tutorial-item').forEach(b=>b.addEventListener('click',()=>{saveStepFields();editKey=b.dataset.key;editStep=0;renderTutorialList()}));
   loadEditor();
 }
-function clearEditor(){for(const id of ['edLabel','edIcon','edDesc','edTitle','edKeywords','stTitle','stText','cx','cy','cw','ch'])$(id).value='';$('stepList').innerHTML='';$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('editSpot').hidden=true}
+function clearEditor(){for(const id of ['edLabel','edIcon','edDesc','edTitle','edKeywords','stTitle','stText','cx','cy','cw','ch'])$(id).value='';$('stepList').innerHTML='';$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('editSpot').hidden=true;$('editBlurs').innerHTML='';$('blurManager').hidden=true}
 function loadEditor(){const f=state.features[editKey],t=state.tutorials[editKey]||{title:'',keywords:[],steps:[]};if(!f)return;$('edLabel').value=f.label||'';$('edIcon').value=f.icon||'';$('edDesc').value=f.desc||'';$('edTitle').value=t.title||'';$('edKeywords').value=(t.keywords||[]).join(', ');renderStepList();loadStepForm()}
 function renderStepList(){const steps=state.tutorials[editKey]?.steps||[];$('stepList').innerHTML=steps.map((s,i)=>`<button class="step-pick ${i===editStep?'active':''}" type="button" data-i="${i}"><b>Passo ${i+1}</b><small>${esc(s.title||'Sem título')}</small></button>`).join('');document.querySelectorAll('.step-pick').forEach(b=>b.addEventListener('click',()=>{saveStepFields();editStep=Number(b.dataset.i);renderStepList();loadStepForm()}))}
-async function loadStepForm(){const s=state.tutorials[editKey]?.steps?.[editStep];const ids=['stTitle','stText','cx','cy','cw','ch','drawArea','clearArea','stepUp','stepDown','deleteStep','imageUpload','chooseGithub'];ids.forEach(id=>$(id).disabled=!s);revokeUrl('editor');if(!s){$('stTitle').value='';$('stText').value='';$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Crie uma etapa para começar.';$('editSpot').hidden=true;return}$('stTitle').value=s.title||'';$('stText').value=s.text||'';$('cx').value=num(s.x);$('cy').value=num(s.y);$('cw').value=num(s.w);$('ch').value=num(s.h);if(!s.img){$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Adicione um print para esta etapa.';$('editSpot').hidden=true;return}const src=await resolveImage(s.img);if(!src){$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Imagem não encontrada.';$('editSpot').hidden=true;return}if(imageId(s.img))currentEditorUrl=src;const mi=$('markImage');mi.onload=()=>requestAnimationFrame(renderEditSpot);mi.src=src;mi.hidden=false;$('markPlaceholder').hidden=true;if(mi.complete&&mi.naturalWidth)requestAnimationFrame(renderEditSpot)}
+
+function renderBlurManager(){
+  const s=state.tutorials[editKey]?.steps?.[editStep];
+  const blurs=s?.blurs||[];
+  const box=$('blurManager'),tags=$('blurTags');
+  if(!blurs.length){box.hidden=true;tags.innerHTML='';return}
+  box.hidden=false;
+  tags.innerHTML=blurs.map((b,idx)=>`<span class="blur-tag">Desfoque ${idx+1} <button type="button" data-bidx="${idx}" title="Remover desfoque">×</button></span>`).join('');
+  tags.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+    const idx=Number(btn.dataset.bidx);
+    s.blurs.splice(idx,1);
+    persist();
+    renderEditOverlays();
+    renderBlurManager();
+    toast('Desfoque removido.');
+  }));
+}
+
+$('clearAllBlurs').addEventListener('click',()=>{
+  const s=state.tutorials[editKey]?.steps?.[editStep];
+  if(!s)return;
+  s.blurs=[];
+  persist();
+  renderEditOverlays();
+  renderBlurManager();
+  toast('Todos os desfoques desta etapa foram removidos.');
+});
+
+async function loadStepForm(){
+  const s=state.tutorials[editKey]?.steps?.[editStep];
+  const ids=['stTitle','stText','cx','cy','cw','ch','drawArea','drawBlurArea','clearArea','stepUp','stepDown','deleteStep','imageUpload','chooseGithub'];
+  ids.forEach(id=>$(id).disabled=!s);
+  revokeUrl('editor');
+  if(!s){
+    $('stTitle').value='';$('stText').value='';$('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Crie uma etapa para começar.';$('editSpot').hidden=true;$('editBlurs').innerHTML='';$('blurManager').hidden=true;return;
+  }
+  if(!Array.isArray(s.blurs))s.blurs=[];
+  $('stTitle').value=s.title||'';$('stText').value=s.text||'';$('cx').value=num(s.x);$('cy').value=num(s.y);$('cw').value=num(s.w);$('ch').value=num(s.h);
+  renderBlurManager();
+  if(!s.img){
+    $('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Adicione um print para esta etapa.';$('editSpot').hidden=true;$('editBlurs').innerHTML='';return;
+  }
+  const src=await resolveImage(s.img);
+  if(!src){
+    $('markImage').hidden=true;$('markPlaceholder').hidden=false;$('markPlaceholder').textContent='Imagem não encontrada.';$('editSpot').hidden=true;$('editBlurs').innerHTML='';return;
+  }
+  if(imageId(s.img))currentEditorUrl=src;
+  const mi=$('markImage');
+  mi.onload=()=>requestAnimationFrame(renderEditOverlays);
+  mi.src=src;mi.hidden=false;$('markPlaceholder').hidden=true;
+  if(mi.complete&&mi.naturalWidth)requestAnimationFrame(renderEditOverlays);
+}
+
 function saveStepFields(){const s=state.tutorials[editKey]?.steps?.[editStep];if(!s)return;s.title=$('stTitle').value.trim();s.text=$('stText').value.trim();for(const [id,k] of [['cx','x'],['cy','y'],['cw','w'],['ch','h']]){const v=parseFloat($(id).value);if(Number.isFinite(v))s[k]=clamp(v)}}
 
 function saveTutorialFields(silent=false){
@@ -821,14 +1190,14 @@ $('newTutorial').addEventListener('click',()=>{
   saveStepFields();
   const key='menu_'+Date.now();
   state.features[key]={icon:'📌',label:'Novo passo a passo',desc:'Guia ilustrado.',featured:true};
-  state.tutorials[key]={title:'Novo passo a passo',keywords:['novo'],steps:[{img:'',x:10,y:10,w:30,h:10,highlight:true,title:'Etapa 1',text:'Descreva a primeira ação.'}]};
+  state.tutorials[key]={title:'Novo passo a passo',keywords:['novo'],steps:[{img:'',x:10,y:10,w:30,h:10,highlight:true,blurs:[],title:'Etapa 1',text:'Descreva a primeira ação.'}]};
   for(const c of Object.keys(state.condos))state.condos[c][key]=true;
   editKey=key;editStep=0;persist();renderTutorialList();renderAdminFeatures();renderPdfCondoList();
   toast('Novo passo a passo criado! Adicione os prints e clique em "Gerar PDF deste tutorial".');
 });
 
 $('deleteTutorial').addEventListener('click',async()=>{if(!editKey||!confirm('Excluir este menu e todas as etapas?'))return;for(const s of state.tutorials[editKey]?.steps||[]){const id=imageId(s.img);if(id)await imageDelete(id)}delete state.features[editKey];delete state.tutorials[editKey];for(const c of Object.keys(state.condos))delete state.condos[c][editKey];editKey=null;persist();renderTutorialList();renderAdminFeatures();renderTopics();renderPdfCondoList();toast('Menu excluído.')});
-$('addStep').addEventListener('click',()=>{if(!editKey)return;saveStepFields();state.tutorials[editKey].steps.push({img:'',x:10,y:10,w:30,h:10,highlight:true,title:'Nova etapa',text:'Descreva o que o usuário deve fazer.'});editStep=state.tutorials[editKey].steps.length-1;persist();renderStepList();loadStepForm()});
+$('addStep').addEventListener('click',()=>{if(!editKey)return;saveStepFields();state.tutorials[editKey].steps.push({img:'',x:10,y:10,w:30,h:10,highlight:true,blurs:[],title:'Nova etapa',text:'Descreva o que o usuário deve fazer.'});editStep=state.tutorials[editKey].steps.length-1;persist();renderStepList();loadStepForm()});
 $('deleteStep').addEventListener('click',async()=>{const a=state.tutorials[editKey]?.steps;if(!a?.length||!confirm('Excluir esta etapa?'))return;const old=a[editStep];const id=imageId(old?.img);if(id)await imageDelete(id);a.splice(editStep,1);editStep=Math.max(0,Math.min(editStep,a.length-1));persist();renderStepList();loadStepForm();toast('Etapa excluída.')});
 $('stepUp').addEventListener('click',()=>moveStep(-1));$('stepDown').addEventListener('click',()=>moveStep(1));
 function moveStep(d){saveStepFields();const a=state.tutorials[editKey]?.steps,j=editStep+d;if(!a||j<0||j>=a.length)return;[a[editStep],a[j]]=[a[j],a[editStep]];editStep=j;persist();renderStepList();loadStepForm()}
@@ -840,16 +1209,87 @@ async function loadGithubImages(){const owner=$('ghOwner').value.trim(),repo=$('
 $('chooseGithub').addEventListener('click',()=>{$('githubPicker').hidden=false;loadGithubSettings();if(!$('githubGallery').children.length)loadGithubImages()});$('closeGithubPicker').addEventListener('click',()=>{$('githubPicker').hidden=true});$('loadGithubImages').addEventListener('click',loadGithubImages);
 
 /* Upload local de prints */
-$('imageUpload').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('Use uma imagem JPG, PNG ou WEBP.');const step=state.tutorials[editKey]?.steps?.[editStep];if(!step)return;try{const blob=await optimizeImage(file);const oldId=imageId(step.img);if(oldId)await imageDelete(oldId);const id='img_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);await imagePut(id,blob);step.img='idb:'+id;step.highlight=true;persist();await loadStepForm();toast('Print adicionado! Marque a área desejada.')}catch(err){toast('Não foi possível salvar a imagem.')}});
+$('imageUpload').addEventListener('change',async e=>{const file=e.target.files?.[0];e.target.value='';if(!file)return;if(!['image/jpeg','image/png','image/webp'].includes(file.type))return toast('Use uma imagem JPG, PNG ou WEBP.');const step=state.tutorials[editKey]?.steps?.[editStep];if(!step)return;try{const blob=await optimizeImage(file);const oldId=imageId(step.img);if(oldId)await imageDelete(oldId);const id='img_'+Date.now()+'_'+Math.random().toString(36).slice(2,8);await imagePut(id,blob);step.img='idb:'+id;step.highlight=true;persist();await loadStepForm();toast('Print adicionado! Marque ou borre a área desejada.')}catch(err){toast('Não foi possível salvar a imagem.')}});
 function optimizeImage(file){return new Promise((resolve,reject)=>{const reader=new FileReader();reader.onerror=()=>reject(reader.error);reader.onload=()=>{const img=new Image();img.onerror=()=>reject(new Error('Imagem inválida'));img.onload=()=>{const maxW=1400,maxH=2400,scale=Math.min(1,maxW/img.width,maxH/img.height);const c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));const ctx=c.getContext('2d');ctx.imageSmoothingEnabled=true;ctx.imageSmoothingQuality='high';ctx.drawImage(img,0,0,c.width,c.height);c.toBlob(blob=>blob?resolve(blob):reject(new Error('Falha')),'image/webp',.85)};img.src=reader.result};reader.readAsDataURL(file)})}
-function renderEditSpot(){const s=state.tutorials[editKey]?.steps?.[editStep],sp=$('editSpot');if(!s||s.highlight===false||$('markImage').hidden){sp.hidden=true;return}const x=clamp(s.x),y=clamp(s.y),w=Math.max(1,Math.min(100-x,clamp(s.w,1,100))),h=Math.max(1,Math.min(100-y,clamp(s.h,1,100)));sp.style.left=x+'%';sp.style.top=y+'%';sp.style.width=w+'%';sp.style.height=h+'%';sp.hidden=false}
-for(const id of ['cx','cy','cw','ch'])$(id).addEventListener('input',()=>{saveStepFields();const s=state.tutorials[editKey]?.steps?.[editStep];if(s)s.highlight=true;renderEditSpot()});
+
+/* Renderização dos overlays (Destaque + Desfoques) no Editor */
+function renderEditOverlays(){
+  const s=state.tutorials[editKey]?.steps?.[editStep];
+  const sp=$('editSpot');
+  if(!s || $('markImage').hidden){
+    sp.hidden=true;$('editBlurs').innerHTML='';return;
+  }
+  $('editBlurs').innerHTML = buildBlursHtml(s.blurs, 'edit-blur');
+  if(s.highlight===false){
+    sp.hidden=true;return;
+  }
+  const x=clamp(s.x),y=clamp(s.y),w=Math.max(1,Math.min(100-x,clamp(s.w,1,100))),h=Math.max(1,Math.min(100-y,clamp(s.h,1,100)));
+  sp.style.left=x+'%';sp.style.top=y+'%';sp.style.width=w+'%';sp.style.height=h+'%';sp.hidden=false;
+}
+
+for(const id of ['cx','cy','cw','ch'])$(id).addEventListener('input',()=>{saveStepFields();const s=state.tutorials[editKey]?.steps?.[editStep];if(s)s.highlight=true;renderEditOverlays()});
 $('clearArea').addEventListener('click',()=>{const s=state.tutorials[editKey]?.steps?.[editStep];if(!s)return;s.highlight=false;persist();$('editSpot').hidden=true;toast('Destaque removido.')});
-$('drawArea').addEventListener('click',()=>{const s=state.tutorials[editKey]?.steps?.[editStep];if(!s?.img)return toast('Primeiro adicione um print.');drawing=true;$('markStage').classList.add('drawing');toast('Arraste sobre a área que deseja destacar.')});
+
+$('drawArea').addEventListener('click',()=>{
+  const s=state.tutorials[editKey]?.steps?.[editStep];
+  if(!s?.img)return toast('Primeiro adicione um print.');
+  drawMode='spot';
+  $('markStage').classList.add('drawing');
+  toast('Arraste sobre a área amarela que deseja destacar.');
+});
+
+$('drawBlurArea').addEventListener('click',()=>{
+  const s=state.tutorials[editKey]?.steps?.[editStep];
+  if(!s?.img)return toast('Primeiro adicione um print.');
+  drawMode='blur';
+  $('markStage').classList.add('drawing');
+  toast('Arraste sobre a informação pessoal que deseja borrar.');
+});
+
 function stagePoint(ev){const r=$('markImage').getBoundingClientRect();return{x:clamp((ev.clientX-r.left)/r.width*100),y:clamp((ev.clientY-r.top)/r.height*100)}}
-$('markStage').addEventListener('pointerdown',e=>{if(!drawing||$('markImage').hidden)return;drawStart=stagePoint(e);e.currentTarget.setPointerCapture(e.pointerId)});
-$('markStage').addEventListener('pointermove',e=>{if(!drawing||!drawStart)return;const p=stagePoint(e),s=state.tutorials[editKey].steps[editStep];s.highlight=true;s.x=Math.min(drawStart.x,p.x);s.y=Math.min(drawStart.y,p.y);s.w=Math.max(1,Math.abs(p.x-drawStart.x));s.h=Math.max(1,Math.abs(p.y-drawStart.y));$('cx').value=num(s.x);$('cy').value=num(s.y);$('cw').value=num(s.w);$('ch').value=num(s.h);renderEditSpot()});
-$('markStage').addEventListener('pointerup',()=>{if(!drawing)return;drawing=false;drawStart=null;$('markStage').classList.remove('drawing');saveStepFields();persist();toast('Área marcada!')});
+
+$('markStage').addEventListener('pointerdown',e=>{
+  if(!drawMode || $('markImage').hidden)return;
+  drawStart=stagePoint(e);
+  e.currentTarget.setPointerCapture(e.pointerId);
+  if(drawMode==='blur'){
+    const s=state.tutorials[editKey].steps[editStep];
+    if(!Array.isArray(s.blurs))s.blurs=[];
+    s.blurs.push({x:drawStart.x,y:drawStart.y,w:1,h:1});
+    activeBlurIdx=s.blurs.length-1;
+  }
+});
+
+$('markStage').addEventListener('pointermove',e=>{
+  if(!drawMode || !drawStart)return;
+  const p=stagePoint(e),s=state.tutorials[editKey].steps[editStep];
+  const rx=Math.min(drawStart.x,p.x);
+  const ry=Math.min(drawStart.y,p.y);
+  const rw=Math.max(1,Math.abs(p.x-drawStart.x));
+  const rh=Math.max(1,Math.abs(p.y-drawStart.y));
+
+  if(drawMode==='spot'){
+    s.highlight=true;s.x=rx;s.y=ry;s.w=rw;s.h=rh;
+    $('cx').value=num(s.x);$('cy').value=num(s.y);$('cw').value=num(s.w);$('ch').value=num(s.h);
+  }else if(drawMode==='blur' && activeBlurIdx>=0 && s.blurs[activeBlurIdx]){
+    s.blurs[activeBlurIdx]={x:rx,y:ry,w:rw,h:rh};
+  }
+  renderEditOverlays();
+});
+
+$('markStage').addEventListener('pointerup',()=>{
+  if(!drawMode)return;
+  const finishedMode=drawMode;
+  drawMode=null;drawStart=null;activeBlurIdx=-1;
+  $('markStage').classList.remove('drawing');
+  saveStepFields();persist();
+  if(finishedMode==='blur'){
+    renderBlurManager();
+    toast('Área borrada com sucesso!');
+  }else{
+    toast('Área marcada!');
+  }
+});
 
 /* Backup */
 function blobToDataURL(blob){return new Promise((resolve,reject)=>{const r=new FileReader();r.onload=()=>resolve(r.result);r.onerror=()=>reject(r.error);r.readAsDataURL(blob)})}
